@@ -1,0 +1,280 @@
+[
+{
+"id": "tillet",
+"nom": "Tillet",
+"type": "village",
+"x": -16,
+"y": 33,
+"texte": "Tillet est le village qui accueille le siège de la commune de Sainte-Ode. Il se niche au creux d'une vallée ardennaise, entouré de prés, de haies et de forêts.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "eglise",
+"nom": "Église Saint-Ouen",
+"type": "patrimoine",
+"x": 74,
+"y": 155,
+"texte": "La paroisse de Tillet remonte au moins au IXe siècle, sous le patronage de saint Ouen. Détruite lors de la bataille des Ardennes, l'église a été reconstruite en 1953 ; on la reconnaît à son clocher séparé de la nef. Elle conserve de précieux fonts baptismaux romans, taillés dans l'arkose de Vielsalm.",
+"pratique": "Entrée gratuite, parking sur place. Horaires : office du tourisme de Sainte-Ode.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "gayet",
+"nom": "La pierre du Gayet",
+"type": "patrimoine",
+"x": -19,
+"y": 92,
+"texte": "« Gayet » (ou Gaët) signifie taureau en wallon. Cette très ancienne pierre trônait autrefois au centre du village, à l'ombre des vieux tilleuls. La tradition veut qu'on y ait sacrifié des taureaux à d'anciennes divinités ; au Moyen Âge, tout étranger arrivant à Tillet devait y grimper et boire d'un trait un broc de lait. Un fragment serait aujourd'hui pris dans la maçonnerie du calvaire, l'autre servirait de petit pont sur un ruisseau.",
+"pratique": "Emplacement approximatif : au calvaire, près du centre du village.",
+"source": "https://www.paysdebastogne.be/details/ALD-01-08H4-1EZN&type=11/"
+},
+{
+"id": "dolmen",
+"nom": "Banc-dolmen",
+"type": "curiosite",
+"x": -39,
+"y": 107,
+"texte": "Un banc en pierre en forme de dolmen, accompagné d'un panneau explicatif, à deux pas du calvaire.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "foot",
+"nom": "Terrain de football",
+"type": "sport",
+"x": -300,
+"y": 257,
+"texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "vue",
+"nom": "Point de vue sur Tillet",
+"type": "vue",
+"x": 663,
+"y": 930,
+"regard": [
+0,
+80
+],
+"texte": "Depuis ces hauteurs, on découvre tout le village blotti au fond de sa vallée. Un des plus beaux panoramas sur Tillet.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "piquenique",
+"nom": "Aire de repos des hauteurs",
+"type": "repos",
+"x": 190,
+"y": 912,
+"texte": "Table de pique-nique et banc, sur le plateau au nord du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "forges",
+"nom": "Chapelle de la rue des Forges",
+"type": "patrimoine",
+"x": 206,
+"y": -157,
+"texte": "Petite chapelle de village, le long de la rue des Forges.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "beauplateau",
+"nom": "Beauplateau",
+"type": "village",
+"x": 176,
+"y": -1365,
+"texte": "Hameau de Tillet, au sud du village. Un panneau présente les promenades balisées et une table de pique-nique attend les marcheurs. On y trouve aussi le Petit Château de Beauplateau (gîte).",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "gerimont",
+"nom": "Gérimont",
+"type": "village",
+"x": 1004,
+"y": -913,
+"texte": "Hameau de Tillet, avec sa petite chapelle, le long de la rue du Lavoir.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix1",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -913,
+"y": -397,
+"texte": "Croix de chemin avec un banc, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix2",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": 585,
+"y": -660,
+"texte": "Croix de chemin avec un banc, rue de la Grotte.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix3",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -339,
+"y": -1156,
+"texte": "Croix de chemin près du chemin du Bierzy.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "rancourt",
+"nom": "Gîtes du Rancourt",
+"type": "hebergement",
+"x": 55,
+"y": -8,
+"texte": "Deux gîtes au cœur du village : « Sous la Grange » et « Le Logis », rue des Forges.",
+"pratique": "Tél. 061 22 39 33 · gitedurancourt.be",
+"source": "https://www.gitedurancourt.be"
+},
+{
+"id": "natmouv",
+"nom": "Nature & Mouvement",
+"type": "loisir",
+"x": -128,
+"y": 15,
+"texte": "Activités nature au départ de la rue des Blanches Pierres (Petite Écurie des Blanches Pierres, roulotte à louer).",
+"pratique": "natureetmouvement.be",
+"source": "https://www.natureetmouvement.be"
+},
+{
+"id": "amberloup",
+"nom": "Amberloup",
+"type": "village",
+"x": -194,
+"y": 2189,
+"texte": "Village de la vallée de l'Ourthe occidentale, au nord de Tillet. Son église Saint-Martin est l'un des lieux les plus anciens de la commune.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "stmartin",
+"nom": "Église Saint-Martin d'Amberloup",
+"type": "patrimoine",
+"x": -335,
+"y": 2127,
+"texte": "Selon la tradition, l'église a été bâtie à l'emplacement d'un temple païen du IIIe siècle. Au-dessus de la porte, une pierre porte l'inscription « Curia Arduen… » : à l'époque romaine, Amberloup aurait abrité un poste où des fonctionnaires impériaux géraient la forêt d'Ardenne.",
+"pratique": "Rue de la Vallée de l'Ourthe, Amberloup.",
+"source": "https://openchurches.pcc40.test.voxteneo.com/en/node/14369"
+},
+{
+"id": "commune",
+"nom": "Maison communale de Sainte-Ode",
+"type": "patrimoine",
+"x": -389,
+"y": 2919,
+"texte": "L'administration communale de Sainte-Ode, au lieu-dit Sainte-Ode, près du Moulin des Trois-Ponts.",
+"source": "https://www.sainte-ode.be"
+},
+{
+"id": "troisponts",
+"nom": "Pêcherie des Trois Ponts",
+"type": "loisir",
+"x": -349,
+"y": 2916,
+"texte": "Restaurant et étangs de pêche au bord de l'Ourthe, au Moulin des Trois-Ponts.",
+"pratique": "pecherietroisponts.be",
+"source": "https://pecherietroisponts.be/"
+},
+{
+"id": "lavacherie",
+"nom": "Lavacherie",
+"type": "village",
+"x": -1170,
+"y": 4734,
+"texte": "Le village le plus au nord de la commune, au cœur de la vallée de l'Ourthe occidentale et du Parc naturel des Deux Ourthes.",
+"source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/"
+},
+{
+"id": "staubin",
+"nom": "Église Saints-Aubin-et-Antoine",
+"type": "patrimoine",
+"x": -1315,
+"y": 4809,
+"texte": "L'église de Lavacherie a été bâtie en 1836 à l'emplacement d'une ancienne chapelle. De style néogothique, elle est enduite et précédée d'une tour d'entrée.",
+"source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/"
+},
+{
+"id": "monument",
+"nom": "Monument aux morts de Lavacherie",
+"type": "patrimoine",
+"x": -1284,
+"y": 4834,
+"texte": "Monument aux victimes des guerres, près de l'église.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "stroch",
+"nom": "Chapelle Saint-Roch",
+"type": "patrimoine",
+"x": -842,
+"y": 4929,
+"texte": "Petite chapelle à l'est de Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "bonnedame",
+"nom": "Chapelle de la Bonne Dame",
+"type": "patrimoine",
+"x": -1986,
+"y": 6464,
+"texte": "C'est ici que la commune a trouvé son nom. Vers 1572, le maître de forges Jehan Piret obtint le droit d'y installer une forge ; conscient des dangers du travail du fer, il plaça ses forges sous la protection de sainte Ode et fit bâtir ce sanctuaire de schiste et sa fontaine. Le lieu-dit, puis toute la commune, prirent le nom de Sainte-Ode.",
+"pratique": "Accès libre. Selon la tradition, on vient encore s'y frotter les yeux avec l'eau de la source.",
+"source": "https://www.info-lux.com/?p=1570415"
+},
+{
+"id": "vueourthe",
+"nom": "Point de vue sur la vallée de l'Ourthe",
+"type": "vue",
+"x": -46,
+"y": 4333,
+"regard": [
+-1170,
+4734
+],
+"texte": "Panorama sur la vallée de l'Ourthe occidentale et le village de Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "lejardin",
+"nom": "Château de Le Jardin",
+"type": "patrimoine",
+"x": -1132,
+"y": 3296,
+"texte": "Ancienne demeure au hameau de Le Jardin, entre Amberloup et Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "footso",
+"nom": "Terrain de football de l'U.S. Sainte-Ode",
+"type": "sport",
+"x": 33,
+"y": 2634,
+"texte": "Le terrain de l'U.S. Sainte-Ode, au sud d'Amberloup.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "tonny",
+"nom": "Camping Tonny",
+"type": "hebergement",
+"x": -1272,
+"y": 1868,
+"texte": "Camping au bord de l'Ourthe, au hameau de Tonny.",
+"pratique": "campingtonny.be",
+"source": "https://campingtonny.be/"
+},
+{
+"id": "orti",
+"nom": "Le Relais d'Orti",
+"type": "hebergement",
+"x": -94,
+"y": 2832,
+"texte": "Hôtel et bistro à Amberloup.",
+"pratique": "lerelaisdorti.be",
+"source": "https://lerelaisdorti.be"
+}
+]
