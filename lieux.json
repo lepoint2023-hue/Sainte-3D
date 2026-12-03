@@ -1,0 +1,145 @@
+[
+{
+"id": "tillet",
+"nom": "Tillet",
+"type": "village",
+"x": -16,
+"y": 33,
+"texte": "Tillet est le village qui accueille le siège de la commune de Sainte-Ode. Il se niche au creux d'une vallée ardennaise, entouré de prés, de haies et de forêts.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "eglise",
+"nom": "Église Saint-Ouen",
+"type": "patrimoine",
+"x": 74,
+"y": 155,
+"texte": "La paroisse de Tillet remonte au moins au IXe siècle, sous le patronage de saint Ouen. Détruite lors de la bataille des Ardennes, l'église a été reconstruite en 1953 ; on la reconnaît à son clocher séparé de la nef. Elle conserve de précieux fonts baptismaux romans, taillés dans l'arkose de Vielsalm.",
+"pratique": "Entrée gratuite, parking sur place. Horaires : office du tourisme de Sainte-Ode.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "gayet",
+"nom": "La pierre du Gayet",
+"type": "patrimoine",
+"x": -19,
+"y": 92,
+"texte": "« Gayet » (ou Gaët) signifie taureau en wallon. Cette très ancienne pierre trônait autrefois au centre du village, à l'ombre des vieux tilleuls. La tradition veut qu'on y ait sacrifié des taureaux à d'anciennes divinités ; au Moyen Âge, tout étranger arrivant à Tillet devait y grimper et boire d'un trait un broc de lait. Un fragment serait aujourd'hui pris dans la maçonnerie du calvaire, l'autre servirait de petit pont sur un ruisseau.",
+"pratique": "Emplacement approximatif : au calvaire, près du centre du village.",
+"source": "https://www.paysdebastogne.be/details/ALD-01-08H4-1EZN&type=11/"
+},
+{
+"id": "dolmen",
+"nom": "Banc-dolmen",
+"type": "curiosite",
+"x": -39,
+"y": 107,
+"texte": "Un banc en pierre en forme de dolmen, accompagné d'un panneau explicatif, à deux pas du calvaire.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "foot",
+"nom": "Terrain de football",
+"type": "sport",
+"x": -300,
+"y": 257,
+"texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "vue",
+"nom": "Point de vue sur Tillet",
+"type": "vue",
+"x": 663,
+"y": 930,
+"regard": [
+0,
+80
+],
+"texte": "Depuis ces hauteurs, on découvre tout le village blotti au fond de sa vallée. Un des plus beaux panoramas sur Tillet.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "piquenique",
+"nom": "Aire de repos des hauteurs",
+"type": "repos",
+"x": 190,
+"y": 912,
+"texte": "Table de pique-nique et banc, sur le plateau au nord du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "forges",
+"nom": "Chapelle de la rue des Forges",
+"type": "patrimoine",
+"x": 206,
+"y": -157,
+"texte": "Petite chapelle de village, le long de la rue des Forges.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "beauplateau",
+"nom": "Beauplateau",
+"type": "village",
+"x": 176,
+"y": -1365,
+"texte": "Hameau de Tillet, au sud du village. Un panneau présente les promenades balisées et une table de pique-nique attend les marcheurs. On y trouve aussi le Petit Château de Beauplateau (gîte).",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "gerimont",
+"nom": "Gérimont",
+"type": "village",
+"x": 1004,
+"y": -913,
+"texte": "Hameau de Tillet, avec sa petite chapelle, le long de la rue du Lavoir.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix1",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -913,
+"y": -397,
+"texte": "Croix de chemin avec un banc, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix2",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": 585,
+"y": -660,
+"texte": "Croix de chemin avec un banc, rue de la Grotte.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix3",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -339,
+"y": -1156,
+"texte": "Croix de chemin près du chemin du Bierzy.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "rancourt",
+"nom": "Gîtes du Rancourt",
+"type": "hebergement",
+"x": 55,
+"y": -8,
+"texte": "Deux gîtes au cœur du village : « Sous la Grange » et « Le Logis », rue des Forges.",
+"pratique": "Tél. 061 22 39 33 · gitedurancourt.be",
+"source": "https://www.gitedurancourt.be"
+},
+{
+"id": "natmouv",
+"nom": "Nature & Mouvement",
+"type": "loisir",
+"x": -128,
+"y": 15,
+"texte": "Activités nature au départ de la rue des Blanches Pierres (Petite Écurie des Blanches Pierres, roulotte à louer).",
+"pratique": "natureetmouvement.be",
+"source": "https://www.natureetmouvement.be"
+}
+]
