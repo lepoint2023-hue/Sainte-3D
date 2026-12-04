@@ -68,6 +68,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .pin span{background:var(--acc);padding:3px 8px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .pin i{width:2px;height:14px;background:var(--acc)}
 .rpin span{font-weight:700;font-size:13px}.pin.minor span{background:#5b6b52;font-weight:400}.pin.minor i{background:#5b6b52}
+#modeMenu .mh{font:600 12px Inter,sans-serif;color:var(--mut);padding:2px 4px 6px}
 #joy{position:fixed;left:22px;bottom:40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);display:none;touch-action:none}
 #joy b{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9)}
 #run{position:fixed;left:160px;bottom:70px;display:none}
@@ -91,13 +92,13 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 <header>
   <div class="brand" title="Toute la commune de Sainte-Ode — visite virtuelle">Sainte-Ode 3D</div>
   <div id="mbar"><button class="btn ico" id="tSearch" aria-label="Chercher une adresse" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="btn ico" id="tMenu" aria-label="Menu" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
-  <div class="card search"><input id="q" type="search" placeholder="Adresse ou lieu (ex. pierre du Gayet)" autocomplete="off" aria-label="Chercher une adresse ou un lieu"><div id="sug" class="card"></div></div>
+  <div class="card search"><input id="q" type="search" placeholder="Adresse ou lieu" autocomplete="off" aria-label="Chercher une adresse ou un lieu"><div id="sug" class="card"></div></div>
   <div class="card tools">
     <button class="btn" id="bLieux" aria-pressed="false"><span class="mi">📍</span>Lieux<span class="ml">&nbsp;à découvrir</span></button>
     <button class="btn" id="bRoutes" aria-pressed="false"><span class="mi">🥾</span>Balades<span class="ml">&nbsp;balisées</span></button>
     <button class="btn" id="bPrat" aria-pressed="false"><span class="mi">ℹ️</span><span class="dl">Pratique</span><span class="ml">Infos pratiques</span></button>
-    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Se déplacer : montgolfière, à pied, vélo, soucoupe"><span id="modeIco">🧭</span> <span class="lbl">Explorer</span><span class="ml">&nbsp;en 3D : montgolfière, vélo…</span></button>
-      <div class="card menu" id="modeMenu"><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue libre</button><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Soucoupe roulante</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div>
+    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Choisis ton moyen de transport : à pied, vélo, montgolfière, soucoupe"><span id="modeIco">🚲</span> <span class="lbl">Se déplacer</span><span class="ml">&nbsp;: à pied, vélo, montgolfière…</span></button>
+      <div class="card menu" id="modeMenu"><div class="mh">Choisis ton moyen de transport</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue libre</button><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Soucoupe roulante</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div>
     <div class="pop"><button class="btn ico" id="bAff" aria-expanded="false" aria-label="Affichage" title="Affichage"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ml">Affichage de la carte</span></button>
       <div class="card menu" id="affMenu">
         <div class="seg" role="group" aria-label="Langue" id="langSeg"><button class="btn" data-l="fr" aria-pressed="true">FR</button><button class="btn" data-l="en" aria-pressed="false">EN</button><button class="btn" data-l="nl" aria-pressed="false">NL</button><button class="btn" data-l="de" aria-pressed="false">DE</button></div>
@@ -145,7 +146,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261204q').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261204r').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -157,7 +158,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261204q').then(r=>r.json()),fetch('lieux.json?v=20261204q').then(r=>r.json()),fetch('services.json?v=20261204q').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261204q').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261204r').then(r=>r.json()),fetch('lieux.json?v=20261204r').then(r=>r.json()),fetch('services.json?v=20261204r').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261204r').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -249,9 +250,9 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261204q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261204r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
-  renderer.setAnimationLoop(()=>{const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
+  let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
 
 /* ---------- texture « carte IGN » ---------- */
@@ -673,7 +674,7 @@ function setMode(m,at){
   if(typeof stopGuide==='function'&&guide)stopGuide();
   const prev=mode;mode=m;
   for(const [id,k] of [['#mAir','air'],['#mBal','balloon'],['#mWalk','walk'],['#mBike','bike'],['#mCar','car'],['#mFly','fly']])$(id).setAttribute('aria-pressed',m===k);
-  $('#modeIco').textContent={air:'🧭',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Explorer':{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Soucoupe roulante',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
+  $('#modeIco').textContent={air:'🚲',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Se déplacer':{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Soucoupe roulante',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
   const touch=matchMedia('(pointer:coarse)').matches;
   if((m==='bike'||m==='walk')&&exag>1.5&&prevExag==null){prevExag=exag;setExag(1.5);}
   if(m!=='bike'&&m!=='walk'&&prevExag!=null){const e=prevExag;prevExag=null;setExag(e);}
@@ -712,7 +713,8 @@ function vehStep(dt){
   if(veh.crash){f=0;turn=0;}
   const fast=keys.ShiftLeft||keys.ShiftRight||runToggle,vmax=fast?S.f:S.v,target=f*(f<0&&!air?0.35:1)*vmax;
   veh.v+=(target-veh.v)*Math.min(1,dt*(Math.abs(target)>Math.abs(veh.v)?S.acc:S.acc*2));
-  veh.yaw+=turn*dt*S.turn*(air?1:Math.min(1,0.3+Math.abs(veh.v)/5))*(mode==='car'&&Math.abs(veh.v)>60?0.6:1);
+  if((f||turn||Math.abs(veh.v)>0.5)&&performance.now()-(veh.dragT||0)>900){veh.co=Math.atan2(Math.sin(veh.co),Math.cos(veh.co));veh.co-=veh.co*Math.min(1,dt*2.5);}
+  veh.yaw+=turn*dt*S.turn*(air?1:Math.min(1,0.55+Math.abs(veh.v)/5))*(mode==='car'&&Math.abs(veh.v)>60?0.6:1);
   const rev=(mode==='balloon'||mode==='fly'||mode==='car')?-1:1,fx=-Math.sin(veh.yaw)*rev,fy=Math.cos(veh.yaw)*rev,g=G();
   const inb=(x,y)=>x>g.x0+3&&x<g.x0+g.W-3&&y>g.y0+3&&y<g.y0+g.H-3;
   const nx=veh.x+fx*veh.v*dt,ny=veh.y+fy*veh.v*dt;
@@ -881,7 +883,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261204q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261204r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1079,7 +1081,7 @@ function closePanel(){const p=$('#panel');p.style.display='none';p.dataset.w='';
 function setupUI(){
   const cv=renderer.domElement,ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null,drag=null;
   cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(mode!=='air'){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);}});
-  cv.addEventListener('pointermove',e=>{if(mode!=='air'&&drag){veh.co-=(e.clientX-drag[0])*0.006;veh.cp=Math.max(-0.15,Math.min(1.35,veh.cp+(e.clientY-drag[1])*0.004));drag=[e.clientX,e.clientY];}});
+  cv.addEventListener('pointermove',e=>{if(mode!=='air'&&drag){veh.dragT=performance.now();veh.co-=(e.clientX-drag[0])*0.006;veh.cp=Math.max(-0.15,Math.min(1.35,veh.cp+(e.clientY-drag[1])*0.004));drag=[e.clientX,e.clientY];}});
   cv.addEventListener('wheel',e=>{if(mode==='air')return;veh.cd=Math.max(0.35,Math.min(4,veh.cd*(e.deltaY>0?1.12:0.89)));e.preventDefault();},{passive:false});
   cv.addEventListener('dblclick',e=>{if(mode!=='air')veh.co=0;});
   cv.addEventListener('pointerup',e=>{drag=null;if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||mode!=='air')return;
@@ -1125,13 +1127,15 @@ function setupUI(){
   BL.forEach(B=>{const t=B.t;if(t['addr:street']||t.name)items.push({txt:[t.name,t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),B});});
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const q=$('#q'),sug=$('#sug');
-  q.addEventListener('input',()=>{const s=norm(q.value.trim());if(s.length<2){sug.style.display='none';return;}
-    const ws=s.split(/\s+/),r=items.filter(o=>{const t=norm(o.txt);return ws.every(w=>t.includes(w));}).slice(0,12);
-    sug.innerHTML=r.length?r.map((o,k)=>`<button data-k="${k}">${esc(o.txt)}</button>`).join(''):'<div style="padding:9px 10px;color:var(--mut)">Aucun résultat</div>';sug.style.display='block';sug._r=r;});
+  for(const o of items)o.n=norm(o.txt);let qT=0;
+  q.addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(search,180);});
+  function search(){const s=norm(q.value.trim());if(s.length<2){sug.style.display='none';return;}
+    const ws=s.split(/\s+/),r=[];for(const o of items){if(ws.every(w=>o.n.includes(w))){r.push(o);if(r.length>=12)break;}}
+    sug.innerHTML=r.length?r.map((o,k)=>`<button data-k="${k}">${esc(o.txt)}</button>`).join(''):'<div style="padding:9px 10px;color:var(--mut)">Aucun résultat</div>';sug.style.display='block';sug._r=r;}
   sug.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;if(innerWidth<=700){document.body.classList.remove('m-search');$('#tSearch').setAttribute('aria-pressed',false);}const it=sug._r[+bt.dataset.k];sug.style.display='none';q.value=it.txt;
     if(mode!=='air')setMode('air');
     if(it.o){showPoi(it.o,false);flyTo(it.o.x,it.o.y,300);}else{const g=bGroup.children.find(m=>m.userData===it.B);if(g){flyTo(it.B.cx,it.B.cy);showBuilding(g);}}});
-  q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=sug.querySelector('button');f&&f.click();}if(e.key==='Escape')sug.style.display='none';});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qT);search();const f=sug.querySelector('button');f&&f.click();}if(e.key==='Escape')sug.style.display='none';});
 }
 }
 </script>
