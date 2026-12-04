@@ -71,6 +71,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #modeMenu .mh{font:600 12px Inter,sans-serif;color:var(--mut);padding:2px 4px 6px}
 #ride{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;display:none;z-index:11;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #rideBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:12px;align-items:center;z-index:12;background:rgba(255,255,255,.92);padding:8px 10px 8px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;white-space:nowrap}
+#chuteBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:12px;align-items:center;z-index:12;background:rgba(255,255,255,.92);padding:10px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;white-space:nowrap}
+body.chuting .lab,body.chuting .pin,body.chuting #run,body.chuting #alt,body.chuting #speed,body.chuting #near,body.chuting #help,body.chuting #guidebar,body.chuting #ride{display:none!important}
 body.riding .lab,body.riding .pin,body.riding #joy,body.riding #run,body.riding #alt,body.riding #speed,body.riding #near,body.riding #help,body.riding #guidebar,body.riding #ride{display:none!important}
 #joy{position:fixed;left:22px;bottom:40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);display:none;touch-action:none}
 #joy b{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9)}
@@ -119,7 +121,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 <div id="help" class="card">Z Q S D ou flèches pour avancer · Maj pour aller à vitesse voiture · glisser la souris pour regarder</div>
 <div id="speed" class="card">0 km/h</div>
 <div id="joy" aria-hidden="true"><b></b></div>
-<button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
+<button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="chuteBar"><b>🪂 Parachute</b><span id="chuteSp"></span><small>← → pour se diriger</small></div><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
 <button id="run" class="btn" aria-pressed="false">Rapide</button><div id="alt"><button class="btn" id="aUp" aria-label="Monter">▲</button><button class="btn" id="aDn" aria-label="Descendre">▼</button></div>
 <div id="attr" title="Sources des données"><span class="short">i</span><span class="full">Relief et photo : <a href="https://geoportail.wallonie.be">SPW</a> (LiDAR 2021-22, ortho 2025) · Carte : © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -150,7 +152,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261204s').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261204t').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -162,7 +164,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261204s').then(r=>r.json()),fetch('lieux.json?v=20261204s').then(r=>r.json()),fetch('services.json?v=20261204s').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261204s').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261204t').then(r=>r.json()),fetch('lieux.json?v=20261204t').then(r=>r.json()),fetch('services.json?v=20261204t').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261204t').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -254,7 +256,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261204s').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261204t').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -887,7 +889,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261204s').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261204t').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1040,15 +1042,35 @@ function stepPark(dt){if(!park)return;parkT+=dt;const u=park.userData,t=parkT;
     camera.lookAt(look);ride.t+=dt;$('#rideSp').textContent=Math.round(v*3.6)+' km/h · '+Math.round(p.y-Y(p.x,-p.z))+' m';if(ride.done)rideStop();}}
 function parkNear(){if(!park)return false;if(mode==='air'){const t=controls.target;return Math.hypot(t.x-PARK.x,-t.z-PARK.y)<700&&camera.position.distanceTo(t)<3000;}return Math.hypot(veh.x-PARK.x,veh.y-PARK.y)<520;}
 function rideStart(){if(!park||ride)return;ride={prev:mode,t:0};park.userData.co.u=0.002;if(mode==='air')controls.enabled=false;document.body.classList.add('riding');$('#info').style.display='none';$('#ride').style.display='none';$('#rideBar').style.display='flex';}
-function rideStop(){if(!ride)return;const prev=ride.prev;ride=null;camera.up.set(0,1,0);document.body.classList.remove('riding');$('#rideBar').style.display='none';controls.enabled=true;
+function rideStop(jump){if(!ride)return;const prev=ride.prev;ride=null;camera.up.set(0,1,0);
+  if(jump){const co=park.userData.co,p=co.curve.getPointAt(co.u),q=co.curve.getPointAt((co.u+0.002)%1);if(p.y-Y(p.x,-p.z)>15){chuteStart(p,Math.atan2(-(300-p.x),1300+p.z));return;}}document.body.classList.remove('riding');$('#rideBar').style.display='none';controls.enabled=true;
   const p=W2(PARK.x+262,PARK.y-60);if(prev==='air'){controls.target.set(p[0],Y(p[0],p[1]),-p[1]);camera.position.set(p[0]+260,Y(p[0],p[1])+220,-p[1]+260);controls.update();}else setMode(prev,[p[0]+18,p[1],Math.PI/2]);}
 function W2(x,y){return [x,y];}
+
+/* ---------- parachute : on saute des montagnes russes et Sainte Ode descend doucement ---------- */
+let chute=null;
+function chuteStart(p,yaw){$('#rideBar').style.display='none';document.body.classList.remove('riding');document.body.classList.add('chuting');controls.enabled=false;
+  const g=new THREE.Group(),can=new THREE.Mesh(new THREE.SphereGeometry(5.5,24,10,0,Math.PI*2,0,Math.PI/2.4),new THREE.MeshLambertMaterial({map:stripeTex('#ff006e','#ffbe0b',12),side:THREE.DoubleSide}));
+  can.position.y=7.5;can.scale.set(0.05,0.05,0.05);g.add(can);
+  for(const [a,b] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const v=new THREE.Vector3(a*3.6,7.6,b*3.6),l=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,v.length(),4),new THREE.MeshBasicMaterial({color:0x444444}));
+    l.position.copy(v).multiplyScalar(0.5);l.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());l.visible=false;g.add(l);}
+  const tex=new THREE.TextureLoader().load('img/ode_b180.png'),spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));spr.scale.set(1.6,2.2,1);spr.position.y=-0.6;g.add(spr);
+  if(matchMedia('(pointer:coarse)').matches)$('#joy').style.display='block';g.position.copy(p);scene.add(g);chute={g,can,yaw,vy:0,t:0,x:p.x-Math.sin(yaw)*30,y:-p.z+Math.cos(yaw)*30,h:p.y-4};$('#chuteBar').style.display='flex';}
+function stepChute(dt){const c=chute;c.t+=dt;const open=c.t>1.2;
+  if(!open)c.vy=Math.min(28,c.vy+9.81*dt);else{c.vy+=(9-c.vy)*Math.min(1,dt*1.8);const k=Math.min(1,(c.t-1.2)/0.8);c.can.scale.setScalar(0.05+0.95*k*(2-k));c.g.children.forEach(o=>{if(o.geometry&&o.geometry.type==='CylinderGeometry')o.visible=k>0.6;});}
+  let turn=-joy.x;if(keys.ArrowLeft||keys.KeyA)turn+=1;if(keys.ArrowRight||keys.KeyD)turn-=1;c.yaw+=turn*dt*0.9;
+  const fwd=open?10:4;c.x+=-Math.sin(c.yaw)*fwd*dt;c.y+=Math.cos(c.yaw)*fwd*dt;c.h-=c.vy*dt;
+  const gh=Y(c.x,c.y);c.g.position.set(c.x,c.h,-c.y);c.g.rotation.y=c.yaw;c.can.rotation.z=Math.sin(c.t*1.3)*0.05-turn*0.15;
+  const bx=Math.sin(c.yaw),by=-Math.cos(c.yaw);camera.position.set(c.x+bx*24,c.h+5,-(c.y+by*24));camera.lookAt(c.x,c.h+4.5,-c.y);
+  $('#chuteSp').textContent=Math.max(0,Math.round(c.h-gh))+' m';
+  if(c.h<=gh+0.6)chuteEnd();}
+function chuteEnd(){const c=chute;chute=null;scene.remove(c.g);c.g.traverse(o=>{if(o.geometry)o.geometry.dispose();});document.body.classList.remove('chuting');$('#chuteBar').style.display='none';controls.enabled=true;setMode('walk',[c.x,c.y,c.yaw]);}
 function showPark(){card(`<span class="tag">Pour rire 🎡</span><h2>Ode Land</h2><p>Le parc d'attractions secret de Sainte-Ode : des montagnes russes qui frôlent les nuages, une grande roue, un carrousel, une tour de chute et des chaises volantes. Bon, il n'existe pas vraiment… mais ici, tout est permis !</p>
   <div class="acts"><button class="btn go1" data-a="ride">🎢 Faire un tour de montagnes russes</button><button class="btn" data-a="walk">🚶 Visiter à pied</button></div>`);
   $('#info').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='ride')rideStart();else{stopGuide();setMode('walk',[PARK.x+PARK.R+20,PARK.y,Math.PI/2]);$('#info').style.display='none';}});}
 
 function frame(dt){
-  stepPark(dt);if(ride){renderer.render(scene,camera);return;}
+  stepPark(dt);if(ride){renderer.render(scene,camera);return;}if(chute){stepChute(dt);renderer.render(scene,camera);return;}
   if((rideT+=dt)>0.4){rideT=0;$('#ride').style.display=parkNear()?'block':'none';}
   updHD();updStreets(dt||0.016);
   if(mode!=='air')vehStep(dt);else{airKeys(dt);controls.update();const cp=camera.position,gy=Y(cp.x,-cp.z)+25;if(cp.y<gy){cp.y=gy;const t=controls.target,ty=Y(t.x,-t.z);if(t.y<ty)t.y=ty;camera.lookAt(t);}}
@@ -1239,7 +1261,7 @@ function setupUI(){
   $('#tMenu').onclick=()=>tg('m-menu','#tMenu');$('#tSearch').onclick=()=>tg('m-search','#tSearch');
   $('#attr').onclick=e=>{if(e.target.tagName!=='A')$('#attr').classList.toggle('open');};
   for(const id of ['#mAir','#mBal','#mWalk','#mBike','#mCar','#mFly','#bLieux','#bRoutes','#bPrat'])$(id).addEventListener('click',()=>{if(innerWidth<=700){document.body.classList.remove('m-menu');$('#tMenu').setAttribute('aria-pressed',false);}});
-  $('#ride').onclick=rideStart;$('#rideX').onclick=rideStop;
+  $('#ride').onclick=rideStart;$('#rideX').onclick=()=>rideStop(true);
   $('#bLab').onclick=e=>{labelsOn=!labelsOn;e.target.setAttribute('aria-pressed',labelsOn);};
   $('#bStreet').onclick=e=>{stOn=!stOn;e.target.setAttribute('aria-pressed',stOn);if(!stOn)stClear();};
   $('#bRoutes').onclick=()=>openPanel('routes');$('#bLieux').onclick=()=>openPanel('lieux');$('#bPrat').onclick=()=>openPanel('prat');
