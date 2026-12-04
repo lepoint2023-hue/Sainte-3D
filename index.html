@@ -1031,13 +1031,13 @@ function stepPark(dt){if(!park)return;parkT+=dt;const u=park.userData,t=parkT;
   u.sw.topp.rotation.y=-t*1.1;for(const a of u.sw.swings)a.rotation.z=0.75;
   const co=u.co,i=Math.floor(co.u*co.N)%co.N,y=co.sp[i].y,ytop=co.sp[co.top].y;
   let v;if(co.u<co.lift[1])v=co.u<co.lift[0]?8:14;else if(co.u<co.pan[1])v=3.5;else v=Math.min(42,Math.sqrt(Math.max(110,2*9.81*(ytop+4-y))));if(co.u>0.975)v=Math.min(v,8);
-  co.u=(co.u+v*dt/co.len)%1;const Ui=k=>co.U[Math.floor(k*co.N)%co.N];
+  const uPrev=co.u;co.u=(co.u+v*dt/co.len)%1;if(ride&&co.u<uPrev)ride.done=true;const Ui=k=>co.U[Math.floor(k*co.N)%co.N];
   co.train.children.forEach((car,k)=>{const uu=((co.u-k*3.6/co.len)%1+1)%1,p=co.curve.getPointAt(uu),q=co.curve.getPointAt((uu+0.001)%1);car.position.copy(p);car.up.copy(Ui(uu));car.lookAt(q);});
   if(ride){const p=co.curve.getPointAt(co.u),q=co.curve.getPointAt((co.u+0.004)%1),U0=Ui(co.u);camera.up.copy(U0);camera.position.copy(p).addScaledVector(U0,2.4);
     const look=q.clone().addScaledVector(U0,1.6);
     if(co.u>co.pan[0]-0.01&&co.u<co.pan[1]+0.01){const f=Math.min(1,Math.max(0,(co.u-co.pan[0]+0.01)/(co.pan[1]-co.pan[0]+0.02))),w=Math.sin(f*Math.PI);
       const vc=new THREE.Vector3(300,Y(300,1300),-1300).sub(camera.position).normalize().multiplyScalar(look.distanceTo(camera.position)).add(camera.position);look.lerp(vc,Math.min(1,w*1.6));}
-    camera.lookAt(look);ride.t+=dt;$('#rideSp').textContent=Math.round(v*3.6)+' km/h · '+Math.round(p.y-Y(p.x,-p.z))+' m';if(ride.t>3&&co.u<0.01)rideStop();}}
+    camera.lookAt(look);ride.t+=dt;$('#rideSp').textContent=Math.round(v*3.6)+' km/h · '+Math.round(p.y-Y(p.x,-p.z))+' m';if(ride.done)rideStop();}}
 function parkNear(){if(!park)return false;if(mode==='air'){const t=controls.target;return Math.hypot(t.x-PARK.x,-t.z-PARK.y)<700&&camera.position.distanceTo(t)<3000;}return Math.hypot(veh.x-PARK.x,veh.y-PARK.y)<520;}
 function rideStart(){if(!park||ride)return;ride={prev:mode,t:0};park.userData.co.u=0.002;if(mode==='air')controls.enabled=false;document.body.classList.add('riding');$('#info').style.display='none';$('#ride').style.display='none';$('#rideBar').style.display='flex';}
 function rideStop(){if(!ride)return;const prev=ride.prev;ride=null;camera.up.set(0,1,0);document.body.classList.remove('riding');$('#rideBar').style.display='none';controls.enabled=true;
