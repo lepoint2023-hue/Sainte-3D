@@ -1,0 +1,722 @@
+[
+{
+"id": "tillet",
+"nom": "Tillet",
+"type": "village",
+"x": -16,
+"y": 33,
+"texte": "Tillet est l'une des trois anciennes communes, avec Amberloup et Lavacherie, qui forment Sainte-Ode depuis la fusion. Le village se niche au creux d'une vallée ardennaise, entouré de prés, de haies et de forêts.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "eglise",
+"nom": "Église Saint-Ouen",
+"type": "patrimoine",
+"x": 74,
+"y": 155,
+"texte": "La paroisse de Tillet remonte au moins au IXe siècle, sous le patronage de saint Ouen. Détruite lors de la bataille des Ardennes, l'église a été reconstruite en 1953 ; on la reconnaît à son clocher séparé de la nef. Elle conserve de précieux fonts baptismaux romans, taillés dans l'arkose de Vielsalm.",
+"pratique": "Entrée gratuite, parking sur place. Horaires : office du tourisme de Sainte-Ode.",
+"source": "https://www.info-lux.com/?p=1590057"
+},
+{
+"id": "gayet",
+"nom": "La pierre du Gayet",
+"type": "patrimoine",
+"x": -19,
+"y": 92,
+"texte": "« Gayet » (ou Gaët) signifie taureau en wallon. Cette très ancienne pierre trônait autrefois au centre du village, à l'ombre des vieux tilleuls. La tradition veut qu'on y ait sacrifié des taureaux à d'anciennes divinités ; au Moyen Âge, tout étranger arrivant à Tillet devait y grimper et boire d'un trait un broc de lait. Un fragment serait aujourd'hui pris dans la maçonnerie du calvaire, l'autre servirait de petit pont sur un ruisseau.",
+"pratique": "Emplacement approximatif : au calvaire, près du centre du village. Curiosité locale n° 8 de la carte de promenades.",
+"source": "https://www.paysdebastogne.be/details/ALD-01-08H4-1EZN&type=11/"
+},
+{
+"id": "dolmen",
+"nom": "Banc-dolmen",
+"type": "curiosite",
+"x": -39,
+"y": 107,
+"texte": "Un banc en pierre en forme de dolmen, accompagné d'un panneau explicatif, à deux pas du calvaire.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "foot",
+"nom": "Terrain de football",
+"type": "sport",
+"x": -300,
+"y": 257,
+"texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "vue",
+"nom": "Point de vue sur Tillet",
+"type": "vue",
+"x": 663,
+"y": 930,
+"regard": [
+0,
+80
+],
+"texte": "Depuis ces hauteurs, on découvre tout le village blotti au fond de sa vallée. Un des plus beaux panoramas sur Tillet.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "piquenique",
+"nom": "Aire de repos des hauteurs",
+"type": "repos",
+"x": 190,
+"y": 912,
+"texte": "Table de pique-nique et banc, sur le plateau au nord du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "forges",
+"nom": "Chapelle de la rue des Forges",
+"type": "patrimoine",
+"x": 206,
+"y": -157,
+"texte": "Petite chapelle de village, le long de la rue des Forges.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "beauplateau",
+"nom": "Beauplateau",
+"type": "village",
+"x": 176,
+"y": -1365,
+"texte": "Hameau de Tillet, au sud du village. Son ancien couvent fait partie des sites de la route historique de Sainte-Ode. Le Petit Château de Beauplateau, manoir de 1837, accueille aujourd'hui des hôtes. Un panneau présente les promenades balisées, dont les circuits T7 et T8 qui partent du domaine.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "gerimont",
+"nom": "Gérimont",
+"type": "village",
+"x": 1004,
+"y": -913,
+"texte": "Hameau de Tillet, avec sa petite chapelle, le long de la rue du Lavoir.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix1",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -913,
+"y": -397,
+"texte": "Croix de chemin avec un banc, à l'ouest du village.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix2",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": 585,
+"y": -660,
+"texte": "Croix de chemin avec un banc, rue de la Grotte.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "croix3",
+"nom": "Croix de chemin",
+"type": "croix",
+"x": -339,
+"y": -1156,
+"texte": "Croix de chemin près du chemin du Bierzy.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "rancourt",
+"nom": "Gîtes du Rancourt",
+"type": "hebergement",
+"x": 55,
+"y": -8,
+"texte": "Deux gîtes au cœur de Tillet : « Le Logis » (8 personnes + 1, 4 chambres, terrain clos, aire de jeux, animaux acceptés) et « Sous la Grange » (6 personnes, jardin et terrasse). Ensemble, jusqu'à 15 personnes.",
+"pratique": "Rue des Forges 7 · 061 22 39 33 · gitedurancourt.be",
+"source": "https://www.gitedurancourt.be"
+},
+{
+"id": "natmouv",
+"nom": "Nature & Mouvement – Roulotte des Blanches Pierres",
+"type": "loisir",
+"x": -128,
+"y": 15,
+"texte": "Roulotte en bois pour 2 personnes, sans Wi-Fi ni télévision, avec toilette sèche et terrasse face aux chevaux et aux ânes. Accueil équestre et activités nature.",
+"pratique": "Rue des Blanches Pierres 3, Tillet · 0479 06 24 86 · natureetmouvement.be",
+"source": "https://www.natureetmouvement.be"
+},
+{
+"id": "amberloup",
+"nom": "Amberloup",
+"type": "village",
+"x": -194,
+"y": 2189,
+"texte": "Village de la vallée de l'Ourthe occidentale, au nord de Tillet. C'est à Amberloup, rue des Trois Ponts 46, que se trouve la maison communale de Sainte-Ode. Son église Saint-Martin est l'un des lieux les plus anciens de la commune.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "stmartin",
+"nom": "Église Saint-Martin d'Amberloup",
+"type": "patrimoine",
+"x": -335,
+"y": 2127,
+"texte": "Selon la tradition, l'église a été bâtie à l'emplacement d'un temple païen du IIIe siècle. Au-dessus de la porte, une pierre porte l'inscription « Curia Arduen… » : à l'époque romaine, Amberloup aurait abrité un poste où des fonctionnaires impériaux géraient la forêt d'Ardenne.",
+"pratique": "Rue de la Vallée de l'Ourthe, Amberloup. Curiosité locale n° 1 de la carte de promenades.",
+"source": "https://openchurches.pcc40.test.voxteneo.com/en/node/14369"
+},
+{
+"id": "commune",
+"nom": "Maison communale de Sainte-Ode",
+"type": "patrimoine",
+"x": -389,
+"y": 2919,
+"texte": "L'administration communale de Sainte-Ode se trouve à Amberloup, rue des Trois Ponts 46, près du Moulin des Trois Ponts. Le CPAS et l'Agence de Développement Local (répertoire des commerçants et producteurs) sont à la même adresse.",
+"source": "https://www.sainte-ode.be",
+"pratique": "Rue des Trois Ponts 46, 6680 Amberloup · commune 061 21 04 40 (contact@sainte-ode.be) · ADL 061 21 04 47 · CPAS 061 21 04 50",
+"zone": "Amberloup"
+},
+{
+"id": "troisponts",
+"nom": "Pêcherie des Trois Ponts",
+"type": "horeca",
+"x": -349,
+"y": 2916,
+"texte": "Pêcherie, taverne et restaurant au bord de l'Ourthe, au Moulin des Trois Ponts.",
+"pratique": "Rue des Trois Ponts 44, Amberloup · 061 68 81 57 · pecherietroisponts.be",
+"source": "https://pecherietroisponts.be/"
+},
+{
+"id": "lavacherie",
+"nom": "Lavacherie",
+"type": "village",
+"x": -1170,
+"y": 4734,
+"texte": "Le village le plus au nord de la commune, au cœur de la vallée de l'Ourthe occidentale et du Parc naturel des Deux Ourthes.",
+"source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/"
+},
+{
+"id": "staubin",
+"nom": "Église Saints-Aubin-et-Antoine",
+"type": "patrimoine",
+"x": -1315,
+"y": 4809,
+"texte": "L'église de Lavacherie a été bâtie en 1836 à l'emplacement d'une ancienne chapelle. De style néogothique, elle est enduite et précédée d'une tour d'entrée. On y vient pour ses vitraux et son chemin de croix, repris parmi les curiosités locales de la carte de promenades (n° 7).",
+"source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/"
+},
+{
+"id": "monument",
+"nom": "Monument aux morts de Lavacherie",
+"type": "patrimoine",
+"x": -1284,
+"y": 4834,
+"texte": "Monument aux victimes des guerres, près de l'église.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "stroch",
+"nom": "Chapelle Saint-Roch",
+"type": "patrimoine",
+"x": -842,
+"y": 4929,
+"texte": "Petite chapelle à l'est de Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "bonnedame",
+"nom": "Chapelle de la Bonne Dame",
+"type": "patrimoine",
+"x": -1986,
+"y": 6464,
+"texte": "C'est ici que la commune a trouvé son nom. Vers 1572, le maître de forges Jehan Piret obtint le droit d'y installer une forge ; conscient des dangers du travail du fer, il plaça ses forges sous la protection de sainte Ode et fit bâtir ce sanctuaire de schiste et sa fontaine. Le lieu-dit, puis toute la commune, prirent le nom de Sainte-Ode.",
+"pratique": "Accès libre. Selon la tradition, on vient encore s'y frotter les yeux avec l'eau de la source. Curiosité locale n° 6 de la carte de promenades.",
+"source": "https://www.info-lux.com/?p=1570415"
+},
+{
+"id": "vueourthe",
+"nom": "Point de vue sur la vallée de l'Ourthe",
+"type": "vue",
+"x": -46,
+"y": 4333,
+"regard": [
+-1170,
+4734
+],
+"texte": "Panorama sur la vallée de l'Ourthe occidentale et le village de Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "lejardin",
+"nom": "Château de Le Jardin",
+"type": "patrimoine",
+"x": -1132,
+"y": 3296,
+"texte": "Ancienne demeure au hameau de Le Jardin, entre Amberloup et Lavacherie.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "footso",
+"nom": "Terrain de football de l'U.S. Sainte-Ode",
+"type": "sport",
+"x": 33,
+"y": 2634,
+"texte": "Le terrain de l'U.S. Sainte-Ode, au sud d'Amberloup.",
+"source": "https://www.openstreetmap.org/"
+},
+{
+"id": "tonny",
+"nom": "Camping Tonny",
+"type": "hebergement",
+"x": -1272,
+"y": 1868,
+"texte": "Camping au bord de l'Ourthe, au hameau de Tonny, avec terrasse, taverne et petite restauration.",
+"pratique": "Rue des Rainettes 1, Tonny · 061 68 82 85 · campingtonny.be",
+"source": "https://campingtonny.be/"
+},
+{
+"id": "orti",
+"nom": "Le Relais d'Orti",
+"type": "horeca",
+"x": -94,
+"y": 2832,
+"texte": "Hôtel, bistro et restaurant gastronomique à Amberloup, à deux pas de la réserve d'Orti.",
+"pratique": "Rue des Trois Ponts 29 · 061 55 90 29 · lerelaisdorti.be",
+"source": "https://lerelaisdorti.be"
+},
+{
+"id": "pontfosset",
+"nom": "Pont de Fosset",
+"type": "patrimoine",
+"x": 2098,
+"y": 2180,
+"texte": "On l'appelle « pont romain », mais ce pont à trois arches qui enjambe le Laval date du XIXe siècle. Le peintre Fernand Khnopff, qui passait ses vacances à Fosset, l'a peint à de nombreuses reprises ; il a inspiré les armoiries de la commune, créées pour le cinquantième anniversaire de la Libération.",
+"pratique": "Départ de la promenade T1 du Pont de Fosset (6,6 km). Curiosité locale n° 4 de la carte de promenades.",
+"source": "https://www.komoot.com/highlight/3828444",
+"zone": "Tillet"
+},
+{
+"id": "si",
+"nom": "Syndicat d'Initiative de Sainte-Ode",
+"type": "info",
+"x": 95,
+"y": 2585,
+"texte": "Le point de contact pour les visiteurs : brochures, itinéraires, agenda des événements et renseignements. On y trouve la carte de promenades de Sainte-Ode (1:25 000, 8 €) et la bière « Cuvée de la Jonquille ». C'est aussi là qu'il faut signaler un problème sur un itinéraire.",
+"pratique": "Rue de la Gare 5, 6680 Sainte-Ode · 061 32 88 01 · info@sainte-ode-tourisme.be · www.sainte-ode-tourisme.be",
+"source": "https://www.sainte-ode-tourisme.be"
+},
+{
+"id": "reserveorti",
+"nom": "Réserve naturelle d'Orti",
+"type": "curiosite",
+"x": 337,
+"y": 3543,
+"texte": "Zone humide d'environ 20 hectares, dans une dépression entre le Laval et l'Ourthe occidentale. L'étang date d'environ 1900 ; le site a été restauré notamment par le programme européen LIFE Loutre (2005-2011). Oiseaux, insectes, amphibiens et flore des milieux humides s'y observent, en restant discret et sur les sentiers.",
+"pratique": "Réserve naturelle domaniale. Curiosité locale n° 2 de la carte de promenades. Accès par l'aire d'accueil d'Orti.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/nature/"
+},
+{
+"id": "fontaine",
+"nom": "Fontaine Sainte-Ode",
+"type": "patrimoine",
+"x": -1975,
+"y": 6458,
+"texte": "Juste à côté de la chapelle de la Bonne Dame, la source coule dans une petite vasque en forme de coquillage. La tradition locale prête à son eau des vertus pour les yeux, et les pèlerins viennent encore s'y frotter les paupières.",
+"pratique": "Accès libre, à côté de la chapelle.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/"
+},
+{
+"id": "coucou",
+"nom": "Rocher du Coucou",
+"type": "vue",
+"x": -1660,
+"y": 6579,
+"texte": "Point de vue sur la vallée de l'Ourthe occidentale, au-dessus de la Bonne Dame. On y monte par une promenade au départ de Lavacherie. Plus haut dans la vallée, la documentation locale signale les « remparts du Cheslin », interprétés comme un ancien refuge de l'âge du Fer.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/nature/"
+},
+{
+"id": "aireorti",
+"nom": "Aire d'accueil d'Orti",
+"type": "repos",
+"x": -14,
+"y": 2952,
+"texte": "À l'entrée de la réserve d'Orti : barbecue couvert, tables, bancs, abri, modules de jeux, terrain de pétanque, verger et rucher. C'est le départ du Sentier artistique d'Orti « Itinérance aquatique » (environ 3,5 km, 9 œuvres d'art dans la nature, gratuit, toute l'année) et du Nordic Circuit Training (3,4 km, panneaux d'échauffement, de technique et d'étirements).",
+"pratique": "Réservation des grilles barbecue : Syndicat d'Initiative, 061 32 88 01. Bottes ou bottines conseillées par temps humide sur le sentier.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/"
+},
+{
+"id": "pharmacie",
+"nom": "Pharmacie Hubermont",
+"type": "sante",
+"x": -873,
+"y": 1780,
+"texte": "La pharmacie de la commune.",
+"pratique": "Rue de la Vallée de l'Ourthe 79, Amberloup · 061 68 84 17. Horaires à vérifier par téléphone.",
+"source": "https://www.sainte-ode.be"
+},
+{
+"id": "proxy",
+"nom": "Proxy Delhaize Lavacherie",
+"type": "commerce",
+"x": -1238,
+"y": 4600,
+"texte": "Supérette de Lavacherie, accessible en fauteuil roulant, avec un distributeur automatique devant le magasin.",
+"pratique": "Rue d'Amberloup 18, Lavacherie · 061 68 90 08 · lun.-sam. 8 h 30-19 h, dim. 8 h 30-12 h 30 (selon OpenStreetMap, à vérifier)."
+},
+{
+"id": "ligot",
+"nom": "Boucherie Ligot",
+"type": "commerce",
+"x": -1295,
+"y": 4821,
+"texte": "Boucherie, charcuterie et traiteur.",
+"pratique": "Place de l'Église 18, Lavacherie · 061 68 80 19"
+},
+{
+"id": "gevray",
+"nom": "Ferme du Gevray",
+"type": "ferme",
+"x": 744,
+"y": 4209,
+"texte": "Céréales et boulangerie artisanale : farines et pains de la ferme.",
+"pratique": "Rue des Tombelles, Amberloup · commandes 0493 08 23 41",
+"zone": "Amberloup"
+},
+{
+"id": "corti",
+"nom": "Ferme Le Jardin – Les Fromages du Corti",
+"type": "ferme",
+"x": -1103,
+"y": 3451,
+"texte": "Ferme bio diversifiée : vaches laitières et viandeuses, chèvres, lapins, basse-cour, céréales et fourrages. Fromages au lait cru de vache, lait et œufs en libre-service, 24 h sur 24.",
+"pratique": "Rue Le Jardin 21, Lavacherie · fromagerie 0497 81 28 66 · deux gîtes à la ferme : Le Jardin B (9 personnes) et Le Jardin C (4 personnes), 061 68 81 89"
+},
+{
+"id": "tempsretrouve",
+"nom": "Le Temps Retrouvé",
+"type": "loisir",
+"x": 1634,
+"y": 4440,
+"texte": "Concerts de musique classique à Herbaimont.",
+"pratique": "Rue du Hadja 1 · 0498 83 65 19. Programme sur réservation.",
+"zone": "Amberloup"
+},
+{
+"id": "primordia",
+"nom": "Le Primordia",
+"type": "horeca",
+"x": 157,
+"y": -1460,
+"texte": "Restaurant et traiteur au Domaine de Beauplateau.",
+"pratique": "Allée des Hêtres 16, Tillet · 061 68 90 75 · leprimordia.be"
+},
+{
+"id": "fritestop",
+"nom": "N&B Fritestop",
+"type": "horeca",
+"x": 179,
+"y": 2543,
+"texte": "Friterie."
+},
+{
+"id": "maisonjules",
+"nom": "Maison Jules",
+"type": "hebergement",
+"x": -973,
+"y": 2167,
+"texte": "Maison d'hôtes.",
+"pratique": "0496 87 65 34 · maison-jules.be"
+},
+{
+"id": "wachirock",
+"nom": "Domaine de Wachirock",
+"type": "hebergement",
+"x": 1535,
+"y": 2802,
+"texte": "Camping avec restaurant-brasserie.",
+"pratique": "Wachirock 1 · 061 68 81 31 (coordonnées à confirmer)."
+},
+{
+"id": "menil",
+"nom": "Ferme du Menil – Au Mouton Mauve",
+"type": "ferme",
+"x": 1460,
+"y": 1560,
+"zone": "Tillet",
+"texte": "Élevage de moutons au hameau de Menil, avec un gîte à la ferme et une salle polyvalente. La ferme fait partie des 25 sites de la route historique de Sainte-Ode. Visites et ateliers pédagogiques pour enfants sur demande.",
+"pratique": "Chemin des Trois Granges 2B · gîte « Au Mouton Mauve » : 2 à 3 personnes, ouvert toute l'année, vue sur l'étang et les moutons, terrasse, barbecue · 0487 42 73 74",
+"source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/"
+},
+{
+"id": "lucbourguignon",
+"nom": "Ferme Luc-Bourguignon",
+"type": "ferme",
+"x": 1044,
+"y": -971,
+"zone": "Tillet",
+"texte": "Élevage familial de bovins (Blanc Bleu Belge croisé Maine-Anjou). Colis de viande de bœuf en vente directe.",
+"pratique": "Rue du Lavoir 64, Gérimont · sur réservation au 0497 03 28 78"
+},
+{
+"id": "maraisorti",
+"nom": "Le Marais d'Orti",
+"type": "ferme",
+"x": -78,
+"y": 2848,
+"zone": "Amberloup",
+"texte": "Maraîchage et élevage : fruits et légumes de saison.",
+"pratique": "Rue des Trois Ponts 29, Amberloup · vente de fruits et légumes, jours à vérifier auprès de la ferme."
+},
+{
+"id": "fermeorti",
+"nom": "Ferme d'Orti",
+"type": "ferme",
+"x": 379,
+"y": 2659,
+"zone": "Amberloup",
+"texte": "Élevage bovin à Amberloup : colis de viande de vache vendus à la ferme. Le gîte de la ferme se loue en entier pour une famille ou un groupe, avec piscine extérieure en saison, prêt gratuit de vélos et jardin ; animaux admis.",
+"pratique": "Rue de la Vallée de l'Ourthe 3 · gîte 0478 48 32 85"
+},
+{
+"id": "maisonode",
+"nom": "La Maison d'Ode & La Cabane d'Ode",
+"type": "hebergement",
+"x": -410,
+"y": 1959,
+"zone": "Amberloup",
+"texte": "La Maison d'Ode : gîte de 8 personnes (3 chambres), jardin clos, poêle à pellets, jeux extérieurs, animaux admis. La Cabane d'Ode : chambre d'hôtes insolite pour 2, en bois, avec sauna privatif et bain nordique, petit-déjeuner en option.",
+"pratique": "Rue du Rancourt 15 et 15A · 0474 43 43 05"
+},
+{
+"id": "energite",
+"nom": "Energîte",
+"type": "hebergement",
+"x": 1585,
+"y": -341,
+"zone": "Tillet",
+"texte": "Gîte de 18 personnes, à louer en entier ou en trois appartements de 6 personnes. Parc d'un hectare avec potager et plaine de sport, sauna ; l'appartement du rez-de-chaussée est accessible aux personnes à mobilité réduite.",
+"pratique": "Chisogne 20"
+},
+{
+"id": "vieilerable",
+"nom": "Le Vieil Érable",
+"type": "hebergement",
+"x": 1638,
+"y": -367,
+"zone": "Tillet",
+"texte": "Gîte de 8 personnes (4 chambres, 3 salles d'eau), terrain clos ombragé par un érable bicentenaire, barbecue.",
+"pratique": "Chisogne 14A · 0476 28 62 51"
+},
+{
+"id": "rinneu",
+"nom": "Le Rin-Neü",
+"type": "hebergement",
+"x": -1262,
+"y": 1964,
+"zone": "Amberloup",
+"texte": "Trois gîtes mitoyens à Tonny, chacun avec feu ouvert et accès au jardin.",
+"pratique": "Rue des Vieilles Écoles 50 · 061 68 86 74"
+},
+{
+"id": "pieride",
+"nom": "La Piéride",
+"type": "hebergement",
+"x": -1657,
+"y": 4776,
+"texte": "Gîte familial avec feu ouvert et espace extérieur ; animaux de compagnie acceptés.",
+"pratique": "Rue de Saint-Hubert 19, Lavacherie · 061 68 85 86"
+},
+{
+"id": "bockaissart",
+"nom": "Le Bockaissart",
+"type": "hebergement",
+"x": -1915,
+"y": 4693,
+"texte": "Gîte familial avec poêle à bois et terrasse, accès direct aux sentiers forestiers.",
+"pratique": "Rue de Bockaissart 1, Lavacherie · 0497 31 66 77"
+},
+{
+"id": "brame",
+"nom": "Le Brame du Cerf",
+"type": "hebergement",
+"x": -2044,
+"y": 4672,
+"texte": "Maison de vacances de 6 personnes (+2), 3 chambres, terrain clos et Wi-Fi, au bord des massifs forestiers.",
+"pratique": "Rue de Bockaissart 18, Lavacherie"
+},
+{
+"id": "pommeraie",
+"nom": "La Pommeraie – Le Coin Ardenne",
+"type": "hebergement",
+"x": 1237,
+"y": 3411,
+"zone": "Amberloup",
+"texte": "Studio pour 2 personnes à l'étage, sans télévision ; séjour de 2 nuits minimum. À la même adresse : la Maison de la Randonnée GTA-Belgique.",
+"pratique": "Route des Courts Champs 4, Sprimont · 0475 61 15 06"
+},
+{
+"id": "houmont",
+"nom": "Houmont",
+"type": "village",
+"x": 4043,
+"y": -1495,
+"texte": "Village du sud de la commune, sur le plateau. Son église Saint-Lambert abrite le vitrail dédié à la 17th Airborne Division, et la place du 194th Glider Infantry Regiment rappelle les combats de la bataille des Ardennes. Plusieurs fermes et gîtes y accueillent les visiteurs.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/",
+"zone": "Tillet"
+},
+{
+"id": "stlambert",
+"nom": "Église Saint-Lambert de Houmont",
+"type": "patrimoine",
+"x": 3990,
+"y": -1523,
+"texte": "L'église de Houmont conserve le vitrail de la 17th Airborne Division, en mémoire des parachutistes américains de la bataille des Ardennes (hiver 1944-1945).",
+"pratique": "Rue Arc-en-Ciel 37, Houmont. Curiosité locale n° 5 de la carte de promenades. Départ des promenades T5 et T9.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/",
+"zone": "Tillet"
+},
+{
+"id": "grotte",
+"nom": "Grotte Notre-Dame de Lourdes",
+"type": "croix",
+"x": 4151,
+"y": -2260,
+"texte": "Petite grotte de dévotion mariale près de Houmont.",
+"zone": "Tillet"
+},
+{
+"id": "isidore",
+"nom": "Chapelle Saint-Isidore",
+"type": "patrimoine",
+"x": 3208,
+"y": -3801,
+"texte": "Chapelle du hameau de Magerotte, dédiée au saint patron des agriculteurs.",
+"pratique": "Rue Magerotte 38. Départ de la promenade T4 (Haies de Magery) à l'église de Magerotte.",
+"zone": "Tillet"
+},
+{
+"id": "demanez",
+"nom": "Brasserie Demanez – Chez Madeleine",
+"type": "horeca",
+"x": 3289,
+"y": -3678,
+"texte": "Microbrasserie de bières biologiques locales, dont l'Odacieuse, et estaminet à Magerotte.",
+"pratique": "Rue Magerotte 26 · 061 21 95 74",
+"zone": "Tillet"
+},
+{
+"id": "antan",
+"nom": "La Ferme d'Antan",
+"type": "ferme",
+"x": 3248,
+"y": -3660,
+"texte": "Chèvrerie et élevage diversifié (chèvres, vaches, poules, lapins), champignonnière : fromages de chèvre et produits locaux au comptoir de la ferme.",
+"pratique": "Rue Magerotte 31 · 0493 18 74 30",
+"zone": "Tillet"
+},
+{
+"id": "pontsduciel",
+"nom": "Ferme Ponts du Ciel (Keirse)",
+"type": "ferme",
+"x": 4101,
+"y": -1779,
+"texte": "Ferme en agriculture biologique et biodynamique : produits laitiers, fromages, légumes, viande et charcuterie (BioBouchKeirse).",
+"pratique": "Rue Arc-en-Ciel 59, Houmont · magasin le samedi de 11 h à 13 h ou sur rendez-vous, 0499 33 52 11",
+"zone": "Tillet"
+},
+{
+"id": "pienoire",
+"nom": "La Ferme de la Pie Noire",
+"type": "ferme",
+"x": 4243,
+"y": -1870,
+"texte": "Ferme laitière avec transformation artisanale : glaces et yaourts.",
+"pratique": "Rue Arc-en-Ciel 50, Houmont · vendredi 18 h-20 h, samedi matin · 0496 06 03 86",
+"zone": "Tillet"
+},
+{
+"id": "piedduchene",
+"nom": "Ferme Au Pied du Chêne",
+"type": "ferme",
+"x": 2631,
+"y": -1413,
+"texte": "Élevage de vaches Aubrac, viande en circuit court.",
+"pratique": "Pinsamont 31 · sur réservation au 0491 89 23 57",
+"zone": "Tillet"
+},
+{
+"id": "renuamont",
+"nom": "Ferme et gîtes de Renuamont",
+"type": "ferme",
+"x": 4299,
+"y": 1007,
+"texte": "Élevage avec un parc à daims entouré de bois et de prés. Quatre gîtes à la ferme, de 6 à 18 personnes, en pierre du pays, avec salle de jeux et piscine intérieure chauffée partagée.",
+"pratique": "Renuamont 39 · 061 68 80 49",
+"zone": "Tillet"
+},
+{
+"id": "laval",
+"nom": "Château-Ferme de Laval",
+"type": "hebergement",
+"x": 2990,
+"y": 232,
+"texte": "Domaine agricole et forestier historique. « Le Moulin » se loue de 6 à 48 personnes : piscine intérieure chauffée, sauna, feu ouvert, chiens acceptés.",
+"pratique": "Rue du Laval / Laval 7 · 0495 51 96 77 · départ des promenades T10 et T11 (carrefour de Laval)",
+"zone": "Tillet"
+},
+{
+"id": "tilleuls2",
+"nom": "Aux 2 Tilleuls",
+"type": "hebergement",
+"x": 3555,
+"y": -1586,
+"texte": "Gîte rural de 6 à 7 personnes (3 chambres), feu ouvert et jardin, tout près des sentiers.",
+"pratique": "Rue Arc-en-Ciel 6 · 0473 76 70 15",
+"zone": "Tillet"
+},
+{
+"id": "eoles",
+"nom": "Aux Éoles",
+"type": "hebergement",
+"x": 4170,
+"y": -1588,
+"texte": "Ancienne fermette de 150 m² transformée en gîte de 6 personnes (3 chambres), vue sur la campagne.",
+"pratique": "Chemin des Éoliennes 2, Houmont",
+"zone": "Tillet"
+},
+{
+"id": "chevalblanc",
+"nom": "Gîtes du Cheval Blanc",
+"type": "hebergement",
+"x": 4210,
+"y": -1917,
+"texte": "Logement de 60 m² pour 2 personnes avec kitchenette ; petit-déjeuner possible, parking privé.",
+"pratique": "Rue Arc-en-Ciel 71, Houmont · 0477 13 29 18",
+"zone": "Tillet"
+},
+{
+"id": "petitchateau",
+"nom": "Le Petit Château de Beauplateau",
+"type": "hebergement",
+"x": -463,
+"y": -1894,
+"texte": "Manoir de 1837 sur les hauteurs, pour groupes jusqu'à 28 personnes : piscine, tennis, billard, feu ouvert, chiens acceptés. Son ancien couvent figure sur la route historique de Sainte-Ode.",
+"pratique": "Allée des Hêtres 39, Tillet",
+"zone": "Tillet"
+},
+{
+"id": "enclosfrenes",
+"nom": "L'Enclos des Frênes",
+"type": "horeca",
+"x": 3575,
+"y": 749,
+"texte": "Restaurant et chambres d'hôtes près de Renuamont.",
+"zone": "Tillet"
+},
+{
+"id": "memorial326",
+"nom": "Monument de la 326e Compagnie Médicale Aéroportée",
+"type": "patrimoine",
+"x": 2835,
+"y": 4116,
+"zone": "Amberloup",
+"texte": "Mémorial de la Seconde Guerre mondiale à la Barrière Hinck, le long de la N4, dédié à l'unité médicale aéroportée américaine de la bataille des Ardennes.",
+"pratique": "Barrière Hinck, le long de la N4. Prudence : route à grande circulation.",
+"source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/"
+}
+]
