@@ -71,6 +71,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #modeMenu .mh{font:600 12px Inter,sans-serif;color:var(--mut);padding:2px 4px 6px}
 #ride{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;display:none;z-index:11;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #rideBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:12px;align-items:center;z-index:12;background:rgba(255,255,255,.92);padding:8px 10px 8px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;white-space:nowrap}
+#tourBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:8px;align-items:center;z-index:12;background:rgba(255,255,255,.95);padding:6px 8px 6px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;max-width:calc(100vw - 20px)}
+#tourBar #tourS{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#tourBar .btn{padding:6px 9px}
+.tc{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin:10px 0}.tc h3{margin:0 0 2px;font:700 15px Inter,sans-serif}.tc p{margin:4px 0 8px;font-size:13px;color:var(--mut)}.tc .acts{display:flex;gap:6px;flex-wrap:wrap}
+body.touring #joy,body.touring #run,body.touring #alt,body.touring #help,body.touring #near,body.touring #guidebar{display:none!important}
 #chuteBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:12px;align-items:center;z-index:12;background:rgba(255,255,255,.92);padding:10px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;white-space:nowrap}
 body.chuting .lab,body.chuting .pin,body.chuting #run,body.chuting #alt,body.chuting #speed,body.chuting #near,body.chuting #help,body.chuting #guidebar,body.chuting #ride{display:none!important}
 body.riding .lab,body.riding .pin,body.riding #joy,body.riding #run,body.riding #alt,body.riding #speed,body.riding #near,body.riding #help,body.riding #guidebar,body.riding #ride{display:none!important}
@@ -104,6 +108,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
   <div class="card tools">
     <button class="btn" id="bLieux" aria-pressed="false"><span class="mi">📍</span>Lieux<span class="ml">&nbsp;à découvrir</span></button>
     <button class="btn" id="bRoutes" aria-pressed="false"><span class="mi">🥾</span>Balades<span class="ml">&nbsp;balisées</span></button>
+    <button class="btn" id="bTour" aria-pressed="false"><span class="mi">✨</span>Découverte<span class="ml">&nbsp;guidée</span></button>
     <button class="btn" id="bPrat" aria-pressed="false"><span class="mi">ℹ️</span><span class="dl">Pratique</span><span class="ml">Infos pratiques</span></button>
     <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Choisis ton moyen de transport : à pied, vélo, montgolfière, soucoupe"><span id="modeIco">🚲</span> <span class="lbl">Se déplacer</span><span class="ml">&nbsp;: à pied, vélo, montgolfière…</span></button>
       <div class="card menu" id="modeMenu"><div class="mh">Choisis ton moyen de transport</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue libre</button><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Soucoupe roulante</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div>
@@ -125,7 +130,8 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 <div id="speed" class="card">0 km/h</div>
 <div id="joy" aria-hidden="true"><b></b></div>
 <button id="compass" title="Boussole : le N rouge montre le nord" aria-label="Boussole"><svg viewBox="-30 -30 60 60" width="52" height="52"><circle r="27" fill="rgba(255,255,255,.92)" stroke="#2b2d42" stroke-width="1.5"/><g id="cmpR"><path d="M0-21 L6 0 L0 3 L-6 0Z" fill="#d62828"/><path d="M0 21 L6 0 L0-3 L-6 0Z" fill="#9aa0a6"/><text y="-13" x="0" text-anchor="middle" font-size="0" fill="#d62828"></text><g font="700 9px Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#2b2d42"><text y="-22.5" dy="3" fill="#d62828">N</text><text y="26" dy="0">S</text><text x="24" dy="3">E</text><text x="-24" dy="3">O</text></g></g><circle r="2.2" fill="#2b2d42"/></svg></button>
-<button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="chuteBar"><b>🪂 Parachute</b><span id="chuteSp"></span><small>← → pour se diriger</small></div><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
+<button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="tourBar"><b id="tourT"></b><span id="tourS"></span><button class="btn" id="tPause" aria-label="Pause">⏸</button><button class="btn" id="tNext" aria-label="Étape suivante">⏭</button><button class="btn" id="tVoice" aria-label="Voix">🔊</button><button class="btn" id="tStop" aria-label="Arrêter la découverte">✕</button></div>
+<div id="chuteBar"><b>🪂 Parachute</b><span id="chuteSp"></span><small>← → pour se diriger</small></div><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
 <button id="run" class="btn" aria-pressed="false">Rapide</button><div id="alt"><button class="btn" id="aUp" aria-label="Monter">▲</button><button class="btn" id="aDn" aria-label="Descendre">▼</button></div>
 <div id="attr" title="Sources des données"><span class="short">i</span><span class="full">Relief et photo : <a href="https://geoportail.wallonie.be">SPW</a> (LiDAR 2021-22, ortho 2025) · Carte : © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -156,7 +162,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261205b').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261205d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -168,7 +174,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261205b').then(r=>r.json()),fetch('lieux.json?v=20261205b').then(r=>r.json()),fetch('services.json?v=20261205b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261205b').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261205d').then(r=>r.json()),fetch('lieux.json?v=20261205d').then(r=>r.json()),fetch('services.json?v=20261205d').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261205d').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -260,7 +266,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261205b').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261205d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -681,7 +687,7 @@ const HELP={walk:'Z / ↑ marcher · S / ↓ reculer · Q D / ← → tourner ·
   balloon:'Z / ↑ avancer · Q D / ← → tourner · Espace : monter · C : descendre · Maj : turbo · glisser : tourner autour · molette : distance'};
 const SPEC={walk:{v:2.2,f:22,acc:4,turn:2.6,back:4.8,up:1.9,cam:0.16},bike:{v:7,f:28,acc:2.4,turn:1.9,back:6,up:2.2,cam:0.12},car:{v:80,f:280,acc:1.2,turn:1.6,back:11,up:3.2,cam:0.15},balloon:{v:45,f:140,acc:0.9,turn:0.9,back:62,up:14,cam:0.28},fly:{v:80,f:280,acc:1.2,turn:1.4,back:16,up:4,cam:0.3}};
 function setMode(m,at){
-  if(typeof stopGuide==='function'&&guide)stopGuide();
+  if(typeof stopGuide==='function'&&guide)stopGuide();if(tour&&!(tour.v===m||at))tourStop(false);
   const prev=mode;mode=m;
   for(const [id,k] of [['#mAir','air'],['#mBal','balloon'],['#mWalk','walk'],['#mBike','bike'],['#mCar','car'],['#mFly','fly']])$(id).setAttribute('aria-pressed',m===k);
   $('#modeIco').textContent={air:'🚲',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Se déplacer':{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Soucoupe roulante',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
@@ -721,7 +727,8 @@ function vehStep(dt){
   let f=0,turn=0;if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyA||keys.ArrowLeft)turn+=1;if(keys.KeyD||keys.ArrowRight)turn-=1;
   f+=-joy.y;turn+=-joy.x;f=Math.max(-1,Math.min(1,f));turn=Math.max(-1,Math.min(1,turn));
   if(veh.crash){f=0;turn=0;}
-  const fast=keys.ShiftLeft||keys.ShiftRight||runToggle,vmax=fast?S.f:S.v,target=f*(f<0&&!air?0.35:1)*vmax;
+  const ap=tourPilot(dt);if(ap){f=ap.f;turn=ap.turn;}
+  const fast=keys.ShiftLeft||keys.ShiftRight||runToggle,vmax=ap?ap.vmax:fast?S.f:S.v,target=f*(f<0&&!air?0.35:1)*vmax;
   veh.v+=(target-veh.v)*Math.min(1,dt*(Math.abs(target)>Math.abs(veh.v)?S.acc:S.acc*2));
   if((f||turn||Math.abs(veh.v)>0.5)&&performance.now()-(veh.dragT||0)>900){veh.co=Math.atan2(Math.sin(veh.co),Math.cos(veh.co));veh.co-=veh.co*Math.min(1,dt*2.5);}
   veh.yaw+=turn*dt*S.turn*(air?1:Math.min(1,0.55+Math.abs(veh.v)/5))*(mode==='car'&&Math.abs(veh.v)>60?0.6:1);
@@ -729,7 +736,7 @@ function vehStep(dt){
   const inb=(x,y)=>x>g.x0+3&&x<g.x0+g.W-3&&y>g.y0+3&&y<g.y0+g.H-3;
   const nx=veh.x+fx*veh.v*dt,ny=veh.y+fy*veh.v*dt;
   if(air){if(inb(nx,ny)){veh.x=nx;veh.y=ny;}
-    let up=0;if(keys.Space||keys.PageUp||altBtn>0)up+=1;if(keys.KeyC||keys.PageDown||altBtn<0)up-=1;
+    let up=0;if(keys.Space||keys.PageUp||altBtn>0)up+=1;if(keys.KeyC||keys.PageDown||altBtn<0)up-=1;if(ap)up=ap.up;
     veh.vz+=(up*(isF?(fast?90:35):(fast?40:15))-veh.vz)*Math.min(1,dt*1.5);veh.h+=veh.vz*dt;
     const gnd=Y(veh.x,veh.y);veh.h=Math.max(gnd+(isF?6:8),Math.min(gnd+1500,veh.h));
   }else{
@@ -893,7 +900,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261205b').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261205d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1130,8 +1137,52 @@ function showPark(){card(`<span class="tag">Pour rire 🎡</span><h2>Ode Land</h
 
 const cmpV=new THREE.Vector3();let cmpA=null;
 function updCompass(){camera.getWorldDirection(cmpV);if(Math.hypot(cmpV.x,cmpV.z)<1e-3)return;const a=Math.atan2(cmpV.x,-cmpV.z)*180/Math.PI;if(cmpA!==null&&Math.abs(a-cmpA)<0.3)return;cmpA=a;document.getElementById('cmpR').setAttribute('transform','rotate('+(-a).toFixed(1)+')');}
+
+/* ---------- Découverte : circuits guidés en montgolfière, soucoupe ou vue d'avion, avec lecture à voix haute ---------- */
+const VSTOPS={"v_amberloup": {"id": "v_amberloup", "nom": "Amberloup", "tag": "Village", "x": -194, "y": 2189, "texte": "Amberloup accueille l'administration communale et l'un des repères les plus singuliers de Sainte-Ode : l'église Saint-Martin. Au-dessus du portail, une pierre noire porte l'inscription « Curia Arduenna », souvenir d'un lieu de rassemblement ou d'administration de la forêt ardennaise à l'époque romaine. L'église actuelle date de 1734 et fut agrandie en 1828.", "v": 1}, "v_lavacherie": {"id": "v_lavacherie", "nom": "Lavacherie", "tag": "Village", "x": -1170, "y": 4734, "texte": "Lavacherie est liée à la légende de sainte Ode et à la chapelle de la Bonne Dame, dans la vallée. C'est aussi un bon point de départ vers Orti et ses œuvres d'art. Le chemin entre Amberloup et Lavacherie reprend par endroits l'ancienne ligne du tram vicinal, du temps où le rail reliait les villages ardennais.", "v": 1}, "v_tillet": {"id": "v_tillet", "nom": "Tillet", "tag": "Village", "x": -16, "y": 33, "texte": "Tillet est l'une des trois anciennes communes qui forment aujourd'hui Sainte-Ode, avec Amberloup et Lavacherie. Observe l'organisation du village autour de l'église Saint-Ouen, rue des Tilleuls, des fermes et des routes qui relient les plateaux.", "v": 1}, "v_houmont": {"id": "v_houmont", "nom": "Houmont", "tag": "Village", "x": 4043, "y": -1495, "texte": "Houmont est un village de mémoire. La place du 194th Glider Infantry Regiment et les plaques dédiées à la 17th Airborne Division et à la 11th Armored Division rappellent les combats de l'hiver 1944-1945. Le village garde un lien fort avec les soldats américains et les habitants qui ont vécu cette période.", "v": 1}, "v_sprimont": {"id": "v_sprimont", "nom": "Sprimont", "tag": "Village", "x": 1303, "y": 3256, "texte": "Sprimont fait partie du réseau de villages et de hameaux de la commune. Selon le rapport de la 326th Airborne Medical Company, un pont près de Sprimont était détruit le 19 décembre 1944, ce qui compliqua l'évacuation des blessés vers l'arrière.", "v": 1}, "v_fosset": {"id": "v_fosset", "nom": "Fosset", "tag": "Hameau", "x": 2145, "y": 2139, "texte": "Fosset est connu pour son pont, l'un des 25 sites de la route historique de Sainte-Ode. Il raconte les déplacements, les échanges et les contraintes du relief dans une commune de vallées et de cours d'eau. Le peintre Fernand Khnopff y passait ses vacances.", "v": 1}, "v_gerimont": {"id": "v_gerimont", "nom": "Gérimont", "tag": "Village", "x": 1004, "y": -913, "texte": "Gérimont fait partie des localités rurales du territoire de Tillet. Les exploitations agricoles, les prairies et les routes de liaison forment ici un décor typique de l'Ardenne rurale.", "v": 1}, "v_magerotte": {"id": "v_magerotte", "nom": "Magerotte", "tag": "Village", "x": 3245, "y": -3863, "texte": "Magerotte réunit deux visages du patrimoine vivant : la chapelle Saint-Isidore, patron des agriculteurs, et la Brasserie Demanez, qui brasse la bière locale L'Odacieuse.", "v": 1}, "v_renuamont": {"id": "v_renuamont", "nom": "Renuamont", "tag": "Village", "x": 4230, "y": 974, "texte": "Renuamont s'inscrit dans un paysage rural de prairies, de bois et de petites routes. On y trouve une ferme avec un parc à daims et les gîtes de Renuamont.", "v": 1}, "v_menil": {"id": "v_menil", "nom": "Menil", "tag": "Hameau", "x": 1486, "y": 1602, "texte": "La ferme de Menil est l'un des 25 sites de la route historique du Syndicat d'Initiative. Elle rappelle l'importance de l'agriculture et des grandes exploitations dans la vie d'autrefois. On y élève aujourd'hui des moutons.", "v": 1}, "v_tonny": {"id": "v_tonny", "nom": "Tonny", "tag": "Hameau", "x": -1349, "y": 2000, "texte": "Tonny, au bord de l'Ourthe, est une étape pratique pour les voyageurs : son camping, rue des Rainettes, accueille les visiteurs de passage. On y trouve aussi « La Récré », où se trouve l'Espace Public Numérique de la commune.", "v": 1}, "v_herbaimont": {"id": "v_herbaimont", "nom": "Herbaimont", "tag": "Hameau", "x": 1649, "y": 4383, "texte": "Herbaimont est lié à un épisode précis de la bataille des Ardennes : le 19 décembre 1944, la station de triage de la 326th Airborne Medical Company, unité médicale de la 101st Airborne Division, fut installée près du village. Les blessés y étaient soignés avant d'être évacués vers Libin.", "v": 1}, "v_aviscourt": {"id": "v_aviscourt", "nom": "Aviscourt", "tag": "Hameau", "x": 834, "y": 4228, "texte": "Aviscourt abrite le cimetière de la FNAPG, consacré à la mémoire d'anciens prisonniers des deux guerres mondiales et d'anciens prisonniers politiques. C'est un lieu de recueillement : il rappelle que la guerre, c'est aussi la captivité et ses conséquences pour les familles.", "v": 1}, "v_rechrival": {"id": "v_rechrival", "nom": "Rechrival", "tag": "Village", "x": 3500, "y": -240, "texte": "Rechrival possède une église dédiée à saint Martin, rue Saint-Martin, et une école communale. L'église, les abords du cimetière et les vues sur les terres agricoles montrent le rôle du centre paroissial dans les villages ardennais.", "v": 1}, "v_herbaimont_m": {"id": "v_herbaimont_m", "nom": "Herbaimont – secteur de la station de triage", "tag": "Lieu de mémoire", "x": 1649, "y": 4383, "texte": "Le 19 décembre 1944, une station de triage est installée près d'Herbaimont ; elle reçoit ses premiers blessés en fin de matinée. Un convoi d'ambulances découvre que le pont près de Sprimont est détruit, et le brouillard complique la circulation. Dans la nuit du 19 au 20 décembre, la station est prise par les forces allemandes et une grande partie du personnel est capturée. L'emplacement exact de l'installation n'est pas connu avec certitude.", "v": 1}, "v_sprimont_m": {"id": "v_sprimont_m", "nom": "Sprimont – le pont détruit", "tag": "Lieu de mémoire", "x": 1303, "y": 3256, "texte": "Selon le rapport de la 326th Airborne Medical Company, un pont près de Sprimont était détruit, ce qui empêcha le convoi d'ambulances de rejoindre l'hôpital d'évacuation de Libin. L'emplacement exact de l'ouvrage reste à établir : regarde ici le relief et les cours d'eau qui rendaient chaque pont indispensable.", "v": 1}, "v_fnapg": {"id": "v_fnapg", "nom": "Cimetière de la FNAPG", "tag": "Lieu de mémoire", "x": 249, "y": 4619, "texte": "Ce cimetière abrite les tombes d'anciens prisonniers des deux guerres mondiales et d'anciens prisonniers politiques. Il élargit le récit à la captivité, aux persécutions et à la mémoire civile. Accès extérieur toute l'année, rue de Bastogne.", "v": 1}, "v_rechrival_e": {"id": "v_rechrival_e", "nom": "Église Saint-Martin de Rechrival", "tag": "Patrimoine", "x": 3605, "y": 263, "texte": "L'église de Rechrival est dédiée à saint Martin. Avec ses abords et le cimetière, elle rappelle le rôle du centre paroissial dans la vie des villages ardennais.", "v": 1}};
+const INTRO_GUERRE="En décembre 1944, l'Ardenne bascule à nouveau dans la guerre. L'offensive allemande surprend les Alliés et menace Bastogne. À Sainte-Ode, les villages, les routes et les ponts deviennent essentiels : il faut déplacer les troupes, ravitailler les unités et surtout évacuer les blessés. Les monuments ne racontent pas seulement les combats : ils rappellent aussi le travail des équipes médicales, le courage des habitants et le prix humain de la libération.";
+const TOURS=[
+ {id:'villages',ico:'🏘️',nom:'Le tour des villages',txt:'Une particularité par village : Amberloup et sa pierre romaine, Lavacherie et la Bonne Dame, Houmont et sa mémoire, Aviscourt, Fosset, Magerotte…',ids:['v_amberloup','v_tonny','v_lavacherie','v_aviscourt','v_herbaimont','v_sprimont','v_fosset','v_menil','v_tillet','v_gerimont','v_rechrival','v_renuamont','v_houmont','v_magerotte']},
+ {id:'guerre',ico:'🕊️',nom:'Sainte-Ode en temps de guerre',txt:'Décembre 1944, la bataille des Ardennes : Houmont, la Barrière Hinck, Herbaimont, Sprimont et le cimetière de la FNAPG. Un circuit sobre, sans rotation autour des lieux.',ids:['v_houmont','memorial326','v_herbaimont_m','v_sprimont_m','v_fnapg'],ordered:true,sober:true,intro:INTRO_GUERRE},
+ {id:'histoire',ico:'🏛️',nom:'Patrimoine & histoire',txt:'Églises, chapelles, la Bonne Dame qui a donné son nom à la commune, la pierre du Gayet et les souvenirs de la bataille des Ardennes.',ids:['bonnedame','fontaine','stmartin','commune','lejardin','staubin','monument','pontfosset','eglise','gayet','stlambert','memorial326','isidore']},
+ {id:'clochers',ico:'⛪',nom:'Les pierres et les clochers',txt:'Les églises et chapelles de la commune, d\'Amberloup à Rechrival, jusqu\'au sanctuaire de la Bonne Dame.',ids:['stmartin','staubin','eglise','stlambert','v_rechrival_e','isidore','bonnedame'],ordered:true},
+ {id:'nature',ico:'🌿',nom:'Nature & points de vue',txt:'Les plus beaux panoramas, la réserve d\'Orti, la grande forêt de Freyr et la Fange de la Hutte.',ids:['vue','cheslin','reserveorti','vueourthe','coucou','freyr','hutte']},
+ {id:'terroir',ico:'🧀',nom:'Produits du terroir',txt:'Fermes, fromages, glaces, pain, viande et bière locale : le tour des producteurs de Sainte-Ode.',ids:['gevray','corti','menil','lucbourguignon','maraisorti','fermeorti','antan','pontsduciel','pienoire','piedduchene','renuamont','demanez','ligot']}];
+const tourGet=id=>L.find(o=>o.id===id)||VSTOPS[id];
+let tour=null;
+function tourPanel(){return `<h2>✨ Découverte guidée</h2><p class="prat">Choisis un circuit : on te conduit d'étape en étape et la fiche de chaque lieu s'affiche${'speechSynthesis' in window?' et peut être lue à voix haute':''}. Tu peux mettre en pause, passer une étape ou arrêter quand tu veux.</p>`+
+  TOURS.map(c=>{const n=c.ids.filter(tourGet).length;return `<div class="tc"><h3>${c.ico} ${esc(c.nom)}</h3><p>${esc(c.txt)}</p><p>${n} étapes</p><div class="acts"><button class="btn go1" data-tour="${c.id}" data-v="balloon">🎈 En montgolfière</button><button class="btn" data-tour="${c.id}" data-v="fly">🛸 En soucoupe</button><button class="btn" data-tour="${c.id}" data-v="air">✈️ Vue d'avion</button></div></div>`;}).join('');}
+function tourOrder(list,x,y){const out=[],rest=list.slice();while(rest.length){let b=0,bd=1e18;rest.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});const o=rest.splice(b,1)[0];out.push(o);x=o.x;y=o.y;}return out;}
+function tourStart(id,v){const c=TOURS.find(c=>c.id===id);if(!c)return;if(ride||chute)return;stopGuide&&guide&&stopGuide();
+  let x,y;if(mode==='air'){const t=controls.target;x=t.x;y=-t.z;}else{x=veh.x;y=veh.y;}
+  const all=c.ids.map(tourGet).filter(Boolean),stops=c.ordered?all:tourOrder(all,x,y);
+  if(v!=='air'&&mode!==v){const o=stops[0],d=Math.hypot(o.x-x,o.y-y)||1,k=Math.min(1,600/d);setMode(v,[o.x+(x-o.x)*k,o.y+(y-o.y)*k,0]);if(v==='balloon')veh.h=Y(veh.x,veh.y)+140;}
+  if(v==='air'&&mode!=='air')setMode('air');
+  tour={c,stops,i:0,v,ph:'go',t:0,pause:false,voice:tour?tour.voice:true,spoken:false};document.body.classList.add('touring');
+  $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico+' '+t(c.nom);tourStep();if(c.intro)tourSay(t(c.intro));}
+function tourSay(txt,end){if(!tour||!tour.voice||!('speechSynthesis' in window)){end&&end();return;}const u=new SpeechSynthesisUtterance(txt);u.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE'}[LANG];const vl=LANG==='fr'?/fr[-_]BE|fr[-_]FR/i:new RegExp('^'+LANG,'i'),vs=speechSynthesis.getVoices();u.voice=vs.find(v=>vl.test(v.lang)&&/Google|Natural|Online|Neural/i.test(v.name))||vs.find(v=>vl.test(v.lang))||null;if(end)u.onend=end;speechSynthesis.speak(u);}
+function tourStep(){const o=tour.stops[tour.i];tour.ph='go';tour.t=0;tour.spoken=false;$('#info').style.display='none';if(tour.i>0)speechSynthesis&&speechSynthesis.cancel();
+  $('#tourS').textContent=`${tour.i+1}/${tour.stops.length} · ${t(o.nom)}`;
+  if(tour.v==='air'){controls.autoRotate=false;flyTo(o.x,o.y,750);setTimeout(()=>{if(tour&&tour.stops[tour.i]===o)tourArrive();},2200);}}
+function tourArrive(){const o=tour.stops[tour.i];tour.ph='stop';tour.t=0;if(o.v)card(`<span class="tag">${esc(o.tag)}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>`);else showPoi(o,false);if(tour.v==='air'&&!tour.c.sober){controls.autoRotate=true;controls.autoRotateSpeed=0.7;}
+  const txt=t(o.nom)+'. '+t(o.texte||'');tour.need=Math.max(10,txt.length/14);
+  tour.spoken=!(tour.voice&&'speechSynthesis' in window);tourSay(txt,()=>{if(tour)tour.spoken=true;});}
+function tourNext(){if(!tour)return;if(tour.i+1>=tour.stops.length){tourStop(true);return;}tour.i++;tourStep();}
+function tourStop(done){if(!tour)return;tour=null;controls.autoRotate=false;speechSynthesis&&speechSynthesis.cancel();document.body.classList.remove('touring');$('#tourBar').style.display='none';
+  if(done){card(`<span class="tag">✨</span><h2>Fin du circuit</h2><p>Merci d'avoir suivi la découverte ! Tu peux reprendre la main ou choisir un autre circuit.</p>`);}}
+/* pilote automatique pour la montgolfière et la soucoupe */
+function tourPilot(dt){if(!tour||tour.v==='air'||tour.pause)return null;const o=tour.stops[tour.i],rev=-1;
+  let dx=o.x-veh.x,dy=o.y-veh.y;const d=Math.hypot(dx,dy);dx/=d||1;dy/=d||1;
+  const stand=tour.v==='balloon'?170:130;tour.t+=dt;
+  if(tour.ph==='go'){const rem=d-stand;if(rem<25||tour.t>150){tourArrive();}
+    const yw=rev<0?Math.atan2(dx,-dy):Math.atan2(-dx,dy);let df=yw-veh.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));
+    const want=Y(veh.x,veh.y)+(tour.v==='balloon'?130:90)+Math.min(120,rem*0.06);return {f:Math.max(0.12,Math.min(1,rem/300))*(Math.abs(df)>1.2?0.3:1),turn:Math.max(-1,Math.min(1,df*2)),up:Math.max(-1,Math.min(1,(want-veh.h)/30)),vmax:tour.v==='balloon'?38:70};}
+  const yw=Math.atan2(dx,-dy);let df=yw-veh.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));
+  if(tour.t>tour.need&&tour.spoken)tourNext();
+  const want=Y(o.x,o.y)+(tour.v==='balloon'?95:70);return {f:d<stand-40?-0.2:0,turn:Math.max(-1,Math.min(1,df*2)),up:Math.max(-1,Math.min(1,(want-veh.h)/30)),vmax:20};}
+function tourAirTick(dt){if(!tour||tour.v!=='air'||tour.pause||tour.ph!=='stop')return;tour.t+=dt;if(tour.t>tour.need&&tour.spoken)tourNext();}
 function frame(dt){
-  updCompass();stepPark(dt);if(ride){renderer.render(scene,camera);return;}if(chute){stepChute(dt);renderer.render(scene,camera);return;}
+  updCompass();tourAirTick(dt);stepPark(dt);if(ride){renderer.render(scene,camera);return;}if(chute){stepChute(dt);renderer.render(scene,camera);return;}
   if((rideT+=dt)>0.4){rideT=0;const rn=rideNear(),b=$('#ride');b.style.display=rn?'block':'none';if(rn&&b.dataset.r!==rn){b.dataset.r=rn;b.textContent=t(rn==='coaster'?(mode==='air'?'🎢 Faire un tour de montagnes russes':'🎢 Monter dans le train'):rn==='swing'?'🎠 Monter dans les chaises volantes':'🗼 Monter dans la tour');}}
   updHD();updStreets(dt||0.016);
   if(mode!=='air')vehStep(dt);else{airKeys(dt);controls.update();const cp=camera.position,gy=Y(cp.x,-cp.z)+25;if(cp.y<gy){cp.y=gy;const t=controls.target,ty=Y(t.x,-t.z);if(t.y<ty)t.y=ty;camera.lookAt(t);}}
@@ -1237,7 +1288,7 @@ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.
 function routeLen(r){let s=0;for(const a of r[1])for(let k=2;k<a.length;k+=2)s+=Math.hypot(a[k]-a[k-2],a[k+1]-a[k-1]);return s;}
 function openPanel(which){
   const p=$('#panel'),open=p.dataset.w===which&&p.style.display==='block';
-  $('#bRoutes').setAttribute('aria-pressed',!open&&which==='routes');$('#bLieux').setAttribute('aria-pressed',!open&&which==='lieux');$('#bPrat').setAttribute('aria-pressed',!open&&which==='prat');
+  $('#bRoutes').setAttribute('aria-pressed',!open&&which==='routes');$('#bTour').setAttribute('aria-pressed',!open&&which==='tour');$('#bLieux').setAttribute('aria-pressed',!open&&which==='lieux');$('#bPrat').setAttribute('aria-pressed',!open&&which==='prat');
   if(open){closePanel();return;}
   document.body.classList.add('panel-open');
   p.dataset.w=which;p.style.display='block';
@@ -1258,6 +1309,8 @@ function openPanel(which){
     p.innerHTML=h;
     p.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const i=+inp.id.slice(1);inp.checked?routeOn.add(i):routeOn.delete(i);drawRoutes();buildRouteRibbons();});
     p.querySelectorAll('.go').forEach(b=>b.onclick=()=>{showRoute(+b.dataset.i);if(innerWidth<700)openPanel('routes');});
+  }else if(which==='tour'){p.innerHTML=tourPanel();
+    p.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{closePanel();tourStart(b.dataset.tour,b.dataset.v);});
   }else if(which==='prat'){
     const n={};for(const s of SVC)n[s[0]]=(n[s[0]]||0)+1;
     p.innerHTML='<h2>Infos pratiques</h2><p class="sub" style="margin:0 0 6px">Coche ce que tu veux voir sur la carte, puis touche une icône.</p>'+Object.keys(SCAT).filter(k=>n[k]).map(k=>`<label class="sv"><input type="checkbox" data-k="${k}" ${svcOn.has(k)?'checked':''}><i style="background:${SCAT[k][2]}">${SCAT[k][0]}</i>${esc(SCAT[k][1])} <small style="color:var(--mut)">(${n[k]})</small></label>`).join('')+
@@ -1324,9 +1377,12 @@ function setupUI(){
   for(const id of ['#mAir','#mBal','#mWalk','#mBike','#mCar','#mFly','#bLieux','#bRoutes','#bPrat'])$(id).addEventListener('click',()=>{if(innerWidth<=700){document.body.classList.remove('m-menu');$('#tMenu').setAttribute('aria-pressed',false);}});
   $('#ride').onclick=()=>rideStart($('#ride').dataset.r);$('#rideX').onclick=()=>rideStop(true);
   $('#compass').onclick=()=>{if(mode!=='air'||ride||chute)return;const tg=controls.target,d=camera.position.clone().sub(tg),hd=Math.hypot(d.x,d.z);camera.position.set(tg.x,camera.position.y,tg.z+hd);controls.update();};
+  $('#tStop').onclick=()=>tourStop(false);$('#tNext').onclick=tourNext;
+  $('#tPause').onclick=e=>{if(!tour)return;tour.pause=!tour.pause;e.currentTarget.textContent=tour.pause?'▶':'⏸';controls.autoRotate=!tour.pause&&tour.v==='air'&&tour.ph==='stop';if(tour.pause)speechSynthesis&&speechSynthesis.pause();else speechSynthesis&&speechSynthesis.resume();};
+  $('#tVoice').onclick=e=>{if(!tour)return;tour.voice=!tour.voice;e.currentTarget.textContent=tour.voice?'🔊':'🔇';if(!tour.voice){speechSynthesis&&speechSynthesis.cancel();tour.spoken=true;}};
   $('#bLab').onclick=e=>{labelsOn=!labelsOn;e.target.setAttribute('aria-pressed',labelsOn);};
   $('#bStreet').onclick=e=>{stOn=!stOn;e.target.setAttribute('aria-pressed',stOn);if(!stOn)stClear();};
-  $('#bRoutes').onclick=()=>openPanel('routes');$('#bLieux').onclick=()=>openPanel('lieux');$('#bPrat').onclick=()=>openPanel('prat');
+  $('#bRoutes').onclick=()=>openPanel('routes');$('#bTour').onclick=()=>openPanel('tour');$('#bLieux').onclick=()=>openPanel('lieux');$('#bPrat').onclick=()=>openPanel('prat');
   const items=[];L.forEach(o=>items.push({txt:o.nom,o}));
   items.push({txt:"Ode Land (parc d'attractions)",park:true});
   BL.forEach(B=>{const t=B.t;if(t['addr:street']||t.name)items.push({txt:[t.name,t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),B});});
