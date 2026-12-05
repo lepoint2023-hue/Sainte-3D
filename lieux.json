@@ -22,20 +22,11 @@
 "id": "gayet",
 "nom": "La pierre du Gayet",
 "type": "patrimoine",
-"x": -19,
-"y": 92,
-"texte": "« Gayet » (ou Gaët) signifie taureau en wallon. Cette très ancienne pierre trônait autrefois au centre du village, à l'ombre des vieux tilleuls. La tradition veut qu'on y ait sacrifié des taureaux à d'anciennes divinités ; au Moyen Âge, tout étranger arrivant à Tillet devait y grimper et boire d'un trait un broc de lait. Un fragment serait aujourd'hui pris dans la maçonnerie du calvaire, l'autre servirait de petit pont sur un ruisseau.",
-"pratique": "Emplacement approximatif : au calvaire, près du centre du village. Curiosité locale n° 8 de la carte de promenades.",
+"x": -30,
+"y": 106,
+"texte": "« Gayet » (ou Gaët) signifie taureau en wallon. Cette très ancienne pierre trônait autrefois au centre du village, à l'ombre des vieux tilleuls. La tradition veut qu'on y ait sacrifié des taureaux à d'anciennes divinités ; au Moyen Âge, tout étranger arrivant à Tillet devait y grimper et boire d'un trait un broc de lait. La pierre est toujours là : posée sur deux blocs, elle sert aujourd'hui de banc public, avec un panneau explicatif.",
+"pratique": "À l'angle de la rue de la Pierre du Gayet et de la rue de la Croisette, au centre de Tillet. Curiosité locale n° 8 de la carte de promenades.",
 "source": "https://www.paysdebastogne.be/details/ALD-01-08H4-1EZN&type=11/"
-},
-{
-"id": "dolmen",
-"nom": "Banc-dolmen",
-"type": "curiosite",
-"x": -39,
-"y": 107,
-"texte": "Un banc en pierre en forme de dolmen, accompagné d'un panneau explicatif, à deux pas du calvaire.",
-"source": "https://www.openstreetmap.org/"
 },
 {
 "id": "foot",
