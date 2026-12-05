@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Sainte-Ode 3D · modération</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#f3f4f1;color:#1d2a1a}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:16px;margin:22px 0 8px}
+.cfg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input,textarea{font:inherit;padding:8px;border:1px solid #c9cfc4;border-radius:8px;background:#fff}
+input{flex:1;min-width:200px}textarea{width:100%;box-sizing:border-box;min-height:90px}
+button{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #2f5d2a;background:#2f5d2a;color:#fff;cursor:pointer}
+button.no{background:#fff;color:#8a1f1f;border-color:#8a1f1f}button.lt{background:#fff;color:#2f5d2a}
+.m{background:#fff;border:1px solid #dde2d8;border-radius:10px;padding:10px 12px;margin:8px 0}
+.meta{font-size:13px;color:#5b6657;margin-bottom:6px}.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.msg{font-size:14px;color:#5b6657}
+</style></head><body><main>
+<h1>📖 Livre d'or et histoires · modération</h1>
+<div class="cfg"><input id="url" placeholder="Adresse du Worker (https://…workers.dev)"><input id="tok" type="password" placeholder="Mot de passe administrateur"><button id="save">Se connecter</button></div>
+<p class="msg" id="st">Les messages en attente ne sont visibles par personne tant que tu ne les as pas publiés.</p>
+<h2>En attente</h2><div id="pend"></div>
+<h2>Publiés</h2><div id="pub"></div>
+</main><script>
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let U='',T='';try{U=localStorage.getItem('so3d-gb-url')||'';T=localStorage.getItem('so3d-gb-tok')||'';}catch(e){}
+$('#url').value=U;$('#tok').value=T;
+async function api(path,body){const r=await fetch(U.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+T,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status===401?'Mot de passe incorrect':'Erreur '+r.status);return r.json();}
+function row(m,pending){const where=m.type==='histoire'?'Histoire · '+esc(m.lieuNom||m.lieu):'Livre d\'or';
+  return `<div class="m" data-id="${m.id}"><div class="meta">${where} · ${esc(m.nom)}${m.origine?' ('+esc(m.origine)+')':''} · ${esc(m.date)}${m.lang?' · '+esc(m.lang):''}</div>`+
+  (pending?`<textarea>${esc(m.texte)}</textarea><div class="acts"><button data-a="approve">✓ Publier</button><button class="no" data-a="reject">✕ Refuser</button></div>`:`<div>${esc(m.texte)}</div><div class="acts"><button class="lt" data-a="unpublish">Retirer</button></div>`)+'</div>';}
+async function load(){if(!U||!T){$('#st').textContent='Indique l\'adresse du Worker et le mot de passe.';return;}
+  try{const d=await api('/admin/list');$('#pend').innerHTML=d.pending.length?d.pending.map(m=>row(m,true)).join(''):'<p class="msg">Aucun message en attente.</p>';
+    $('#pub').innerHTML=d.public.length?d.public.map(m=>row(m,false)).join(''):'<p class="msg">Rien de publié pour l\'instant.</p>';$('#st').textContent=d.pending.length+' en attente · '+d.public.length+' publiés';}
+  catch(e){$('#st').textContent=e.message;}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.m'),id=box.dataset.id,ta=box.querySelector('textarea');
+  if(b.dataset.a==='reject'&&!confirm('Refuser et supprimer ce message ?'))return;
+  if(b.dataset.a==='unpublish'&&!confirm('Retirer ce message de la carte ?'))return;
+  b.disabled=true;try{await api('/admin/'+b.dataset.a,{id,texte:ta?ta.value:undefined});await load();}catch(err){alert(err.message);b.disabled=false;}});
+$('#save').onclick=()=>{U=$('#url').value.trim();T=$('#tok').value.trim();try{localStorage.setItem('so3d-gb-url',U);localStorage.setItem('so3d-gb-tok',T);}catch(e){}load();};
+load();
+</script></body></html>
