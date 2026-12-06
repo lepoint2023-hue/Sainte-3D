@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #help{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);display:none;font-size:13px;text-align:center}
 #speed{position:fixed;right:10px;bottom:34px;display:none;font:600 13px Inter;font-variant-numeric:tabular-nums}
 #attr{position:fixed;right:8px;bottom:6px;font-size:11.5px;color:#26301f;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
-#attr a{color:inherit}.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.lchips .chip{font:500 12.5px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--ink,#1d2a1a);cursor:pointer}.lchips .chip[aria-pressed=true]{background:#2f5d2a;color:#fff;border-color:#2f5d2a}
+#attr a{color:inherit}.gbtop{background:#fff6e0;border-color:#e8c766}.gbtop .mi{margin-right:4px}.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.lchips .chip{font:500 12.5px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;color:var(--ink,#1d2a1a);cursor:pointer}.lchips .chip[aria-pressed=true]{background:#2f5d2a;color:#fff;border-color:#2f5d2a}
 .gbf{display:flex;flex-direction:column;gap:6px;margin:8px 0}.gbf input,.gbf textarea{font:inherit;font-size:14px;padding:7px 9px;border:1px solid #cfd6cb;border-radius:8px;background:#fff;color:#1d2a1a}.gbf textarea{min-height:76px;resize:vertical}.gbf .hp{position:absolute;left:-9999px;width:1px;height:1px}.gbf .ck{font-size:12.5px;display:flex;gap:6px;align-items:flex-start}.gbf .ck input{width:16px;height:16px;flex:none;margin-top:1px}.gbs{font-size:13px;margin:0}.gbm{border-left:3px solid #7c9a5c;padding:2px 0 2px 9px;margin:8px 0}.gbm p{margin:0 0 2px}.gbm small{color:var(--mut)}.gbx{margin-top:10px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.gbx h3{font-size:14px;margin:4px 0}
 
 #ndc{position:fixed;right:36px;bottom:7px;z-index:10;display:flex;align-items:center;gap:4px;font:500 9.5px Inter,system-ui,sans-serif;color:#26301f;background:rgba(255,255,255,.62);padding:1px 6px 1px 4px;border-radius:6px;pointer-events:none;opacity:.85}#ndc img{height:11px;width:auto;display:block}#attr.open~#ndc,body.card-open #ndc{display:none}
@@ -119,6 +119,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
     <button class="btn" id="bPrat" aria-pressed="false"><span class="mi">ℹ️</span><span class="dl">Pratique</span><span class="ml">Infos pratiques</span></button>
     <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Choisis ton moyen de transport : à pied, vélo, montgolfière, soucoupe"><span id="modeIco">🚲</span> <span class="lbl">Se déplacer</span><span class="ml">&nbsp;: à pied, vélo, montgolfière…</span></button>
       <div class="card menu" id="modeMenu"><div class="mh">Choisis ton moyen de transport</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue libre</button><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mPier" aria-pressed="false">🦵 P.P</button><button class="btn fun" id="mPY" aria-pressed="false">🦸 Super-héros</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Soucoupe roulante</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div>
+    <button class="btn gbtop" id="bGb" title="Livre d'or : laissez un mot"><span class="mi">📖</span><span class="lbl">Livre d'or</span></button>
     <div class="pop"><button class="btn ico" id="bAff" aria-expanded="false" aria-label="Affichage" title="Affichage"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ml">Affichage de la carte</span></button>
       <div class="card menu" id="affMenu">
         <div class="seg" role="group" aria-label="Langue" id="langSeg"><button class="btn" data-l="fr" aria-pressed="true">FR</button><button class="btn" data-l="en" aria-pressed="false">EN</button><button class="btn" data-l="nl" aria-pressed="false">NL</button><button class="btn" data-l="de" aria-pressed="false">DE</button></div>
@@ -169,7 +170,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206e').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206f').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -181,7 +182,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261206e').then(r=>r.json()),fetch('lieux.json?v=20261206e').then(r=>r.json()),fetch('services.json?v=20261206e').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206e').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261206f').then(r=>r.json()),fetch('lieux.json?v=20261206f').then(r=>r.json()),fetch('services.json?v=20261206f').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206f').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -273,7 +274,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261206e').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261206f').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -1058,7 +1059,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261206e').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261206f').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1433,8 +1434,9 @@ function frame(dt){
   if(mode==='air'&&routeOn.size){const want=Math.max(1.8,Math.min(30,cd*0.005));if(Math.abs(want-routeW)/routeW>0.3)buildRouteRibbons(want);}
   for(const p of rpins){const [d,ok,X,Yp]=proj(p.x,p.y,mode==='air'?20:4);const show=ok&&(mode==='air'||d<600);p.el.style.display=show?'flex':'none';if(show){p.el.style.left=X+'px';p.el.style.top=Yp+'px';}}
   const boxes=[];
-  for(const p of pins){const [d,ok,X,Yp]=proj(p.o.x,p.o.y,mode==='air'?14:5);
-    let show=labelsOn&&ok&&(mode==='air'?(!p.minor||d<Math.max(450,cd*0.45)):d<(mode==='balloon'?(p.minor?500:2500):(p.minor?60:140))&&d>4);
+  const lc=lieuxCat!=='all'&&LCAT.find(c=>c[0]===lieuxCat);
+  for(const p of pins){if(lc&&!lc[3].includes(p.o.type)){p.el.style.display='none';continue;}const [d,ok,X,Yp]=proj(p.o.x,p.o.y,mode==='air'?14:5);
+    let show=labelsOn&&ok&&(mode==='air'?(!p.minor||lc||d<Math.max(450,cd*0.45)):d<(mode==='balloon'?(p.minor?500:2500):(p.minor?60:140))&&d>4);
     const dot=mode==='air'?d>(p.minor?Math.max(380,cd*0.3):Math.max(600,cd*0.55)):mode==='balloon'?d>700:false;p.el.classList.toggle('dot',dot);
     if(show&&dot){boxes.push([X-6,Yp-14,X+6,Yp]);}else if(show){const wd=p.o.nom.length*7+18,bx=[X-wd/2,Yp-40,X+wd/2,Yp-14];if(boxes.some(q=>bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1]))show=false;else boxes.push(bx);}
     p.el.style.display=show?'flex':'none';if(show){p.el.style.left=X+'px';p.el.style.top=Yp+'px';}}
@@ -1544,7 +1546,7 @@ function gbBind(root){root.querySelectorAll('form.gbf').forEach(f=>f.onsubmit=as
   catch(err){s.textContent=t('L\'envoi n\'a pas fonctionné. Le livre d\'or est disponible sur la version en ligne de la carte.');b.disabled=false;}});}
 function gbOpen(){card(`<span class="tag">📖</span><h2>Livre d'or</h2><p>Un souvenir, un coup de cœur, un merci ? Laissez un mot aux habitants et aux prochains visiteurs.</p>${gbForm('livre')}<h3>Ils sont passés par ici</h3><div class="gbl prat">Chargement…</div>`);
   const b=$('#info');gbBind(b);gbList({type:'livre'}).then(l=>{b.querySelector('.gbl').innerHTML=l.length?l.map(gbItem).join(''):esc(t('Soyez le premier à écrire !'));}).catch(()=>{b.querySelector('.gbl').textContent=t('Les messages s\'affichent sur la version en ligne de la carte.');});}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gbOpen'))gbOpen();});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gbOpen,#bGb'))gbOpen();});
 function gbAttach(id,nom){const b=$('#info');if(!b||!id)return;const d=document.createElement('div');d.className='gbx';
   d.innerHTML=`<div class="gbl"></div><button class="btn" type="button">✍️ Vous connaissez une histoire sur ce lieu ?</button>`;b.appendChild(d);
   d.querySelector('button').onclick=e=>{e.currentTarget.outerHTML=gbForm('histoire',id,nom);gbBind(d);};
