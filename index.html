@@ -85,6 +85,7 @@ body.touring #joy,body.touring #run,body.touring #alt,body.touring #help,body.to
 #chuteBar{position:fixed;left:50%;transform:translateX(-50%);top:84px;display:none;gap:12px;align-items:center;z-index:12;background:rgba(255,255,255,.92);padding:10px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);font:14px Inter,sans-serif;white-space:nowrap}
 body.chuting .lab,body.chuting .pin,body.chuting #run,body.chuting #alt,body.chuting #speed,body.chuting #near,body.chuting #help,body.chuting #guidebar,body.chuting #ride{display:none!important}
 body.riding .lab,body.riding .pin,body.riding #joy,body.riding #run,body.riding #alt,body.riding #speed,body.riding #near,body.riding #help,body.riding #guidebar,body.riding #ride{display:none!important}
+#mmx{position:fixed;right:6px;top:192px;z-index:13;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1c2a1a;color:#fff;font:700 13px Inter,sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.4)}@media(max-width:700px){#mmx{top:118px;right:3px}}body.panel-open #mmx{display:none!important}#mm.small~#mmx{}
 #mm{position:fixed;right:14px;top:200px;width:170px;height:170px;z-index:12;border-radius:14px;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}#mm.small{width:64px;height:64px}@media(max-width:700px){#mm{top:126px;right:10px;width:130px;height:130px}}body.panel-open #mm{display:none!important}
 #bMe{position:fixed;right:20px;top:146px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#1a73e8;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#bMe.on{background:#1a73e8;color:#fff}#bMe.busy svg{animation:mePulse 1s infinite}@keyframes mePulse{50%{opacity:.35}}@media(max-width:700px){#bMe{top:auto;bottom:150px;right:17px}}body.panel-open #bMe{visibility:hidden}
 #compass{position:fixed;right:14px;top:84px;z-index:9;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
@@ -140,7 +141,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 <div id="speed" class="card">0 km/h</div>
 <div id="joy" aria-hidden="true"><b></b></div>
 <button id="bMe" title="Me localiser sur la carte" aria-label="Me localiser"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
-<canvas id="mm" width="340" height="340" title="Plan du circuit : touche pour réduire"></canvas>
+<button id="mmx" aria-label="Fermer le plan" title="Fermer le plan">✕</button><canvas id="mm" width="340" height="340" title="Plan du circuit : touche pour réduire"></canvas>
 <button id="compass" title="Boussole : le N rouge montre le nord" aria-label="Boussole"><svg viewBox="-30 -30 60 60" width="52" height="52"><circle r="27" fill="rgba(255,255,255,.92)" stroke="#2b2d42" stroke-width="1.5"/><g id="cmpR"><path d="M0-21 L6 0 L0 3 L-6 0Z" fill="#d62828"/><path d="M0 21 L6 0 L0-3 L-6 0Z" fill="#9aa0a6"/><text y="-13" x="0" text-anchor="middle" font-size="0" fill="#d62828"></text><g font="700 9px Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#2b2d42"><text y="-22.5" dy="3" fill="#d62828">N</text><text y="26" dy="0">S</text><text x="24" dy="3">E</text><text x="-24" dy="3">O</text></g></g><circle r="2.2" fill="#2b2d42"/></svg></button>
 <button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="tourBar"><b id="tourT"></b><span id="tourS"></span><button class="btn" id="tPause" aria-label="Pause">⏸</button><button class="btn" id="tNext" aria-label="Étape suivante">⏭</button><button class="btn" id="tVoice" aria-label="Voix">🔊</button><button class="btn" id="tStop" aria-label="Arrêter la découverte">✕</button></div>
 <div id="chuteBar"><b>🪂 Parachute</b><span id="chuteSp"></span><small>← → pour se diriger</small></div><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
@@ -174,7 +175,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206p').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206q').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -186,7 +187,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261206p').then(r=>r.json()),fetch('lieux.json?v=20261206p').then(r=>r.json()),fetch('services.json?v=20261206p').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206p').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261206q').then(r=>r.json()),fetch('lieux.json?v=20261206q').then(r=>r.json()),fetch('services.json?v=20261206q').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206q').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -278,7 +279,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261206p').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261206q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -1069,7 +1070,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261206p').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261206q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1719,8 +1720,14 @@ function locateMe(){
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bMe'))locateMe();});
 
 /* ---------- mini-plan du circuit (façon Strava) ---------- */
-let mmT=0,mmKey='',mmB=null;
-function mmStep(dt){const cv=$('#mm');if(!cv)return;const on=routeOn.size>0||!!tour;cv.style.display=on?'block':'none';if(!on||(mmT+=dt)<0.2)return;mmT=0;
+let mmT=0,mmKey='',mmB=null,mmOff='';
+function mmStep(dt){const cv=$('#mm');if(!cv)return;if((mmT+=dt)<0.2)return;mmT=0;
+  let on=!!tour;const qx=mode==='air'?controls.target.x:veh.x,qy=mode==='air'?-controls.target.z:veh.y;
+  if(!on&&routeOn.size){/* seulement quand on est sur (ou près d') une balade cochée */let md=1e9;routeOn.forEach(i=>{const r=D.routes[i];if(r)for(const a of r[1])for(let k=0;k<a.length;k+=2){const d=Math.hypot(a[k]-qx,a[k+1]-qy);if(d<md)md=d;}});on=md<(mode==='air'?Math.max(700,camera.position.distanceTo(controls.target)*0.8):350);}
+  if(innerWidth<700&&$('#info').style.display==='block')on=false;
+  const k2=[...routeOn].join(',')+'|'+(tour?tour.c.id:'');if(mmOff&&mmOff!==k2)mmOff='';if(mmOff)on=false;
+  $('#mmx').style.display=on?'flex':'none';
+  cv.style.display=on?'block':'none';if(!on)return;
   const segs=[];routeOn.forEach(i=>{const r=D.routes[i];if(r)segs.push({a:r[1],col:routeColor(r,i)});});
   const stops=tour?tour.stops:[];const key=[...routeOn].join(',')+'|'+(tour?tour.c.id:'');
   if(key!==mmKey){mmKey=key;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const ext=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);};
@@ -1751,7 +1758,7 @@ function mmStep(dt){const cv=$('#mm');if(!cv)return;const on=routeOn.size>0||!!t
   if(tot>0)c.fillText((done>0?fk(done)+' / ':'')+fk(tot)+' km',16,32);
   else if(stops.length)c.fillText((tour.i+1)+' / '+stops.length,16,32);
   c.shadowBlur=0;c.font='700 20px Inter,sans-serif';c.textAlign='center';c.fillText('N',W-22,30);}
-document.addEventListener('click',e=>{if(e.target.id==='mm')e.target.classList.toggle('small');});
+document.addEventListener('click',e=>{if(e.target.id==='mm')e.target.classList.toggle('small');else if(e.target.id==='mmx'){mmOff=[...routeOn].join(',')+'|'+(tour?tour.c.id:'');mmT=1;}});
 }
 </script>
 </body>
