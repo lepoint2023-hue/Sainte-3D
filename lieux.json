@@ -5,7 +5,7 @@
   "type": "village",
   "x": -16,
   "y": 33,
-  "texte": "Tillet est l'une des trois anciennes communes, avec Amberloup et Lavacherie, qui forment Sainte-Ode depuis la fusion. Le village se niche au creux d'une vallée ardennaise, entouré de prés, de haies et de forêts.",
+  "texte": "Tillet est l'une des trois anciennes communes qui forment aujourd'hui Sainte-Ode, avec Amberloup et Lavacherie. Observe l'organisation du village autour de l'église Saint-Ouen, rue des Tilleuls, des fermes et des routes qui relient les plateaux. En 1823, la commune de Tillet absorbe Houmont et Rechrival, avant d'entrer dans Sainte-Ode lors de la fusion de 1977.",
   "source": "https://www.info-lux.com/?p=1590057",
   "zone": "Tillet"
  },
@@ -75,7 +75,7 @@
   "type": "village",
   "x": 176,
   "y": -1365,
-  "texte": "Hameau de Tillet, au sud du village. Son ancien couvent fait partie des sites de la route historique de Sainte-Ode. Le Petit Château de Beauplateau, manoir de 1837, accueille aujourd'hui des hôtes. Un panneau présente les promenades balisées, dont les circuits T7 et T8 qui partent du domaine.",
+  "texte": "Hameau de la section de Tillet, au sud du village. Son ancien couvent fait partie des sites de la route historique de Sainte-Ode, et le domaine de Beauplateau est le point de départ des promenades balisées T7 et T8. Le couvent fut fondé à la fin du XIXe siècle par les Pères Rédemptoristes.",
   "source": "https://www.openstreetmap.org/",
   "zone": "Tillet"
  },
@@ -85,7 +85,7 @@
   "type": "village",
   "x": 1004,
   "y": -913,
-  "texte": "Hameau de Tillet, avec sa petite chapelle, le long de la rue du Lavoir.",
+  "texte": "Gérimont fait partie des localités rurales du territoire de Tillet. Les exploitations agricoles, les prairies et les routes de liaison forment ici un décor typique de l'Ardenne rurale.",
   "source": "https://www.openstreetmap.org/",
   "zone": "Tillet"
  },
@@ -142,7 +142,7 @@
   "type": "village",
   "x": -194,
   "y": 2189,
-  "texte": "Village de la vallée de l'Ourthe occidentale, au nord de Tillet. C'est à Amberloup, rue des Trois Ponts 46, que se trouve la maison communale de Sainte-Ode. Son église Saint-Martin est l'un des lieux les plus anciens de la commune.",
+  "texte": "Amberloup accueille l'administration communale et l'un des repères les plus singuliers de Sainte-Ode : l'église Saint-Martin. Au-dessus du portail, une pierre noire porte l'inscription « Curia Arduenna », souvenir d'un lieu de rassemblement ou d'administration de la forêt ardennaise à l'époque romaine. L'église actuelle date de 1734 et fut agrandie en 1828. Le domaine d'Amberloup est déjà cité en 888, quand le roi Arnoul confirme sa donation à l'église d'Aix-la-Chapelle.",
   "source": "https://www.openstreetmap.org/",
   "zone": "Amberloup"
  },
@@ -183,7 +183,7 @@
   "type": "village",
   "x": -1170,
   "y": 4734,
-  "texte": "Le village le plus au nord de la commune, au cœur de la vallée de l'Ourthe occidentale et du Parc naturel des Deux Ourthes.",
+  "texte": "Lavacherie est liée à la légende de sainte Ode et à la chapelle de la Bonne Dame, dans la vallée. C'est aussi un bon point de départ vers Orti et ses œuvres d'art. Le chemin entre Amberloup et Lavacherie reprend par endroits l'ancienne ligne du tram vicinal, du temps où le rail reliait les villages ardennais. Le village est cité dans une charte de 1381 ; au XIXe siècle, il fut un centre de fabrication de sabots.",
   "source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/",
   "zone": "Lavacherie"
  },
@@ -551,7 +551,7 @@
   "type": "village",
   "x": 4043,
   "y": -1495,
-  "texte": "Village du sud de la commune, sur le plateau. Son église Saint-Lambert abrite le vitrail dédié à la 17th Airborne Division, et la place du 194th Glider Infantry Regiment rappelle les combats de la bataille des Ardennes. Plusieurs fermes et gîtes y accueillent les visiteurs.",
+  "texte": "Houmont est un village de mémoire. La place du 194th Glider Infantry Regiment et les plaques dédiées à la 17th Airborne Division et à la 11th Armored Division rappellent les combats de l'hiver 1944-1945. Le village garde un lien fort avec les soldats américains et les habitants qui ont vécu cette période. Au Moyen Âge, l'abbé de Saint-Hubert y possédait un domaine, la « Cour Saint-Hubert ».",
   "source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/",
   "zone": "Tillet"
  },
@@ -777,7 +777,7 @@
   "type": "village",
   "x": 1486,
   "y": 1602,
-  "texte": "La ferme de Menil est l'un des 25 sites de la route historique du Syndicat d'Initiative. Elle rappelle l'importance de l'agriculture et des grandes exploitations dans la vie d'autrefois. On y élève aujourd'hui des moutons.",
+  "texte": "La ferme de Menil est l'un des 25 sites de la route historique du Syndicat d'Initiative. Elle rappelle l'importance de l'agriculture et des grandes exploitations dans la vie d'autrefois. On y élève aujourd'hui des moutons. Son nom viendrait du latin mansionile, qui désignait une petite exploitation agricole.",
   "zone": "Amberloup"
  },
  {
@@ -795,7 +795,7 @@
   "type": "village",
   "x": -1349,
   "y": 2000,
-  "texte": "Tonny, au bord de l'Ourthe, est une étape pratique pour les voyageurs : son camping, rue des Rainettes, accueille les visiteurs de passage. On y trouve aussi « La Récré », où se trouve l'Espace Public Numérique de la commune.",
+  "texte": "Tonny, au bord de l'Ourthe, est une étape pratique pour les voyageurs : son camping, rue des Rainettes, accueille les visiteurs de passage. On y trouve aussi « La Récré », où se trouve l'Espace Public Numérique de la commune. Tonny fut une commune à part entière jusqu'au 1er octobre 1823, date de sa réunion à Amberloup.",
   "zone": "Amberloup"
  },
  {
@@ -840,7 +840,7 @@
   "type": "village",
   "x": 3023,
   "y": 194,
-  "texte": "Hameau de la section de Tillet, à l'est de la commune. Il est dominé par le château-ferme de Laval, l'un des bâtiments les plus remarquables de Sainte-Ode, aujourd'hui domaine agricole et forestier qui accueille aussi des hôtes.",
+  "texte": "Hameau de la section de Tillet, à l'est de la commune, dans la vallée du Laval. Il s'est formé autour du château-ferme de Laval, siège d'une ancienne seigneurie. Le domaine, agricole et forestier, accueille aujourd'hui des hôtes.",
   "zone": "Tillet"
  },
  {
@@ -858,7 +858,7 @@
   "type": "village",
   "x": 3347,
   "y": -2412,
-  "texte": "Hameau de la section de Tillet, au sud de la commune, entre Houmont et Magerotte. Il a donné son nom au Bois des Haies de Magery et à la promenade balisée T4 « des Haies de Magery », une boucle de 9,4 km au départ de l'église de Magerotte.",
+  "texte": "Hameau de la section de Tillet, au sud de la commune, entre Houmont et Magerotte. Il a donné son nom au Bois des Haies de Magery et à la promenade balisée T4 « des Haies de Magery », une boucle de 9,4 km au départ de l'église de Magerotte. Sous l'Ancien Régime, Magery était le siège d'une seigneurie, comme Tillet et Laval.",
   "zone": "Tillet"
  },
  {
@@ -894,7 +894,7 @@
   "type": "village",
   "x": 3500,
   "y": -240,
-  "texte": "Rechrival possède une église dédiée à saint Martin, rue Saint-Martin, et une école communale. L'église, les abords du cimetière et les vues sur les terres agricoles montrent le rôle du centre paroissial dans les villages ardennais.",
+  "texte": "Rechrival possède une église dédiée à saint Martin, rue Saint-Martin, et une école communale. L'église, les abords du cimetière et les vues sur les terres agricoles montrent le rôle du centre paroissial dans les villages ardennais. Rechrival forma une mairie distincte jusqu'au 1er octobre 1823, date de son rattachement à Tillet.",
   "zone": "Tillet"
  },
  {
