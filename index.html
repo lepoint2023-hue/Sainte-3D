@@ -175,7 +175,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206q').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206r').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -187,7 +187,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261206q').then(r=>r.json()),fetch('lieux.json?v=20261206q').then(r=>r.json()),fetch('services.json?v=20261206q').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206q').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261206r').then(r=>r.json()),fetch('lieux.json?v=20261206r').then(r=>r.json()),fetch('services.json?v=20261206r').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206r').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -279,7 +279,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261206q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261206r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -616,7 +616,7 @@ function showService(s){const t=s[3]||{},k=s[0],T={park:'Parking',pique:t.fuel?'
   const rec=Object.keys(t).filter(a=>a.startsWith('recycling:')&&t[a]==='yes').map(a=>({glass_bottles:'verre',cans:'canettes',clothes:'vêtements',batteries:'piles',paper:'papier',plastic:'plastique'}[a.slice(10)]||a.slice(10)));if(rec.length)d.push('collecte : '+rec.join(', '));
   if(k==='ferme')d.push('Exploitation agricole en activité, propriété privée : merci de rester sur la voie publique et de refermer les barrières des prairies');
   if(t.adr)d.unshift('📍 '+t.adr);else if(t['addr:street'])d.push(t['addr:street']+' '+(t['addr:housenumber']||''));if(t.phone)d.push('📞 '+t.phone);
-  card(`<span class="tag" style="background:${SCAT[k][2]}">${esc(SCAT[k][1])}</span><h2>${esc(t.name||T[k]||'Service')}</h2>${t.spec?`<p><b>${esc(t.spec)}</b></p>`:''}${t.rdv?`<p>${esc('sur rendez-vous')}</p>`:''}${d.length?`<p>${esc(d.join(' · '))}</p>`:''}${t.url?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Prendre rendez-vous</a></p>`:''}${t.note?`<p class="prat">${esc(t.note)}</p>`:''}<p class="prat dist">${esc(distLine(s[1],s[2]))} · <a href="${gmaps(s[1],s[2])}" target="_blank" rel="noopener">Itinéraire GPS</a></p><p class="prat">Altitude ${Math.round(hAt(s[1],s[2]))} m · Données : ${k==='borne'?'Office du Tourisme':'OpenStreetMap'}</p>`);}
+  card(`<span class="tag" style="background:${SCAT[k][2]}">${esc(SCAT[k][1])}</span><h2>${esc(t.name||T[k]||'Service')}</h2>${t.spec?`<p><b>${esc(t.spec)}</b></p>`:''}${t.rdv?`<p>${esc('sur rendez-vous')}</p>`:''}${d.length?`<p>${esc(d.join(' · '))}</p>`:''}${t.url?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Prendre rendez-vous</a></p>`:''}${t.note?`<p class="prat">${esc(t.note)}</p>`:''}<p class="prat dist">${esc(distLine(s[1],s[2]))} · <a href="${gmaps(s[1],s[2])}" target="_blank" rel="noopener">Itinéraire GPS</a> · <a href="${sview(s[1],s[2])}" target="_blank" rel="noopener">👁 Street View</a></p><p class="prat">Altitude ${Math.round(hAt(s[1],s[2]))} m · Données : ${k==='borne'?'Office du Tourisme':'OpenStreetMap'}</p>`);}
 /* dénivelé et difficulté des balades, calculés sur le relief LiDAR */
 const RST={};
 function routeStats(i){if(RST[i])return RST[i];const r=D.routes[i],g=G();let up=0,inn=0,out=0,len=0;
@@ -633,6 +633,7 @@ function hereXY(){return mode==='air'?[controls.target.x,-controls.target.z]:[ve
 function distLine(x,y){const [hx,hy]=hereXY(),d=Math.hypot(x-hx,y-hy);if(d<60)return'Vous y êtes presque !';
   const r=d*1.3,km=r/1000,fmt=v=>v<1?Math.round(v*1000/10)*10+' m':(v<10?v.toFixed(1):Math.round(v)).toString().replace('.',',')+' km',tm=m=>m<60?Math.max(1,Math.round(m))+' min':Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0');
   return `À ${fmt(km)} ${mode==='air'?'du centre de la vue':'d\'ici'} · 🚶 ${tm(km/4.5*60)} · 🚗 ${tm(km/45*60+1)}`;}
+function sview(x,y){const kx=111320*Math.cos(D.origin[0]*Math.PI/180);return`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${(D.origin[0]+y/110574).toFixed(6)},${(D.origin[1]+x/kx).toFixed(6)}`;}
 function gmaps(x,y){const kx=111320*Math.cos(D.origin[0]*Math.PI/180);return`https://www.google.com/maps/dir/?api=1&destination=${(D.origin[0]+y/110574).toFixed(6)},${(D.origin[1]+x/kx).toFixed(6)}`;}
 /* ---------- noms et lieux ---------- */
 function buildLabels(){
@@ -1070,7 +1071,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261206q').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261206r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1463,7 +1464,7 @@ function showBuilding(g){
   const B=g.userData,t=B.t;
   const adr=t['addr:street']?((t['addr:housenumber']?t['addr:housenumber']+' ':'')+t['addr:street']):'Adresse non renseignée';
   const raw=D.b[B.idx][2],ht=raw>2.4&&raw<45?fr(raw.toFixed(1))+' m (LiDAR)':'≈ '+fr(B.h)+' m (estimée)';
-  card(`<h2>${esc(t.name||adr)}</h2><dl><dt>Type</dt><dd>${esc(TYPES[t.building]||t.building||'Bâtiment')}</dd>${t.name?`<dt>Adresse</dt><dd>${esc(adr)}</dd>`:''}<dt>Hauteur</dt><dd>${esc(ht)}</dd><dt>Altitude</dt><dd>${esc(Math.round(B.base))} m</dd></dl>`);
+  card(`<h2>${esc(t.name||adr)}</h2><dl><dt>Type</dt><dd>${esc(TYPES[t.building]||t.building||'Bâtiment')}</dd>${t.name?`<dt>Adresse</dt><dd>${esc(adr)}</dd>`:''}<dt>Hauteur</dt><dd>${esc(ht)}</dd><dt>Altitude</dt><dd>${esc(Math.round(B.base))} m</dd></dl><p class="prat"><a href="${sview(B.cx,B.cy)}" target="_blank" rel="noopener">👁 Street View</a> · <a href="${gmaps(B.cx,B.cy)}" target="_blank" rel="noopener">Itinéraire GPS</a></p>`);
 }
 const TN={sport:'Sport',patrimoine:'Patrimoine',village:'Village',vue:'Point de vue',repos:'Halte',croix:'Petit patrimoine',hebergement:'Hébergement',loisir:'Loisirs',curiosite:'Curiosité',info:'Information',horeca:'Restaurant',commerce:'Produits & commerces',sante:'Santé',ferme:'Ferme'};
 const PHOTOS={gayet:['gayet'],staubin:['staubin'],laval:['laval'],celly:['celly'],stmartin:['stmartin','stmartin2'],maisonode:['maisonode'],eglise:['eglise2','eglise'],commune:['commune'],bonnedame:['bonnedame'],menil:['menil'],orti:['orti'],memorial326:['memorial326'],fnapg:['fnapg'],cheslin:['cheslin','cheslin2'],gottale:['gottale','gottale_old'],forges_carte:['forges_carte']},PHALIAS={fontaine:'bonnedame',o_laval:'laval',o_rome:'stmartin',v_amberloup:'stmartin',o_sabots:'celly',o_bonnedame:'bonnedame',o_paroisses:'staubin',v_lavacherie:'staubin',o_cloche:'eglise',v_tillet:'eglise',l_commune:'commune',v_menil:'menil',v_fnapg:'fnapg',o_traces:'cheslin',o_gottale:'gottale',o_forges:'forges_carte'};
@@ -1471,7 +1472,7 @@ function photoHTML(id){const k=PHOTOS[id]?id:PHALIAS[id];if(!k)return '';const L
 function phZoom(src){const d=document.createElement('div');d.id='phz';d.innerHTML=`<img src="${src}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
 function showPoi(o,act){
   clearSel();let src='';try{src=new URL(o.source).hostname.replace('www.','');}catch(e){}
-  card(`${photoHTML(o.id)}<span class="tag">${esc(TN[o.type]||'Lieu')}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>${o.pratique?`<p class="prat">${esc(o.pratique)}</p>`:''}<p class="prat dist">${esc(distLine(o.x,o.y))} · <a href="${gmaps(o.x,o.y)}" target="_blank" rel="noopener">Itinéraire GPS</a></p><p class="prat">Altitude ${esc(Math.round(hAt(o.x,o.y)))} m${src?` · Source : <a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(src)}</a>`:''}</p>
+  card(`${photoHTML(o.id)}<span class="tag">${esc(TN[o.type]||'Lieu')}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>${o.pratique?`<p class="prat">${esc(o.pratique)}</p>`:''}<p class="prat dist">${esc(distLine(o.x,o.y))} · <a href="${gmaps(o.x,o.y)}" target="_blank" rel="noopener">Itinéraire GPS</a> · <a href="${sview(o.x,o.y)}" target="_blank" rel="noopener">👁 Street View</a></p><p class="prat">Altitude ${esc(Math.round(hAt(o.x,o.y)))} m${src?` · Source : <a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(src)}</a>`:''}</p>
    <div class="acts"><button class="btn go1" data-a="go">${o.type==='vue'?'👁 Aller admirer la vue':'📍 Y aller directement'}</button><button class="btn" data-a="guide">🧭 Me guider</button></div>`);
   $('#info').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='go')goTo(o);else guideFrom(o);});
   gbAttach(o.id,o.nom);
@@ -1540,7 +1541,7 @@ function showRoute(i){const r=D.routes[i],t=r[0],c=routeCode(r),o=c&&OFF.flatMap
   const sub=o?`${fr(o[2].toFixed(1))} km · balise ${o[3]} · départ : ${esc(o[4])}`:`${fr(((t.len||routeLen(r))/1000).toFixed(1))} km`;
   const st=routeStats(i),dif=`<span class="dif" style="background:${st.lev[1]}">${st.lev[0]}</span> D+ ${st.part?'≥ ':''}${st.up} m${st.fam?' · 👪 idéale en famille':''}`;
   const dest={nom:(c?c+' – ':'')+(o?o[4]:(t.name||t.ref||'Balade')),x:pt[0],y:pt[1],route:i,code:c||(t.ref||t.name||''),col:o?o[3]:null,yaw:pt[2]};
-  card(`<span class="tag">Balade</span><h2>${nm}</h2><p class="prat">${sub}</p><p class="prat">${dif}</p><p class="prat dist">${esc(distLine(pt[0],pt[1]))} · <a href="${gmaps(pt[0],pt[1])}" target="_blank" rel="noopener">Itinéraire GPS</a></p>
+  card(`<span class="tag">Balade</span><h2>${nm}</h2><p class="prat">${sub}</p><p class="prat">${dif}</p><p class="prat dist">${esc(distLine(pt[0],pt[1]))} · <a href="${gmaps(pt[0],pt[1])}" target="_blank" rel="noopener">Itinéraire GPS</a> · <a href="${sview(pt[0],pt[1])}" target="_blank" rel="noopener">👁 Street View</a></p>
    <div class="acts"><button class="btn go1" data-a="go">📍 Y aller directement</button><button class="btn" data-a="guide">🧭 Me guider</button></div>`);
   $('#info').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='guide'){guideFrom(dest);return;}
     stopGuide();$('#info').style.display='none';setGoal(pt[0],pt[1],pt[0],pt[1],pt[2]);if(mode==='air')flyTo(pt[0],pt[1],500);else if(mode==='balloon'||mode==='fly')setMode(mode,[pt[0],pt[1]-(mode==='balloon'?260:120),0]);else setMode(mode,[pt[0],pt[1],pt[2]]);});}
@@ -1714,7 +1715,7 @@ function locateMe(){
     b.classList.remove('busy');b.classList.add('on');const s=meSprite();s.visible=true;s.position.set(x,Y(x,y)+3,-y);
     if(meFirst){meFirst=false;if(mode!=='air')setMode('air');flyTo(x,y,380);
       let v=null,vd=1e9;for(const o of L)if(o.type==='village'){const d=Math.hypot(o.x-x,o.y-y);if(d<vd){vd=d;v=o;}}
-      card(`<span class="tag">📍</span><h2>Tu es ici</h2><p><b>${esc(v.nom)}</b> · <span>Section ${esc(v.zone||'')}</span></p><p>Le point bleu suit ta position. Touche à nouveau le bouton pour l'arrêter.</p>`);}
+      card(`<span class="tag">📍</span><h2>Tu es ici</h2><p><b>${esc(v.nom)}</b> · <span>Section ${esc(v.zone||'')}</span></p><p>Le point bleu suit ta position. Touche à nouveau le bouton pour l'arrêter.</p><p class="prat"><a href="${sview(x,y)}" target="_blank" rel="noopener">👁 Street View</a></p>`);}
   },err=>{meStop();card(`<span class="tag">📍</span><h2>Position introuvable</h2><p>${err.code===1?'La localisation a été refusée. Autorise-la pour ce site dans les réglages du navigateur (icône à gauche de l\'adresse), puis réessaie.':'Impossible d\'obtenir ta position pour le moment. Vérifie que la localisation de l\'appareil est activée, puis réessaie.'}</p>`);},
   {enableHighAccuracy:true,maximumAge:0,timeout:20000});}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bMe'))locateMe();});
