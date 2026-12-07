@@ -910,5 +910,40 @@
   "y": 974,
   "texte": "Renuamont s'inscrit dans un paysage rural de prairies, de bois et de petites routes. On y trouve une ferme avec un parc à daims et les gîtes de Renuamont.",
   "zone": "Tillet"
+ },
+ {
+  "id": "placeamberloup",
+  "nom": "Place d'Amberloup – marchés du terroir",
+  "type": "ferme",
+  "x": 86,
+  "y": 2548,
+  "zone": "Amberloup",
+  "texte": "La place Sainte-Mère-Église, le long de la rue de la Gare à Amberloup, accueille les marchés du terroir des Deux Ourthes : producteurs locaux, fromages, viandes, légumes et produits de la ferme. La grande halle couverte et la place pavée servent d'espace de marché.",
+  "pratique": "Rue de la Gare, 6680 Amberloup · dates des marchés : se renseigner auprès de l'Office du Tourisme",
+  "source": "https://tenneville.com/les-marches-du-terroir-des-deux-ourthes/"
+ },
+ {
+  "id": "otfutur",
+  "nom": "Futur Office du Tourisme de Sainte-Ode",
+  "type": "info",
+  "x": 100,
+  "y": 2536,
+  "zone": "Amberloup",
+  "texte": "Le futur Office du Tourisme de Sainte-Ode s'installera ici, au bord de la place d'Amberloup où se tiennent les marchés du terroir. L'aménagement prévu (accueil et salle de réunion) peut déjà se visiter en 3D.",
+  "pratique": "Rue de la Vallée de l'Ourthe 23E, 6680 Amberloup",
+  "lien": {
+   "t": "Voulez-vous visiter l'Office du tourisme ? Cliquez ici",
+   "u": "https://lepoint2023-hue.github.io/OT/"
+  }
+ },
+ {
+  "id": "ambra",
+  "nom": "Domaine de l'Ambra",
+  "type": "sante",
+  "x": -40,
+  "y": 2605,
+  "zone": "Amberloup",
+  "texte": "Maison de repos et de soins. Le Domaine de l'Ambra accueille les personnes autonomes comme celles qui ont besoin d'un accompagnement lié à une dépendance physique, dans le respect de la personnalité et des souhaits de chacun.",
+  "pratique": "Rue d'Orti 1, 6680 Amberloup · chambre individuelle : 67,85 €/jour · chambre double : 62,20 €/jour · chambre communicante (ailes sécurisées) : 65,03 €/jour · couples : 5 % de réduction par personne · le prix comprend la pension complète, la literie et le matériel d'incontinence"
  }
 ]
