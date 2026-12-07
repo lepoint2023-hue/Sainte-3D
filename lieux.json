@@ -945,5 +945,77 @@
   "zone": "Amberloup",
   "texte": "Maison de repos et de soins. Le Domaine de l'Ambra accueille les personnes autonomes comme celles qui ont besoin d'un accompagnement lié à une dépendance physique, dans le respect de la personnalité et des souhaits de chacun.",
   "pratique": "Rue d'Orti 1, 6680 Amberloup · chambre individuelle : 67,85 €/jour · chambre double : 62,20 €/jour · chambre communicante (ailes sécurisées) : 65,03 €/jour · couples : 5 % de réduction par personne · le prix comprend la pension complète, la literie et le matériel d'incontinence"
+ },
+ {
+  "id": "cim_0",
+  "nom": "Cimetière d'Amberloup",
+  "type": "cimetiere",
+  "x": -217,
+  "y": 2108,
+  "zone": "Amberloup",
+  "texte": "Cimetière entouré d'un mur de pierre, à Amberloup."
+ },
+ {
+  "id": "cim_1",
+  "nom": "Ancien cimetière de l'église Saint-Martin",
+  "type": "cimetiere",
+  "x": -338,
+  "y": 2130,
+  "zone": "Amberloup",
+  "texte": "Ancien cimetière autour de l'église Saint-Martin d'Amberloup, entouré d'un mur de pierre."
+ },
+ {
+  "id": "cim_2",
+  "nom": "Cimetière de Tillet",
+  "type": "cimetiere",
+  "x": -198,
+  "y": 98,
+  "zone": "Tillet",
+  "texte": "Cimetière entouré d'un mur de pierre, à Tillet."
+ },
+ {
+  "id": "cim_3",
+  "nom": "Cimetière de Lavacherie",
+  "type": "cimetiere",
+  "x": -1383,
+  "y": 4920,
+  "zone": "Lavacherie",
+  "texte": "Cimetière entouré d'un mur de pierre, à Lavacherie."
+ },
+ {
+  "id": "cim_4",
+  "nom": "Cimetière d'Aviscourt",
+  "type": "cimetiere",
+  "x": 312,
+  "y": 4502,
+  "zone": "Aviscourt",
+  "texte": "Cimetière entouré d'un mur de pierre, à Aviscourt."
+ },
+ {
+  "id": "cim_5",
+  "nom": "Cimetière de Magerotte",
+  "type": "cimetiere",
+  "x": 2944,
+  "y": -3425,
+  "zone": "Magerotte",
+  "texte": "Cimetière entouré d'un mur de pierre, à Magerotte."
+ },
+ {
+  "id": "cim_6",
+  "nom": "Cimetière de Houmont",
+  "type": "cimetiere",
+  "x": 3934,
+  "y": -1562,
+  "zone": "Houmont",
+  "texte": "Cimetière entouré d'un mur de pierre, à Houmont."
+ },
+ {
+  "id": "cim_7",
+  "nom": "Cimetière de Laval",
+  "type": "cimetiere",
+  "x": 3153,
+  "y": 176,
+  "zone": "Laval",
+  "texte": "Cimetière entouré d'un mur de pierre, à Laval."
  }
 ]
