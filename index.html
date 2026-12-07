@@ -178,7 +178,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207l').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207n').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -190,7 +190,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261207l').then(r=>r.json()),fetch('lieux.json?v=20261207l').then(r=>r.json()),fetch('services.json?v=20261207l').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207l').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261207n').then(r=>r.json()),fetch('lieux.json?v=20261207n').then(r=>r.json()),fetch('services.json?v=20261207n').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207n').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -282,7 +282,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261207l').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261207n').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -578,6 +578,16 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
   /* mémorial de la 326e Compagnie médicale : muret de schiste, plaque de granit noir */{const x=2835,y=4116,z=G0(x,y);
     add(new THREE.Mesh(new THREE.BoxGeometry(4.6,0.25,2.4),bl),x,y,z+0.05);add(new THREE.Mesh(new THREE.BoxGeometry(3.4,1.6,0.6),sc),x,y,z+0.9);add(new THREE.Mesh(new THREE.BoxGeometry(3.6,0.14,0.75),M.slate),x,y,z+1.75);
     const g=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.15),rmat('granite'));g.position.set(x,z+0.95,-y+0.31);monGroup.add(g);}
+  /* murs de pierre autour des cimetières */{const P1=[],P2=[],U1=[],U2=[],tmp=new THREE.Mesh();
+    const push=(geo,P,U)=>{const g=geo.toNonIndexed();const pa=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<pa.count;i++){P.push(pa.getX(i),pa.getY(i),pa.getZ(i));U.push(uv.getX(i),uv.getY(i));}g.dispose();};
+    for(const l of D.l){if(!['cemetery','grave_yard'].includes(l[0])||l[1].length<6)continue;const a=l[1];const n=a.length/2;
+      for(let i=0;i<n;i++){const x0=a[2*i],y0=a[2*i+1],x1=a[2*((i+1)%n)],y1=a[2*((i+1)%n)+1];const L=Math.hypot(x1-x0,y1-y0);if(L<0.3)continue;const k=Math.max(1,Math.ceil(L/4)),th=Math.atan2(y1-y0,x1-x0);
+        for(let j=0;j<k;j++){const t0=j/k,t1=(j+1)/k,xa=x0+(x1-x0)*t0,ya=y0+(y1-y0)*t0,xb=x0+(x1-x0)*t1,yb=y0+(y1-y0)*t1,ln=L/k+0.5;
+          const za=G0(xa,ya),zb=G0(xb,yb),top=Math.max(za,zb)+1.5,bot=Math.min(za,zb)-0.6,cx=(xa+xb)/2,cy=(ya+yb)/2;
+          const g=new THREE.BoxGeometry(ln,top-bot,0.5);tmp.geometry=g;uvBox(tmp,2);g.rotateY(th);g.translate(cx,(top+bot)/2,-cy);push(g,P1,U1);g.dispose();
+          const c=new THREE.BoxGeometry(ln,0.14,0.66);tmp.geometry=c;uvBox(tmp,2);c.rotateY(th);c.translate(cx,top+0.07,-cy);push(c,P2,U2);c.dispose();}}}
+    const mk=(P,U,mat)=>{if(!P.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;monGroup.add(m);};
+    mk(P1,U1,rmat('schist'));mk(P2,U2,rmat('bluestone'));}
   /* place d'Amberloup (Sainte-Mère-Église) : pavés, potelets, échoppes du marché du terroir */{const PL=[[74,2526],[90,2531],[92,2578],[78,2582],[75,2560]];
     const cv=document.createElement('canvas');cv.width=cv.height=128;const cx2=cv.getContext('2d');cx2.fillStyle='#9c9a95';cx2.fillRect(0,0,128,128);for(let yy=0;yy<128;yy+=16)for(let xx=0;xx<128;xx+=16){const g=140+Math.random()*40|0;cx2.fillStyle=`rgb(${g},${g-2},${g-6})`;cx2.fillRect(xx+((yy/16)%2?8:0)+1,yy+1,14,14);}
     const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;const sh=new THREE.Shape();PL.forEach((q,k)=>k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));
@@ -1276,7 +1286,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261207l').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261207n').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
