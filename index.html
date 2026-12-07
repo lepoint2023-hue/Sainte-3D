@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 #help{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);display:none;font-size:13px;text-align:center}
 #speed{position:fixed;right:10px;bottom:34px;display:none;font:600 13px Inter;font-variant-numeric:tabular-nums}
 #attr{position:fixed;right:8px;bottom:6px;font-size:11.5px;color:#26301f;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
-#attr a{color:inherit}.gbtop{background:light-dark(#fff3d1,#4a3b12);border-color:#d9b44a;color:var(--ink)}.gbtop .mi{margin-right:4px}.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.lchips .chip{font:500 12.5px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.lchips .chip[aria-pressed=true]{background:#2f5d2a;color:#fff;border-color:#2f5d2a}
+#attr a{color:inherit}.phc{display:block;font:11px Inter,sans-serif;color:var(--mut);margin:-4px 2px 6px;min-height:0}.gbtop{background:light-dark(#fff3d1,#4a3b12);border-color:#d9b44a;color:var(--ink)}.gbtop .mi{margin-right:4px}.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.lchips .chip{font:500 12.5px Inter,system-ui,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.lchips .chip[aria-pressed=true]{background:#2f5d2a;color:#fff;border-color:#2f5d2a}
 .gbf{display:flex;flex-direction:column;gap:6px;margin:8px 0}.gbf input,.gbf textarea{font:inherit;font-size:14px;padding:7px 9px;border:1px solid #cfd6cb;border-radius:8px;background:#fff;color:#1d2a1a}.gbf textarea{min-height:76px;resize:vertical}.gbf .hp{position:absolute;left:-9999px;width:1px;height:1px}.gbf .ck{font-size:12.5px;display:flex;gap:6px;align-items:flex-start}.gbf .ck input{width:16px;height:16px;flex:none;margin-top:1px}.gbs{font-size:13px;margin:0}.gbm{border-left:3px solid #7c9a5c;padding:2px 0 2px 9px;margin:8px 0}.gbm p{margin:0 0 2px}.gbm small{color:var(--mut)}.gbx{margin-top:10px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.gbx h3{font-size:14px;margin:4px 0}
 
 #ndc{position:fixed;right:36px;bottom:7px;z-index:10;display:flex;align-items:center;gap:4px;font:500 9.5px Inter,system-ui,sans-serif;color:#26301f;background:rgba(255,255,255,.62);padding:1px 6px 1px 4px;border-radius:6px;pointer-events:none;opacity:.85}#ndc img{height:11px;width:auto;display:block}#attr.open~#ndc,body.card-open #ndc{display:none}
@@ -175,7 +175,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261206r').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207a').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -187,7 +187,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261206r').then(r=>r.json()),fetch('lieux.json?v=20261206r').then(r=>r.json()),fetch('services.json?v=20261206r').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261206r').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261207a').then(r=>r.json()),fetch('lieux.json?v=20261207a').then(r=>r.json()),fetch('services.json?v=20261207a').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -279,7 +279,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261206r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261207a').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -352,7 +352,7 @@ function drawRoutes(){
   drawHist(c,x=>(x-g.x0)*sc,y=>(1-(y-g.y0)/g.H)*SH,sc);
   D.routes.forEach((r,i)=>{if(!routeOn.has(i))return;
     for(const pass of [0,1,2])for(const a of r[1]){c.beginPath();for(let k=0;k<a.length;k+=2){const X=(a[k]-g.x0)*sc,Yp=(1-(a[k+1]-g.y0)/g.H)*SH;k?c.lineTo(X,Yp):c.moveTo(X,Yp);}
-      c.strokeStyle=['rgba(255,255,255,.7)','rgba(20,20,20,.85)',routeColor(r,i)][pass];c.lineWidth=[Math.max(6,20*sc),Math.max(4,14*sc),Math.max(2.5,8*sc)][pass];c.stroke();}});
+      c.strokeStyle=['rgba(255,255,255,.7)','rgba(20,20,20,.85)',routeColor(r,i)][pass];c.lineWidth=[Math.max(2,8*sc),Math.max(1.4,5.5*sc),Math.max(0.9,3.5*sc)][pass];c.stroke();}});
   tex.needsUpdate=true;if(typeof hdRedraw==='function'&&hdGrp)hdRedraw();
 }
 
@@ -478,7 +478,8 @@ function buildTower(grp,B,shp,bury){
 
 /* ---------- routes et accotements (rubans 3D) ---------- */
 const RW={primary:[7,1.6,'road'],secondary:[6.5,1.5,'road'],tertiary:[5.8,1.3,'road'],unclassified:[4.8,1.1,'road2'],residential:[4.8,1,'road2'],living_street:[4.2,0.8,'road2'],service:[3.2,0.6,'road2'],track:[2.8,0,'gravel'],path:[1.3,0,'earth'],footway:[1.6,0,'earth'],bridleway:[1.5,0,'earth'],cycleway:[1.8,0,'road2'],steps:[1.4,0,'gravel']};
-function ribbon(pts,w,lift,buf,vl=12){
+function chaikin(p,it){for(let n=0;n<it;n++){if(p.length<6)return p;const q=[p[0],p[1]];for(let k=0;k<p.length-2;k+=2){const x0=p[k],y0=p[k+1],x1=p[k+2],y1=p[k+3];q.push(.75*x0+.25*x1,.75*y0+.25*y1,.25*x0+.75*x1,.25*y0+.75*y1);}q.push(p[p.length-2],p[p.length-1]);p=q;}return p;}
+function ribbon(pts,w,lift,buf,vl=12){pts=chaikin(pts,2);
   const res=[];for(let k=0;k<pts.length-2;k+=2){const x0=pts[k],y0=pts[k+1],x1=pts[k+2],y1=pts[k+3],l=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(l/3.5));for(let s=0;s<n;s++)res.push([x0+(x1-x0)*s/n,y0+(y1-y0)*s/n]);}
   res.push([pts[pts.length-2],pts[pts.length-1]]);if(res.length<2)return;
   let dist=0;
@@ -501,12 +502,12 @@ function chevTex(col){if(RTEX[col])return RTEX[col];const [c,x]=cvs(64,128);x.fi
   x.beginPath();x.moveTo(12,84);x.lineTo(32,52);x.lineTo(52,84);x.stroke();const t=new THREE.CanvasTexture(c);t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return RTEX[col]=t;}
 let routeW=0;
 function buildRouteRibbons(w){
-  clearGroup(routeGroup);w=w||(mode==='air'?routeW||6:1.6);routeW=w;const top=mode==='air';
+  clearGroup(routeGroup);w=w||(mode==='air'?routeW||6:0.9);routeW=w;const top=mode==='air';
   D.routes.forEach((r,i)=>{if(!routeOn.has(i))return;
-    const b1={pos:[],uv:[],idx:[],cur:[]},b2={pos:[],uv:[],idx:[],cur:[]};for(const a of r[1])if(a.length>=4){ribbon(a,w*1.7,0.5,b1,w*4);ribbon(a,w,0.6,b2,w*3);}
+    const b1={pos:[],uv:[],idx:[],cur:[]},b2={pos:[],uv:[],idx:[],cur:[]};for(const a of r[1])if(a.length>=4){ribbon(a,w*(top?1.6:1.3),top?0.5:0.14,b1,w*4);ribbon(a,w,top?0.6:0.18,b2,w*(top?3:5));}
     if(!b1.pos.length)return;
-    const m1=meshFrom(b1,new THREE.MeshBasicMaterial({color:0x111111,transparent:true,opacity:0.85,depthTest:!top,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));
-    const m2=meshFrom(b2,new THREE.MeshBasicMaterial({map:chevTex(routeColor(r,i)),transparent:true,depthTest:!top,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-10}));
+    const m1=meshFrom(b1,new THREE.MeshBasicMaterial({color:0x111111,transparent:true,opacity:top?0.6:0.3,depthWrite:false,depthTest:!top,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));
+    const m2=meshFrom(b2,new THREE.MeshBasicMaterial({map:chevTex(routeColor(r,i)),transparent:true,opacity:top?0.9:0.62,depthWrite:false,depthTest:!top,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-10}));
     m1.renderOrder=10;m2.renderOrder=11;m1.receiveShadow=m2.receiveShadow=false;routeGroup.add(m1,m2);});
   updateRoutePins();
 }
@@ -1064,14 +1065,14 @@ function hdOver(t){const g=G(),c=t.cv.getContext('2d'),S=t.cv.width,k=S/1000,X=x
     path();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=9*k;c.stroke();c.setLineDash([24*k,14*k]);c.strokeStyle='#7a1f6e';c.lineWidth=5*k;c.stroke();c.setLineDash([]);}
   drawHist(c,X,Yp,k);
   D.routes.forEach((r,i)=>{if(!routeOn.has(i))return;for(const pass of [0,1,2])for(const a of r[1]){c.beginPath();for(let q=0;q<a.length;q+=2){const px=X(a[q]),py=Yp(a[q+1]);q?c.lineTo(px,py):c.moveTo(px,py);}
-    c.strokeStyle=['rgba(255,255,255,.7)','rgba(20,20,20,.85)',routeColor(r,i)][pass];c.lineWidth=[5,3.8,2.5][pass]*k;c.stroke();}});
+    c.strokeStyle=['rgba(255,255,255,.5)','rgba(20,20,20,.6)',routeColor(r,i)][pass];c.lineWidth=[2,1.4,0.9][pass]*k;c.stroke();}});
   t.tex.needsUpdate=true;}
 function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0+g.H-t.y);
   const geo=new THREE.PlaneGeometry(w,h,Math.round(w/g.step),Math.round(h/g.step));geo.rotateX(-Math.PI/2);geo.translate(t.x+w/2,0,-(t.y+h/2));
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261206r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261207a').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1444,7 +1445,7 @@ function frame(dt){
   const proj=(x,y,dz)=>{v3.set(x,Y(x,y)+dz,-y);const d=camera.position.distanceTo(v3);v3.project(camera);return [d,v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,(v3.x+1)/2*w,(1-v3.y)/2*h];};
   for(const l of labels){const [d,ok,X,Yp]=proj(l.x,l.y,l.dz);const show=labelsOn&&ok&&(l.cls==='commune'?(mode==='air'&&cd>2200):mode==='air'?(l.cls==='place'||d<Math.min(700,Math.max(400,cd*0.5))):d<(mode==='balloon'?1200:180));
     l.el.style.display=show?'block':'none';if(show){l.el.style.left=X+'px';l.el.style.top=Yp+'px';}}
-  if(mode==='air'&&routeOn.size){const want=Math.max(1.8,Math.min(30,cd*0.005));if(Math.abs(want-routeW)/routeW>0.3)buildRouteRibbons(want);}
+  if(mode==='air'&&routeOn.size){const want=Math.max(1.5,Math.min(22,cd*0.004));if(Math.abs(want-routeW)/routeW>0.3)buildRouteRibbons(want);}
   for(const p of rpins){const [d,ok,X,Yp]=proj(p.x,p.y,mode==='air'?20:4);const show=ok&&(mode==='air'||d<600);p.el.style.display=show?'flex':'none';if(show){p.el.style.left=X+'px';p.el.style.top=Yp+'px';}}
   const boxes=[];
   const lc=lieuxCat!=='all'&&LCAT.find(c=>c[0]===lieuxCat);
@@ -1467,8 +1468,11 @@ function showBuilding(g){
   card(`<h2>${esc(t.name||adr)}</h2><dl><dt>Type</dt><dd>${esc(TYPES[t.building]||t.building||'Bâtiment')}</dd>${t.name?`<dt>Adresse</dt><dd>${esc(adr)}</dd>`:''}<dt>Hauteur</dt><dd>${esc(ht)}</dd><dt>Altitude</dt><dd>${esc(Math.round(B.base))} m</dd></dl><p class="prat"><a href="${sview(B.cx,B.cy)}" target="_blank" rel="noopener">👁 Street View</a> · <a href="${gmaps(B.cx,B.cy)}" target="_blank" rel="noopener">Itinéraire GPS</a></p>`);
 }
 const TN={sport:'Sport',patrimoine:'Patrimoine',village:'Village',vue:'Point de vue',repos:'Halte',croix:'Petit patrimoine',hebergement:'Hébergement',loisir:'Loisirs',curiosite:'Curiosité',info:'Information',horeca:'Restaurant',commerce:'Produits & commerces',sante:'Santé',ferme:'Ferme'};
-const PHOTOS={gayet:['gayet'],staubin:['staubin'],laval:['laval'],celly:['celly'],stmartin:['stmartin','stmartin2'],maisonode:['maisonode'],eglise:['eglise2','eglise'],commune:['commune'],bonnedame:['bonnedame'],menil:['menil'],orti:['orti'],memorial326:['memorial326'],fnapg:['fnapg'],cheslin:['cheslin','cheslin2'],gottale:['gottale','gottale_old'],forges_carte:['forges_carte']},PHALIAS={fontaine:'bonnedame',o_laval:'laval',o_rome:'stmartin',v_amberloup:'stmartin',o_sabots:'celly',o_bonnedame:'bonnedame',o_paroisses:'staubin',v_lavacherie:'staubin',o_cloche:'eglise',v_tillet:'eglise',l_commune:'commune',v_menil:'menil',v_fnapg:'fnapg',o_traces:'cheslin',o_gottale:'gottale',o_forges:'forges_carte'};
-function photoHTML(id){const k=PHOTOS[id]?id:PHALIAS[id];if(!k)return '';const L2=PHOTOS[k],u=n=>`img/photos/${n}.jpg?v=2`;return `<img class="ph" src="${u(L2[0])}" alt="" loading="lazy" onclick="phZoom(this.src)">`+(L2.length>1?`<div class="phs">${L2.map(n=>`<img src="${u(n)}" alt="" onclick="this.closest('#info').querySelector('.ph').src=this.src">`).join('')}</div>`:'');}
+const PHOTOS={gayet:['gayet'],staubin:['lav_eglise','staubin','lav_eglise_old'],laval:['laval'],celly:['celly','lav_celly'],stmartin:['stmartin','stmartin2'],maisonode:['maisonode'],eglise:['eglise2','eglise'],commune:['commune'],bonnedame:['bd_face','bonnedame','bd_versant','bd_amont','bd_bois','bd_source','bd_1898'],fontaine:['bd_fontaine','bd_source'],menil:['menil'],orti:['orti'],memorial326:['memorial326'],fnapg:['fnapg','fnapg_vue1','fnapg_vue2'],cheslin:['cheslin','cheslin2','cheslin_plan'],gottale:['gottale','gottale_old'],forges_carte:['forges_carte'],
+  lavacherie:['lav_centre','lav_1911','lav_celly','lav_guide'],monument:['lav_plaque','lav_croix','lav_eglise_old'],magerotte:['magerotte'],tram_voie:['tram_voie1','tram_voie2'],sabots:['lav_chateau','lav_pont']},
+ PHALIAS={o_laval:'laval',o_rome:'stmartin',v_amberloup:'stmartin',o_sabots:'sabots',o_bonnedame:'bonnedame',g_fume:'bonnedame',o_paroisses:'staubin',v_lavacherie:'lavacherie',o_1381:'lavacherie',t_lavacherie:'lavacherie',o_cloche:'eglise',v_tillet:'eglise',l_commune:'commune',v_menil:'menil',v_fnapg:'fnapg',o_traces:'cheslin',o_gottale:'gottale',o_forges:'forges_carte',v_magerotte:'magerotte',t_voie:'tram_voie',reserveorti:'orti',g_orti:'orti',maraisorti:'orti',fermeorti:'orti',g_amberloup:'stmartin',g_gayet:'gayet',v_laval:'laval',g_bonnedame:'bonnedame'},
+ PHCRED={lav_eglise:'Jean-Pol Grandmont, CC BY 2.0',magerotte:'Jean-Pol Grandmont, CC BY 2.0',tram_voie1:'Smiley.toerist, CC BY-SA 3.0',tram_voie2:'Smiley.toerist, CC BY-SA 3.0',bd_face:'Olnnu, CC BY-SA 3.0',bd_versant:'Olnnu, CC BY-SA 3.0',bd_amont:'Olnnu, CC BY-SA 3.0',bd_fontaine:'Eebie, CC BY 4.0',lav_chateau:'Cayambe, CC BY-SA 3.0',lav_centre:'Cayambe, CC BY-SA 3.0 LU',lav_croix:'Cayambe, CC BY-SA 3.0 LU',lav_plaque:'Cayambe, CC BY-SA 3.0',fnapg_vue1:'Jwh, CC BY-SA 3.0 LU',fnapg_vue2:'Jwh, CC BY-SA 3.0 LU',bd_bois:'Carte postale ancienne, domaine public',bd_source:'Carte postale ancienne, domaine public',bd_1898:'J. Collin, 1898, domaine public',lav_pont:'Carte postale ancienne, domaine public',lav_eglise_old:'Carte postale ancienne, domaine public',lav_celly:'Carte postale ancienne, domaine public',lav_1911:'Carte postale R. Collard, domaine public',lav_guide:'Guide Cosyn, domaine public',cheslin_plan:'Adrien Hock, 1897, domaine public'};
+function photoHTML(id){const k=PHOTOS[id]?id:PHALIAS[id];if(!k)return '';const L2=PHOTOS[k],u=n=>`img/photos/${n}.jpg?v=2`;const cr=n=>PHCRED[n]?'📷 '+PHCRED[n]+(/CC|public/.test(PHCRED[n])?' · Wikimedia Commons':''):'';return `<img class="ph" src="${u(L2[0])}" alt="" loading="lazy" onclick="phZoom(this.src)"><small class="phc">${esc(cr(L2[0]))}</small>`+(L2.length>1?`<div class="phs">${L2.map(n=>`<img src="${u(n)}" alt="" data-cr="${esc(cr(n))}" onclick="const i=this.closest('#info');i.querySelector('.ph').src=this.src;i.querySelector('.phc').textContent=this.dataset.cr">`).join('')}</div>`:'');}
 function phZoom(src){const d=document.createElement('div');d.id='phz';d.innerHTML=`<img src="${src}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
 function showPoi(o,act){
   clearSel();let src='';try{src=new URL(o.source).hostname.replace('www.','');}catch(e){}
