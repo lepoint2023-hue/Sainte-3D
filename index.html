@@ -86,6 +86,7 @@ body.touring #joy,body.touring #run,body.touring #alt,body.touring #help,body.to
 body.chuting .lab,body.chuting .pin,body.chuting #run,body.chuting #alt,body.chuting #speed,body.chuting #near,body.chuting #help,body.chuting #guidebar,body.chuting #ride{display:none!important}
 body.riding .lab,body.riding .pin,body.riding #joy,body.riding #run,body.riding #alt,body.riding #speed,body.riding #near,body.riding #help,body.riding #guidebar,body.riding #ride{display:none!important}
 .hn{position:fixed;z-index:3;pointer-events:none;font:700 12px Inter,system-ui,sans-serif;display:none;white-space:nowrap}.hn.roof{color:#fff;text-shadow:0 0 3px #000,0 0 2px #000,0 1px 2px #000}.hn.wall{background:#fdfdfb;color:#1d2a4a;border:1.5px solid #1d2a4a;border-radius:4px;padding:1px 5px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.bgmbub{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;color:#1d2a1a;font:600 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none;display:none;white-space:nowrap}.bgmbub:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 #mmx{position:fixed;right:6px;top:192px;z-index:13;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1c2a1a;color:#fff;font:700 13px Inter,sans-serif;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.4)}@media(max-width:700px){#mmx{top:118px;right:3px}}body.panel-open #mmx{display:none!important}#mm.small~#mmx{}
 #mm{position:fixed;right:14px;top:200px;width:170px;height:170px;z-index:12;border-radius:14px;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}#mm.small{width:64px;height:64px}@media(max-width:700px){#mm{top:126px;right:10px;width:130px;height:130px}}body.panel-open #mm{display:none!important}
 #bMe{position:fixed;right:20px;top:146px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#1a73e8;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#bMe.on{background:#1a73e8;color:#fff}#bMe.busy svg{animation:mePulse 1s infinite}@keyframes mePulse{50%{opacity:.35}}@media(max-width:700px){#bMe{top:auto;bottom:150px;right:17px}}body.panel-open #bMe{visibility:hidden}
@@ -176,7 +177,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207e').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -188,7 +189,7 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-Promise.all([fetch('tillet.json?v=20261207d').then(r=>r.json()),fetch('lieux.json?v=20261207d').then(r=>r.json()),fetch('services.json?v=20261207d').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207d').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([fetch('tillet.json?v=20261207e').then(r=>r.json()),fetch('lieux.json?v=20261207e').then(r=>r.json()),fetch('services.json?v=20261207e').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207e').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([d,l,s,c])=>{D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -280,7 +281,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261207d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261207e').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -376,7 +377,7 @@ function indexBuildings(){
     let cx=0,cy=0;for(const q of p){cx+=q[0];cy+=q[1];}cx/=p.length;cy/=p.length;
     const kind=['church','religious','chapel','public','school'].includes(ty)?'pub':['farm_auxiliary','warehouse','barn','shed','garage','garages','industrial','stable'].includes(ty)?'aux':ty==='farm'?'farm':'house';
     const R=rect(p),ar=area(p);
-    BL.push({idx,p,t,ty,h,cx,cy,kind,R,ar,special:(t.amenity==='shelter'||t.building==='roof'||t.building==='carport')?'shelter':t.name==='Église Saint-Ouen'?'church':t.name==='Église Saint-Aubain'?'staubin':t.name==='Chapelle de la Bonne Dame'?'bonnedame':(t.building==='church'&&t.name!=='Église Saint-Ouen')?'churchG':t.building==='chapel'&&!/Grotte/.test(t.name||'')?'chapel':(ty==='religious'&&Math.hypot(cx-75,cy-150)<60?'tower':null)});
+    BL.push({idx,p,t,ty,h,cx,cy,kind,R,ar,special:(t.amenity==='shelter'||t.building==='roof'||t.building==='carport')?'shelter':t.name==='Église Saint-Ouen'?'church':t.name==='Église Saint-Aubain'?'staubin':t.name==='Chapelle de la Bonne Dame'?'bonnedame':t.name==='Château-ferme de Laval'?'castle:laval':t.name==='Château du Celly'?'castle:celly':t.name==='Château de Le Jardin'?'castle:jardin':t.name==='Petit Chateau De Beauplateau'?'castle:beauplateau':(Math.hypot(cx+392,cy-2919)<3&&ty==='public')?'castle:commune':(t.building==='church'&&t.name!=='Église Saint-Ouen')?'churchG':t.building==='chapel'&&!/Grotte/.test(t.name||'')?'chapel':(ty==='religious'&&Math.hypot(cx-75,cy-150)<60?'tower':null)});
     const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
     for(let i=Math.floor(Math.min(...xs)/BK);i<=Math.floor(Math.max(...xs)/BK);i++)for(let j=Math.floor(Math.min(...ys)/BK);j<=Math.floor(Math.max(...ys)/BK);j++){const kk=bkey(i,j);if(!BUCK.has(kk))BUCK.set(kk,[]);BUCK.get(kk).push(p);}
     if(t.name&&t.name!=='Église Saint-Ouen'&&!(L||[]).some(o=>Math.hypot(o.x-cx,o.y-cy)<90))labels.push({name:t.name,x:cx,y:cy,dz:h+5,cls:''});
@@ -420,6 +421,7 @@ function buildBuildings(){BIDX=null;HN=null;
     if(B.special==='church'){buildChurch(grp,B,shp,bury);}
     else if(B.special==='staubin'){buildStAubin(grp,B,bury);}
     else if(B.special==='bonnedame'){buildBonneDame(grp,B,bury,top);}
+    else if(B.special&&B.special.startsWith('castle:')){buildCastle(grp,B,bury,B.special.slice(7),OV);}
     else if(B.special==='churchG'){const T=OV&&OV.tower||{};buildChurchG(grp,B,bury,{wall:T.wall||(OV&&OV.w)||['white','schist','stone'][Math.floor(hsh(B.idx*5)*3)],s:T.s||Math.min(6,(R.v1-R.v0)*0.7),h:T.h||Math.max(13,(B.h||8)+5),sp:T.sp||10,sides:T.sides||8,clock:T.clock,apse:p.length>14});}
     else if(B.special==='chapel'){if(ar<7)buildShrine(grp,B,bury);else buildChapelG(grp,B,bury,top,(OV&&OV.w)||['white','schist','stone'][Math.floor(hsh(B.idx*3)*3)]);}
     else if(B.special==='tower'){buildTower(grp,B,shp,bury);}
@@ -582,6 +584,49 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
     const span=len/3.6,rA=span/2;const w0=wlv-base;for(const c of [-len*0.29,0,len*0.29]){const hole=new THREE.Path();const spring=Math.max(w0+0.3,H-1.0-rA);hole.moveTo(c-rA,w0);hole.lineTo(c-rA,spring);hole.absarc(c,spring,rA,Math.PI,0,true);hole.lineTo(c+rA,w0);hole.lineTo(c-rA,w0);sh.holes.push(hole);}
     const g=new THREE.ExtrudeGeometry(sh,{depth:Wb,bevelEnabled:false});g.translate(0,0,-Wb/2);const m=new THREE.Mesh(g,st);m.position.set((ax+bx)/2,base,-(ay+by)/2);m.rotation.y=ang;m.castShadow=m.receiveShadow=true;monGroup.add(m);
     uvBox(m,2.4);for(const s of [-1,1]){const pa=new THREE.Mesh(new THREE.BoxGeometry(len+0.4,0.85,0.35),st);pa.position.set((ax+bx)/2-uy*s*(Wb/2-0.17),deck+0.42,-((ay+by)/2+ux*s*(Wb/2-0.17)));pa.rotation.y=ang;pa.castShadow=true;monGroup.add(pa);}}
+}
+
+/* ---------- demeures : château-ferme de Laval, Celly, Le Jardin, Petit Château de Beauplateau, maison communale ---------- */
+function buildManor(grp,B,bury,o){let P=B.p.slice();if(THREE.ShapeUtils.isClockWise(P.map(q=>new THREE.Vector2(q[0],q[1]))))P.reverse();const R=B.R,K=rkit(grp,R),W=rmat(o.wall),dk=rmat('glass'),fr=rmat(o.wall==='white'?'bluestone':'white');
+  const fl=o.floors||2,eave=fl*3.1+0.4,ins=Math.max(1.2,Math.min(o.roofIns||3.2,(R.v1-R.v0)*0.42)),rh=o.roofH||ins*1.15;
+  const shp=new THREE.Shape();P.forEach((q,k)=>k?shp.lineTo(q[0],q[1]):shp.moveTo(q[0],q[1]));
+  const eg=new THREE.ExtrudeGeometry(shp,{depth:eave+bury,bevelEnabled:false});eg.rotateX(-Math.PI/2);const w=new THREE.Mesh(eg,W);w.position.y=-bury;w.castShadow=w.receiveShadow=true;grp.add(w);
+  {const g=w.geometry,pa=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<pa.count;i++){uv.setXY(i,(pa.getX(i)-pa.getZ(i))/3,pa.getY(i)/3);}uv.needsUpdate=true;}
+  /* toit à croupes qui suit le plan (biseau vers l'intérieur) */
+  let rg;try{rg=new THREE.ExtrudeGeometry(shp,{depth:0.02,bevelEnabled:true,bevelThickness:rh,bevelSize:-ins,bevelOffset:0,bevelSegments:1});}catch(e){rg=null;}
+  if(rg){rg.rotateX(-Math.PI/2);const r=new THREE.Mesh(rg,M.slate);r.position.y=eave;r.castShadow=true;grp.add(r);
+    const ov=new THREE.ExtrudeGeometry(shp,{depth:0.25,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.35,bevelSegments:1});ov.rotateX(-Math.PI/2);const om=new THREE.Mesh(ov,M.slate);om.position.y=eave-0.1;grp.add(om);}
+  /* façades : fenêtres par étage, porte côté route */if(!RIDX)roadIdx();
+  let rp=null,rd=1e9;{const cx=Math.floor(B.cx/40),cy=Math.floor(B.cy/40);for(let ii=-1;ii<=1;ii++)for(let jj=-1;jj<=1;jj++){const L=RIDX.get((cx+ii)+','+(cy+jj));if(L)for(let k=0;k<L.length;k+=2){const d=Math.hypot(L[k]-B.cx,L[k+1]-B.cy);if(d<rd){rd=d;rp=[L[k],L[k+1]];}}}}
+  let fi=-1,fs=-1e9;{const sg0=(()=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1];}return s>0?1:-1;})();const dx=rp?rp[0]-B.cx:0,dy=rp?rp[1]-B.cy:-1,dl=Math.hypot(dx,dy)||1;
+    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<4)continue;const nx=(b[1]-a[1])/len*sg0,ny=-(b[0]-a[0])/len*sg0;const tx=(a[0]+b[0])/2+nx*2.5,ty=(a[1]+b[1])/2+ny*2.5;if(BL.some(O=>O!==B&&Math.abs(O.cx-tx)<40&&Math.abs(O.cy-ty)<40&&polyDist(O.p,tx,ty)<0.3))continue;const sc=(nx*dx+ny*dy)/dl*Math.min(len,14);if(sc>fs){fs=sc;fi=i;}}}
+  const cw=area(P)>0?1:1;const sgn=(()=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1];}return s>0?1:-1;})();
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<2.6)continue;
+    const ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len,nx=uy*sgn,ny=-ux*sgn,ang=Math.atan2(ny,nx),n=Math.max(1,Math.floor((len-1)/(o.winGap||2.9)));
+    const put=(t,y,ww,hh,mat,dz=0.05)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),mat);const x=a[0]+ux*t+nx*dz,yy=a[1]+uy*t+ny*dz;m.position.set(x,y,-yy);m.rotation.y=Math.PI/2-ang;grp.add(m);return m;};
+    for(let f=0;f<fl;f++)for(let k=0;k<n;k++){const t=len*(k+0.5)/n,y=f*3.1+1.75;if(i===fi&&f===0&&Math.abs(t-len/2)<len/(2*n)+0.01){put(t,1.25,1.3,2.5,fr,0.04);put(t,1.2,1.0,2.3,rmat('wood'),0.06);continue;}
+      put(t,y,1.25,o.tall?2.1:1.65,fr,0.04);put(t,y,1.0,o.tall?1.85:1.4,dk,0.06);
+      if(o.shutter){const sm=o.shutter;put(t-0.85,y,0.5,o.tall?1.85:1.4,sm,0.07);put(t+0.85,y,0.5,o.tall?1.85:1.4,sm,0.07);}}}
+  /* cheminées */const vm=(R.v0+R.v1)/2;for(const fu of [0.22,0.78]){const u=R.u0+(R.u1-R.u0)*fu;const [x,y]=K.at(u,vm);const c=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.2,0.9),o.wall==='white'?rmat('white'):rmat('schist'));c.position.set(x,eave+rh*0.75,-y);c.rotation.y=K.rot;c.castShadow=true;grp.add(c);}
+  return {eave,K,fi,sgn};}
+function turret(grp,x,y,r,hh,rh,mat,bury){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hh+bury,16),mat);c.position.set(x,(hh-bury)/2,-y);c.castShadow=true;const k=new THREE.Mesh(new THREE.ConeGeometry(r*1.15,rh,16),M.slate);k.position.set(x,hh+rh/2,-y);k.castShadow=true;grp.add(c,k);
+  const f=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.2,5),rmat('iron'));f.position.set(x,hh+rh+0.5,-y);grp.add(f);}
+function buildCastle(grp,B,bury,kind,OV){const R=B.R,vm=(R.v0+R.v1)/2;
+  if(kind==='laval'){const m=buildManor(grp,B,bury,{wall:'schist',floors:2,roofIns:3,winGap:3.2});
+    /* tour ronde à toit en poivrière à l'angle, tourelle d'escalier */const [x,y]=m.K.at(R.u1-1.2,R.v1-1.2);turret(grp,x,y,2.3,11,6.5,rmat('schist'),bury);const [x2,y2]=m.K.at(R.u0+1,R.v0+1);turret(grp,x2,y2,1.4,9,4.5,rmat('schist'),bury);}
+  else if(kind==='celly'){const m=buildManor(grp,B,bury,{wall:'schist',floors:2,tall:1,shutter:new THREE.MeshLambertMaterial({color:0x9b2a22,side:THREE.DoubleSide}),roofIns:3.4,winGap:3.3});
+    if(OV&&OV.tower)addTower(grp,B,OV.tower,bury);const [x,y]=m.K.at(R.u0+1.3,R.v1-1.3);turret(grp,x,y,1.5,10,4.2,rmat('schist'),bury);}
+  else if(kind==='jardin'){buildManor(grp,B,bury,{wall:'schist',floors:3,roofIns:3.6,winGap:2.8});}
+  else if(kind==='beauplateau'){buildManor(grp,B,bury,{wall:'white',floors:2,roofIns:3.4,winGap:2.6,shutter:null});}
+  else if(kind==='commune'){const m=buildManor(grp,B,bury,{wall:'white',floors:2,roofIns:3.2,winGap:2.4});
+    /* avant-corps central en schiste avec les portes, et les trois drapeaux */const P=B.p,a=P[m.fi],b=P[(m.fi+1)%P.length];if(!a)return;const len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len,nx=uy*m.sgn,ny=-ux*m.sgn,ang=Math.atan2(ny,nx);
+    const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,S=rmat('schist');const ac=new THREE.Mesh(new THREE.BoxGeometry(1.6,3.6+bury,5.6),S);ac.position.set(cx+nx*0.8,(3.6-bury)/2,-(cy+ny*0.8));ac.rotation.y=-ang;ac.castShadow=true;grp.add(ac);
+    const ct=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.18,5.9),rmat('bluestone'));ct.position.set(cx+nx*0.85,3.68,-(cy+ny*0.85));ct.rotation.y=-ang;grp.add(ct);
+    for(const s of [-1,1]){const d=new THREE.Mesh(new THREE.PlaneGeometry(1.2,2.4),rmat('wood'));d.position.set(cx+nx*1.62+ux*s*1.3,1.2,-(cy+ny*1.62+uy*s*1.3));d.rotation.y=Math.PI/2-ang;grp.add(d);}
+    BGM_AT={x:cx+nx*4.2,y:cy+ny*4.2,ang:Math.atan2(ny,nx)};
+    const cols=[[0x111111,0xf4d000,0xd8222b],[0xf4d000,0xd8222b,0xf4d000],[0x1f4ea8,0x1f4ea8,0x1f4ea8]];
+    cols.forEach((c,k)=>{const t=(k-1)*2.2,px=cx+nx*7+ux*t,py=cy+ny*7+uy*t,z=E(hAt(px,py))-grp.position.y;const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,7,6),rmat('white'));mast.position.set(px,z+3.5,-py);grp.add(mast);
+      c.forEach((col,j)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.9),new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide}));f.position.set(px+ux*(0.25+j*0.4),z+6.4,-(py+uy*(0.25+j*0.4)));f.rotation.y=-Math.atan2(uy,ux);grp.add(f);});});}
 }
 function buildTower(grp,B,shp,bury){
   const R=B.R,s=Math.min(R.u1-R.u0,R.v1-R.v0),th=14,spire=23,depth=th+bury;
@@ -1104,7 +1149,7 @@ function polyDist(P,x,y){let ins=false,md=1e9;for(let i=0,j=P.length-1;i<P.lengt
   const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L));md=Math.min(md,Math.hypot(ax+t*dx-x,ay+t*dy-y));}return ins?0:md;}
 const DEB={geo:new THREE.BoxGeometry(1,1,1),mats:[0x9c958a,0xb8ad9a,0x4b5058,0x7a5a3c,0x8f3a2c,0xd8d2c4].map(c=>new THREE.MeshLambertMaterial({color:c})),dust:null};
 function dustTex(){if(DEB.dust)return DEB.dust;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(200,188,165,0.9)');g.addColorStop(1,'rgba(200,188,165,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return DEB.dust=new THREE.CanvasTexture(c);}
-function bCrush(g){const B=g.userData;if(B.special==='church'||B.special==='tower'||B.special==='staubin'||B.special==='bonnedame'||B.special==='churchG'||B.special==='chapel'||g._crush)return;
+function bCrush(g){const B=g.userData;if(B.special==='church'||B.special==='tower'||B.special==='staubin'||B.special==='bonnedame'||B.special==='churchG'||B.special==='chapel'||(B.special&&B.special.startsWith('castle:'))||g._crush)return;
   if(!g._piv){const px=B.cx,pz=-B.cy;for(const m of g.children){m.position.x-=px;m.position.z-=pz;}g.position.x+=px;g.position.z+=pz;g._piv=1;}
   const gm=[];g.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material))gm.push(m.material);});
   const hgt=Math.max(4,B.h||7),rad=Math.max(3,Math.sqrt(B.ar||60)*0.55),deb=new THREE.Group(),parts=[];scene.add(deb);
@@ -1205,7 +1250,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261207d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261207e').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1573,7 +1618,7 @@ function frame(dt){
   if(mode!=='air')vehStep(dt);else{airKeys(dt);controls.update();const cp=camera.position,gy=Y(cp.x,-cp.z)+25;if(cp.y<gy){cp.y=gy;const t=controls.target,ty=Y(t.x,-t.z);if(t.y<ty)t.y=ty;camera.lookAt(t);}}
   stepCreatures(dt);stepSky(dt);updSvc(dt,mode==='air'?camera.position.distanceTo(controls.target):0);
   mmStep(dt);
-  hnStep(dt);
+  hnStep(dt);bgmStep(dt);
   renderer.render(scene,camera);
   const w=innerWidth,h=innerHeight,cd=mode==='air'?camera.position.distanceTo(controls.target):0;
   const proj=(x,y,dz)=>{v3.set(x,Y(x,y)+dz,-y);const d=camera.position.distanceTo(v3);v3.project(camera);return [d,v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,(v3.x+1)/2*w,(1-v3.y)/2*h];};
@@ -1925,6 +1970,20 @@ function hnStep(dt){if((hnT+=dt)<0.12)return;hnT=0;if(!HN){if(!BL||!BL.length)re
     const e=HNpool[used++];e.textContent=o.n;e.className='hn'+(air?' roof':' wall');e.style.display='block';e.style.left=((v3.x+1)/2*w)+'px';e.style.top=((1-v3.y)/2*h)+'px';
     if(!air){const s=Math.max(0.55,Math.min(1.25,14/Math.max(4,d)));e.style.transform='translate(-50%,-50%) scale('+s.toFixed(2)+')';}else e.style.transform='translate(-50%,-50%)';}
   for(let i=used;i<HNpool.length;i++)HNpool[i].style.display='none';}
+
+/* ---------- l'accueil devant la maison communale ---------- */
+let BGM_AT=null,bgmSp=null,bgmTex=null,bgmBub=null,bgmT=0;
+function bgmStep(dt){if(!FUN||!BGM_AT)return;if((bgmT+=dt)<0.05)return;bgmT=0;
+  if(!bgmTex){bgmTex={};const ld=new THREE.TextureLoader();for(const n of ['front','side34','side','back']){bgmTex[n]=ld.load('img/bgm/'+n+'.png?v=1');}
+    bgmSp=new THREE.Sprite(new THREE.SpriteMaterial({map:bgmTex.front,transparent:true,alphaTest:0.3}));bgmSp.center.set(0.5,0);scene.add(bgmSp);
+    bgmBub=document.createElement('div');bgmBub.className='bgmbub';bgmBub.innerHTML='<b>Hey, bienvenue dans ma commune !</b>';document.body.appendChild(bgmBub);}
+  const {x,y,ang}=BGM_AT,z=E(hAt(x,y));const H=2.12;
+  /* vue selon l'angle caméra / regard */const vx=camera.position.x-x,vy=-camera.position.z-y;let d=Math.atan2(vy,vx)-ang;d=Math.atan2(Math.sin(d),Math.cos(d));const a=Math.abs(d);
+  const n=a<0.6?'front':a<1.2?'side34':a<2.2?'side':'back',mir=(d<0)!==(n==='back');bgmSp.material.map=bgmTex[n];
+  const img=bgmTex[n].image,ar=img&&img.width?img.width/img.height:0.33;bgmSp.scale.set((mir?-1:1)*H*ar,H,1);bgmSp.position.set(x,z,-y);
+  const dist=Math.hypot(vx,vy,camera.position.y-z);bgmSp.visible=dist<900;
+  v3.set(x,z+H+0.4,-y);v3.project(camera);const show=dist<70&&v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1;bgmBub.style.display=show?'block':'none';
+  if(show){bgmBub.style.left=((v3.x+1)/2*innerWidth)+'px';bgmBub.style.top=((1-v3.y)/2*innerHeight)+'px';}}
 }
 </script>
 </body>

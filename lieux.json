@@ -370,7 +370,7 @@
   "x": 744,
   "y": 4209,
   "texte": "Céréales et boulangerie artisanale : farines et pains de la ferme.",
-  "pratique": "Rue des Tombelles, Amberloup · commandes 0493 08 23 41",
+  "pratique": "Rue des Tombelles 1, 6680 Sainte-Ode · 0472 45 08 12",
   "zone": "Amberloup"
  },
  {
@@ -380,7 +380,8 @@
   "x": -1103,
   "y": 3451,
   "texte": "Ferme bio diversifiée : vaches laitières et viandeuses, chèvres, lapins, basse-cour, céréales et fourrages. Fromages au lait cru de vache, lait et œufs en libre-service, 24 h sur 24.",
-  "pratique": "Rue Le Jardin 21, Lavacherie · fromagerie 0497 81 28 66 · deux gîtes à la ferme : Le Jardin B (9 personnes) et Le Jardin C (4 personnes), 061 68 81 89"
+  "pratique": "Rue Le Jardin 21, Lavacherie · fromagerie en self-service, 0497 81 28 66 · deux gîtes à la ferme : Le Jardin B (9 personnes) et Le Jardin C (4 personnes), 061 68 81 89",
+  "source": "https://www.facebook.com/les.fromages.du.corti"
  },
  {
   "id": "tempsretrouve",
@@ -456,7 +457,8 @@
   "y": 2848,
   "zone": "Amberloup",
   "texte": "Maraîchage et élevage : fruits et légumes de saison.",
-  "pratique": "Rue des Trois Ponts 29, Amberloup · vente de fruits et légumes, jours à vérifier auprès de la ferme."
+  "pratique": "Rue des Trois Ponts 29, 6680 Sainte-Ode · 0478 06 85 54",
+  "source": "https://www.facebook.com/profile.php?id=100094732923569"
  },
  {
   "id": "fermeorti",
@@ -466,7 +468,7 @@
   "y": 2659,
   "zone": "Amberloup",
   "texte": "Élevage bovin à Amberloup : colis de viande de vache vendus à la ferme. Le gîte de la ferme se loue en entier pour une famille ou un groupe, avec piscine extérieure en saison, prêt gratuit de vélos et jardin ; animaux admis.",
-  "pratique": "Rue de la Vallée de l'Ourthe 3 · gîte 0478 48 32 85"
+  "pratique": "Rue de la Vallée de l'Ourthe 3 · colis de viande : 0492 63 03 26 · gîte : 0478 48 32 85"
  },
  {
   "id": "maisonode",
@@ -608,13 +610,14 @@
  },
  {
   "id": "pontsduciel",
-  "nom": "Ferme Ponts du Ciel (Keirse)",
+  "nom": "Ferme Keirse – Ponts du Ciel",
   "type": "ferme",
   "x": 4101,
   "y": -1779,
   "texte": "Ferme en agriculture biologique et biodynamique : produits laitiers, fromages, légumes, viande et charcuterie (BioBouchKeirse).",
-  "pratique": "Rue Arc-en-Ciel 59, Houmont · magasin le samedi de 11 h à 13 h ou sur rendez-vous, 0499 33 52 11",
-  "zone": "Tillet"
+  "pratique": "Rue Arc-en-Ciel 59, Houmont · Philippe Keirse, 0499 33 52 11 · Ferme Ponts du Ciel : 061 26 65 53 · magasin le samedi de 11 h à 13 h ou sur rendez-vous",
+  "zone": "Tillet",
+  "source": "https://www.facebook.com/profile.php?id=100082951071409"
  },
  {
   "id": "pienoire",
@@ -622,9 +625,10 @@
   "type": "ferme",
   "x": 4243,
   "y": -1870,
-  "texte": "Ferme laitière avec transformation artisanale : glaces et yaourts.",
+  "texte": "Ferme laitière avec transformation artisanale : glaces, yaourts, gâteaux glacés et autres produits laitiers de la ferme.",
   "pratique": "Rue Arc-en-Ciel 50, Houmont · vendredi 18 h-20 h, samedi matin · 0496 06 03 86",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "source": "https://www.facebook.com/profile.php?id=100079321881620"
  },
  {
   "id": "piedduchene",
