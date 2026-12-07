@@ -178,7 +178,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207r').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261207s').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -190,8 +190,8 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-const FORP=fetch('forest.png?v=20261207r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
-Promise.all([FORP,fetch('tillet.json?v=20261207r').then(r=>r.json()),fetch('lieux.json?v=20261207r').then(r=>r.json()),fetch('services.json?v=20261207r').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207r').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+const FORP=fetch('forest.png?v=20261207s').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
+Promise.all([FORP,fetch('tillet.json?v=20261207s').then(r=>r.json()),fetch('lieux.json?v=20261207s').then(r=>r.json()),fetch('services.json?v=20261207s').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261207s').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -283,7 +283,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261207r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261207s').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -595,6 +595,21 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
           const c=new THREE.BoxGeometry(ln,0.14,0.66);tmp.geometry=c;uvBox(tmp,2);c.rotateY(th);c.translate(cx,top+0.07,-cy);push(c,P2,U2);c.dispose();}}}
     const mk=(P,U,mat)=>{if(!P.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;monGroup.add(m);};
     mk(P1,U1,rmat('schist'));mk(P2,U2,rmat('bluestone'));}
+  /* écoles : cour en surbrillance, zone 30 peinte sur la route, panneaux « ZONE 30 – école » */{const SCH=[[-106,79],[-1380,4690],[1312,3055],[3662,255]];
+    const yel=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.35,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+    for(const l of D.l){if(l[0]!=='school'||l[1].length<6)continue;const a=l[1];let cx=0,cy=0;for(let i=0;i<a.length;i+=2){cx+=a[i];cy+=a[i+1];}cx/=a.length/2;cy/=a.length/2;if(!SCH.some(s=>Math.hypot(s[0]-cx,s[1]-cy)<120))continue;
+      const sh=new THREE.Shape();for(let i=0;i<a.length;i+=2)i?sh.lineTo(a[i],a[i+1]):sh.moveTo(a[i],a[i+1]);const g=new THREE.ShapeGeometry(sh);const pa=g.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setXYZ(i,x,G0(x,y)+0.2,-y);}monGroup.add(new THREE.Mesh(g,yel));}
+    const cv=document.createElement('canvas');cv.width=128;cv.height=160;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,128,160);c.strokeStyle='#222';c.lineWidth=4;c.strokeRect(2,2,124,156);
+    c.fillStyle='#111';c.font='bold 22px sans-serif';c.textAlign='center';c.fillText('ZONE',64,28);c.beginPath();c.arc(64,76,38,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=10;c.strokeStyle='#d0202a';c.stroke();c.fillStyle='#111';c.font='bold 38px sans-serif';c.fillText('30',64,90);
+    c.font='bold 22px sans-serif';c.fillText('ÉCOLE',64,148);const sm=new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide});
+    const buf={pos:[],uv:[],idx:[],cur:[]};
+    for(const [sx,sy] of SCH){let best=null;for(const r of D.r){const q=r[1];if(!q||['footway','path','track','cycleway','steps','service'].includes(r[0]))continue;for(let k=0;k+3<q.length;k+=2){const dx=q[k+2]-q[k],dy=q[k+3]-q[k+1],L2=dx*dx+dy*dy||1;let t=((sx-q[k])*dx+(sy-q[k+1])*dy)/L2;t=Math.max(0,Math.min(1,t));const d=Math.hypot(sx-q[k]-t*dx,sy-q[k+1]-t*dy);if(!best||d<best.d)best={d,q,k,t};}}
+      if(!best||best.d>90)continue;const q=best.q;const P=[];for(let k=0;k<q.length;k+=2)P.push([q[k],q[k+1]]);const s=[0];for(let i=1;i<P.length;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+      const s0=s[best.k/2]+best.t*(s[best.k/2+1]-s[best.k/2]),A=Math.max(0,s0-90),B=Math.min(s[s.length-1],s0+90);const at=u=>{let i=1;while(i<s.length-1&&s[i]<u)i++;const f=(u-s[i-1])/((s[i]-s[i-1])||1);return [P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f,Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0])];};
+      const pts=[];for(let u=A;u<=B;u+=4){const p=at(u);pts.push(p[0],p[1]);}if(pts.length>=4)ribbon(pts,6,0.32,buf,12);
+      for(const u of [A,B]){if(u<=0&&A===0&&u===A&&s0<20)continue;const [x,y,th]=at(u);const nx=-Math.sin(th),ny=Math.cos(th);const px=x+nx*4.2,py=y+ny*4.2,z=G0(px,py);
+        const po=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2.6,6),rmat('iron'));po.position.set(px,z+1.3,-py);const pn=new THREE.Mesh(new THREE.PlaneGeometry(0.8,1.0),sm);pn.position.set(px,z+2.3,-py);pn.rotation.y=th+(u===A?-Math.PI/2:Math.PI/2);monGroup.add(po,pn);}}
+    if(buf.pos.length){const m=meshFrom(buf,new THREE.MeshBasicMaterial({color:0xc8323a,transparent:true,opacity:0.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}));m.renderOrder=8;monGroup.add(m);}}
   /* place d'Amberloup (Sainte-Mère-Église) : pavés, potelets, échoppes du marché du terroir */{const PL=[[74,2526],[90,2531],[92,2578],[78,2582],[75,2560]];
     const cv=document.createElement('canvas');cv.width=cv.height=128;const cx2=cv.getContext('2d');cx2.fillStyle='#9c9a95';cx2.fillRect(0,0,128,128);for(let yy=0;yy<128;yy+=16)for(let xx=0;xx<128;xx+=16){const g=140+Math.random()*40|0;cx2.fillStyle=`rgb(${g},${g-2},${g-6})`;cx2.fillRect(xx+((yy/16)%2?8:0)+1,yy+1,14,14);}
     const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;const sh=new THREE.Shape();PL.forEach((q,k)=>k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));
@@ -856,7 +871,7 @@ function musStart(){if(!AC){AC=new (window.AudioContext||window.webkitAudioConte
 function musStop(){clearTimeout(musT);if(AC&&musBus){musBus.gain.cancelScheduledValues(AC.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,AC.currentTime);musBus.gain.linearRampToValueAtTime(0,AC.currentTime+0.8);}}
 /* ---------- services pratiques (OpenStreetMap) ---------- */
 let SVC=[],svcG=null;
-const LCAT=[['village','🏘️','Villages',['village']],['patrimoine','⛪','Patrimoine',['patrimoine','croix']],['nature','🌲','Nature & points de vue',['vue','curiosite','repos']],['terroir','🧀','Fermes & terroir',['ferme']],['hebergement','🛏️','Hébergements',['hebergement']],['horeca','🍽️','Restos & loisirs',['horeca','loisir','sport']],['services','🛒','Commerces & services',['commerce','info','sante']],['cimetiere','✝️','Cimetières',['cimetiere']]];let lieuxCat='all';
+const LCAT=[['village','🏘️','Villages',['village']],['patrimoine','⛪','Patrimoine',['patrimoine','croix']],['nature','🌲','Nature & points de vue',['vue','curiosite','repos']],['terroir','🧀','Fermes & terroir',['ferme']],['hebergement','🛏️','Hébergements',['hebergement']],['horeca','🍽️','Restos & loisirs',['horeca','loisir','sport']],['services','🛒','Commerces & services',['commerce','info','sante']],['ecole','🏫','Écoles',['ecole']],['cimetiere','✝️','Cimetières',['cimetiere']]];let lieuxCat='all';
 const SCAT={park:['P','Parkings','#2563c9',1],pique:['🧺','Pique-nique & barbecue','#3d8b3d',1],jeux:['🛝','Aires de jeux','#d9662b',1],info:['i','Panneaux d\'information','#1f6f8b',1],abri:['⌂','Abris','#7a5a3a',0],sante:['✚','Santé','#1f9d55',1],public:['🏛','Services publics','#455a64',1],borne:['⚡','Bornes de recharge','#0e9f6e',1],argent:['€','Distributeur & poste','#6b4fa0',1],bus:['🚌','Arrêts de bus TEC','#c49a00',0],velo:['🚲','Parking vélos','#2e7d6b',1],tri:['♻','Tri & poubelles','#55783a',0],banc:['🪑','Bancs','#8a6d3b',0]};
 const svcPick=new Set();const svcOn=new Set(Object.keys(SCAT).filter(k=>SCAT[k][3]));
 function svcTex(k){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),[ic,,col]=SCAT[k];
@@ -1342,7 +1357,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261207r').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261207s').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -1740,7 +1755,7 @@ function showBuilding(g){
   const raw=D.b[B.idx][2],ht=raw>2.4&&raw<45?fr(raw.toFixed(1))+' m (LiDAR)':'≈ '+fr(B.h)+' m (estimée)';
   card(`<h2>${esc(t.name||adr)}</h2><dl><dt>Type</dt><dd>${esc(TYPES[t.building]||t.building||'Bâtiment')}</dd>${t.name?`<dt>Adresse</dt><dd>${esc(adr)}</dd>`:''}<dt>Hauteur</dt><dd>${esc(ht)}</dd><dt>Altitude</dt><dd>${esc(Math.round(B.base))} m</dd></dl><p class="prat"><a href="${sview(B.cx,B.cy)}" target="_blank" rel="noopener">👁 Street View</a> · <a href="${gmaps(B.cx,B.cy)}" target="_blank" rel="noopener">Itinéraire GPS</a></p>`);
 }
-const TN={cimetiere:'Cimetière',sport:'Sport',patrimoine:'Patrimoine',village:'Village',vue:'Point de vue',repos:'Halte',croix:'Petit patrimoine',hebergement:'Hébergement',loisir:'Loisirs',curiosite:'Curiosité',info:'Information',horeca:'Restaurant',commerce:'Produits & commerces',sante:'Santé',ferme:'Ferme'};
+const TN={ecole:'École',cimetiere:'Cimetière',sport:'Sport',patrimoine:'Patrimoine',village:'Village',vue:'Point de vue',repos:'Halte',croix:'Petit patrimoine',hebergement:'Hébergement',loisir:'Loisirs',curiosite:'Curiosité',info:'Information',horeca:'Restaurant',commerce:'Produits & commerces',sante:'Santé',ferme:'Ferme'};
 const PHOTOS={gayet:['gayet'],staubin:['lav_eglise','lav_eglise_old'],laval:['laval'],celly:['celly','lav_celly'],stmartin:['stmartin','stmartin2'],maisonode:['maisonode'],eglise:['eglise2','eglise'],commune:['commune'],bonnedame:['bd_face','bonnedame','bd_versant','bd_amont','bd_bois','bd_source','bd_1898'],fontaine:['bd_fontaine','bd_source'],menil:['menil'],orti:['orti'],memorial326:['memorial326'],fnapg:['fnapg','fnapg_vue1','fnapg_vue2'],cheslin:['cheslin','cheslin2','cheslin_plan'],gottale:['gottale','gottale_old'],forges_carte:['forges_carte'],
   lavacherie:['lav_centre','lav_1911','lav_celly','lav_guide'],monument:['lav_plaque','lav_croix','lav_eglise_old'],magerotte:['magerotte'],tram_voie:['tram_voie1','tram_voie2'],coucou:['coucou','coucou_vue'],ambra:['ambra1','ambra2'],placeamberloup:['place_amberloup'],sabots:['lav_chateau','lav_pont']},
  PHALIAS={o_laval:'laval',o_rome:'stmartin',v_amberloup:'stmartin',o_sabots:'sabots',o_bonnedame:'bonnedame',g_fume:'bonnedame',o_paroisses:'staubin',v_lavacherie:'lavacherie',o_1381:'lavacherie',t_lavacherie:'lavacherie',o_cloche:'eglise',v_tillet:'eglise',l_commune:'commune',v_menil:'menil',v_fnapg:'fnapg',o_traces:'cheslin',o_gottale:'gottale',o_forges:'forges_carte',v_magerotte:'magerotte',t_voie:'tram_voie',reserveorti:'orti',g_orti:'orti',maraisorti:'orti',fermeorti:'orti',g_amberloup:'stmartin',g_gayet:'gayet',v_laval:'laval',g_bonnedame:'bonnedame'},

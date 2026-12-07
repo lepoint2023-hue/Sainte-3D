@@ -1017,5 +1017,45 @@
   "y": 176,
   "zone": "Laval",
   "texte": "Cimetière entouré d'un mur de pierre, à Laval."
+ },
+ {
+  "id": "ecole_tillet",
+  "nom": "École communale de Tillet",
+  "type": "ecole",
+  "x": -106,
+  "y": 79,
+  "zone": "Tillet",
+  "texte": "Une des quatre implantations des écoles communales de Sainte-Ode (Tillet, Lavacherie, Sprimont et Rechrival). Une boîte à livres est installée devant l'école. Aux abords, la zone scolaire est limitée à 30 km/h.",
+  "pratique": "Rue de la Croisette 5, 6680 Tillet · infos : sainte-ode.be (Enseignement)"
+ },
+ {
+  "id": "ecole_lavacherie",
+  "nom": "École communale de Lavacherie",
+  "type": "ecole",
+  "x": -1380,
+  "y": 4690,
+  "zone": "Lavacherie",
+  "texte": "Une des quatre implantations des écoles communales de Sainte-Ode (Tillet, Lavacherie, Sprimont et Rechrival). Une boîte à livres est installée devant l'école. Aux abords, la zone scolaire est limitée à 30 km/h.",
+  "pratique": "Rue de Le Jardin 5, 6681 Lavacherie · infos : sainte-ode.be (Enseignement)"
+ },
+ {
+  "id": "ecole_sprimont",
+  "nom": "École communale de Sprimont",
+  "type": "ecole",
+  "x": 1312,
+  "y": 3055,
+  "zone": "Sprimont",
+  "texte": "Une des quatre implantations des écoles communales de Sainte-Ode (Tillet, Lavacherie, Sprimont et Rechrival). Une boîte à livres est installée devant l'école. Aux abords, la zone scolaire est limitée à 30 km/h.",
+  "pratique": "Route de la Barrière 2, 6680 Sprimont · 061 68 91 17 · ecole.sprimont@sainte-ode.be · infos : sainte-ode.be (Enseignement)"
+ },
+ {
+  "id": "ecole_rechrival",
+  "nom": "École communale de Rechrival",
+  "type": "ecole",
+  "x": 3662,
+  "y": 255,
+  "zone": "Hubermont",
+  "texte": "Une des quatre implantations des écoles communales de Sainte-Ode (Tillet, Lavacherie, Sprimont et Rechrival). Une boîte à livres est installée devant l'école. Aux abords, la zone scolaire est limitée à 30 km/h.",
+  "pratique": "Rue Saint-Martin 6, 6680 Hubermont (Rechrival) · infos : sainte-ode.be (Enseignement)"
  }
 ]
