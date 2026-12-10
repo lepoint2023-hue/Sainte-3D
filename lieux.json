@@ -1086,5 +1086,16 @@
   "texte": "Passerelle métallique sur l'Ourthe occidentale, sur le sentier d'Orti. Elle fait partie du parcours de la chasse au trésor Totemus « La réserve naturelle d'Orti et ses trésors ».",
   "pratique": "Chasse au trésor gratuite avec l'application Totemus · départ : réserve naturelle d'Orti, Fontenal 28 / rue de la Gare, Amberloup · parking gratuit",
   "source": "https://totemus.com/en/the-hunts/18-luxembourg-sainte-ode-la-reserve-naturelle-dorti-et-ses-tresors/"
+ },
+ {
+  "id": "pontrechrival",
+  "nom": "Pont de Rechrival",
+  "type": "patrimoine",
+  "x": 3406,
+  "y": -249,
+  "zone": "Rechrival",
+  "texte": "Vieux pont sur le ruisseau de Laval, affluent de l'Ourthe, à Rechrival. Le peintre Émile Faynot l'a peint en septembre 1929.",
+  "plus": "Rechrival était un hameau de l'ancienne commune de Tillet, aujourd'hui Sainte-Ode, entre Saint-Hubert et Bastogne.\n\nÉmile Faynot a peint cette huile sur toile en septembre 1929 et l'a donnée en 1930 à un certain M. Dupuis. C'est ce qu'il a noté dans son carnet, et ce nom figure toujours au verso du tableau. L'œuvre est réapparue 97 ans plus tard dans une vente publique à Reims.\n\nFaynot a peint plusieurs villages de la province de Luxembourg, sur les pas de Fernand Khnopff (1858-1921). Khnopff avait une résidence dans le village voisin de Fosset et y a peint le pont romain qui figure aujourd'hui sur le blason de la commune.",
+  "pratique": "Rechrival, 6680 Sainte-Ode"
  }
 ]

@@ -174,4 +174,7 @@ LX2 = {
 'passerelleorti': {'en': ('Metal footbridge over the Ourthe occidentale, on the Orti trail. It is part of the Totemus treasure hunt “The Orti nature reserve and its treasures”.', 'Free treasure hunt with the Totemus app · start: Orti nature reserve, Fontenal 28 / rue de la Gare, Amberloup · free parking'),
  'nl': ('Metalen voetgangersbrug over de Ourthe occidentale, op het pad van Orti. Ze maakt deel uit van de Totemus-schattenjacht ‘Het natuurreservaat van Orti en zijn schatten’.', 'Gratis schattenjacht met de Totemus-app · start: natuurreservaat van Orti, Fontenal 28 / rue de la Gare, Amberloup · gratis parking'),
  'de': ('Metallene Fußgängerbrücke über die Ourthe occidentale, auf dem Weg von Orti. Sie gehört zur Totemus-Schatzsuche „Das Naturschutzgebiet Orti und seine Schätze“.', 'Kostenlose Schatzsuche mit der Totemus-App · Start: Naturschutzgebiet Orti, Fontenal 28 / rue de la Gare, Amberloup · kostenloser Parkplatz')},
+'pontrechrival': {'en': ('Old bridge over the Laval stream, a tributary of the Ourthe, in Rechrival. The painter Émile Faynot painted it in September 1929.', 'Rechrival, 6680 Sainte-Ode'),
+ 'nl': ('Oude brug over de Lavalbeek, een zijrivier van de Ourthe, in Rechrival. De schilder Émile Faynot schilderde ze in september 1929.', 'Rechrival, 6680 Sainte-Ode'),
+ 'de': ('Alte Brücke über den Laval-Bach, einen Nebenfluss der Ourthe, in Rechrival. Der Maler Émile Faynot malte sie im September 1929.', 'Rechrival, 6680 Sainte-Ode')},
 }
