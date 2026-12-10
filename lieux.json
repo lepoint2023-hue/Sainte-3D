@@ -222,7 +222,11 @@
   "y": 6464,
   "texte": "C'est ici que la commune a trouvé son nom. Vers 1572, le maître de forges Jehan Piret obtint le droit d'y installer une forge ; conscient des dangers du travail du fer, il plaça ses forges sous la protection de sainte Ode et fit bâtir ce sanctuaire de schiste et sa fontaine. Le lieu-dit, puis toute la commune, prirent le nom de Sainte-Ode.",
   "pratique": "Accès libre. Selon la tradition, on vient encore s'y frotter les yeux avec l'eau de la source. Curiosité locale n° 6 de la carte de promenades.",
-  "source": "https://www.info-lux.com/?p=1570415"
+  "source": "https://www.info-lux.com/?p=1570415",
+  "lien": {
+   "t": "▶ Vidéo : la source qui guérit les yeux (L'Avenir)",
+   "u": "https://www.dailymotion.com/video/xa18bgq"
+  }
  },
  {
   "id": "vueourthe",
@@ -303,7 +307,7 @@
   "x": 337,
   "y": 3543,
   "texte": "Zone humide d'environ 20 hectares, dans une dépression entre le Laval et l'Ourthe occidentale. L'étang date d'environ 1900 ; le site a été restauré notamment par le programme européen LIFE Loutre (2005-2011). Oiseaux, insectes, amphibiens et flore des milieux humides s'y observent, en restant discret et sur les sentiers.",
-  "pratique": "Réserve naturelle domaniale. Curiosité locale n° 2 de la carte de promenades. Accès par l'aire d'accueil d'Orti.",
+  "pratique": "Réserve naturelle domaniale. Curiosité locale n° 2 de la carte de promenades. Accès par l'aire d'accueil d'Orti. · Table de pique-nique au bord des étangs, sur le parcours de la chasse au trésor Totemus.",
   "source": "https://www.sainte-ode-tourisme.be/visiter/nature/"
  },
  {
@@ -314,7 +318,11 @@
   "y": 6458,
   "texte": "Juste à côté de la chapelle de la Bonne Dame, la source coule dans une petite vasque en forme de coquillage. La tradition locale prête à son eau des vertus pour les yeux, et les pèlerins viennent encore s'y frotter les paupières.",
   "pratique": "Accès libre, à côté de la chapelle.",
-  "source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/"
+  "source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/",
+  "lien": {
+   "t": "▶ Vidéo : la source qui guérit les yeux (L'Avenir)",
+   "u": "https://www.dailymotion.com/video/xa18bgq"
+  }
  },
  {
   "id": "coucou",
@@ -1057,5 +1065,26 @@
   "zone": "Hubermont",
   "texte": "Une des quatre implantations des écoles communales de Sainte-Ode (Tillet, Lavacherie, Sprimont et Rechrival). Une boîte à livres est installée devant l'école. Aux abords, la zone scolaire est limitée à 30 km/h.",
   "pratique": "Rue Saint-Martin 6, 6680 Hubermont (Rechrival) · infos : sainte-ode.be (Enseignement)"
+ },
+ {
+  "id": "celly",
+  "nom": "Château du Celly",
+  "type": "patrimoine",
+  "x": -1343,
+  "y": 6323,
+  "zone": "Lavacherie",
+  "texte": "Demeure de la fin du XIXe siècle à Lavacherie, construite pour la famille Orban, industriels liégeois. Une carte postale ancienne la présente comme « domaine de Ste Ode, maison de cure pour ex-prisonniers politiques et ex-prisonniers de guerre ».",
+  "pratique": "Allée du Celly 4, 6681 Lavacherie"
+ },
+ {
+  "id": "passerelleorti",
+  "nom": "Passerelle sur l'Ourthe (sentier d'Orti)",
+  "type": "curiosite",
+  "x": -267,
+  "y": 3396,
+  "zone": "Amberloup",
+  "texte": "Passerelle métallique sur l'Ourthe occidentale, sur le sentier d'Orti. Elle fait partie du parcours de la chasse au trésor Totemus « La réserve naturelle d'Orti et ses trésors ».",
+  "pratique": "Chasse au trésor gratuite avec l'application Totemus · départ : réserve naturelle d'Orti, Fontenal 28 / rue de la Gare, Amberloup · parking gratuit",
+  "source": "https://totemus.com/en/the-hunts/18-luxembourg-sainte-ode-la-reserve-naturelle-dorti-et-ses-tresors/"
  }
 ]
