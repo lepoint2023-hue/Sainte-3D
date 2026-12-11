@@ -707,7 +707,8 @@
   "y": -1894,
   "texte": "Manoir de 1837 sur les hauteurs, pour groupes jusqu'à 28 personnes : piscine, tennis, billard, feu ouvert, chiens acceptés. Son ancien couvent figure sur la route historique de Sainte-Ode.",
   "pratique": "Allée des Hêtres 39, Tillet",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le Petit Château est construit en 1837, après la destruction du château voisin de Gérimont, sur les hauteurs boisées de Beauplateau. Il appartient à la famille noble du Bus de Warnaffe. En 1905, Fernand du Bus de Warnaffe fait planter l'Allée des Hêtres, une drève d'environ 350 hêtres qui relie la conciergerie de Gérimont à la route N848.\n\nDepuis 2021, le Petit Château appartient à une famille d'agriculteurs de la région, qui l'a restauré en gîte de grande capacité."
  },
  {
   "id": "enclosfrenes",
@@ -1099,5 +1100,16 @@
   "texte": "Vieux pont sur le ruisseau de Laval, affluent de l'Ourthe, à Rechrival. Le peintre Émile Faynot l'a peint en septembre 1929.",
   "plus": "Rechrival était un hameau de l'ancienne commune de Tillet, aujourd'hui Sainte-Ode, entre Saint-Hubert et Bastogne.\n\nÉmile Faynot a peint cette huile sur toile en septembre 1929 et l'a donnée en 1930 à un certain M. Dupuis. C'est ce qu'il a noté dans son carnet, et ce nom figure toujours au verso du tableau. L'œuvre est réapparue 97 ans plus tard dans une vente publique à Reims.\n\nFaynot a peint plusieurs villages de la province de Luxembourg, sur les pas de Fernand Khnopff (1858-1921). Khnopff avait une résidence dans le village voisin de Fosset et y a peint le pont romain qui figure aujourd'hui sur le blason de la commune.\n\nUne carte postale Nels du début du XXe siècle, intitulée « Gérimont par Tillet – Hameau de Rechrival », montre le pont avec ses arches de pierre et le gué où les chevaux viennent boire.",
   "pratique": "Rechrival, 6680 Sainte-Ode"
+ },
+ {
+  "id": "couventbeauplateau",
+  "nom": "Ancien couvent des Rédemptoristes",
+  "type": "patrimoine",
+  "x": 172,
+  "y": -1312,
+  "zone": "Beauplateau",
+  "texte": "Couvent et noviciat des Rédemptoristes, construit à Beauplateau en 1881. Vers 1930, plus de 100 religieux y vivaient. Fermé en 1974, il est devenu le Domaine de Beauplateau, un centre d'accueil pour les jeunes. Un incendie en a détruit une grande partie en 1990.",
+  "plus": "La fondation. En 1881, les Rédemptoristes font construire leur couvent sur un terrain d'une vingtaine d'hectares offert par les familles Desclée et du Bus de Warnaffe, originaires de Tournai. Les Rédemptoristes de Belgique y font leur noviciat et on y enseigne les quatre années de théologie. À partir de 1903, après les lois d'expulsion des congrégations en France, le couvent accueille aussi des étudiants et des religieux rédemptoristes français en exil. À son apogée, vers 1930, il compte plus de 100 religieux.\n\nUn rôle social. Avec sa ferme, le couvent sert un peu d'école d'agriculture et d'horticulture pour les habitants de la région. Pendant la Seconde Guerre mondiale, de nombreux civils se réfugient dans ses caves. Le couvent cache des réfractaires au travail obligatoire, des Juifs traqués par les nazis et des jeunes des Cantons de l'Est.\n\nLe déclin. Après la guerre, la communauté diminue fortement avec le départ des résidents polonais et néerlandais, puis des novices néerlandophones. La ferme est vendue en 1961 et le couvent ferme ses portes en 1974.\n\nLe Domaine de Beauplateau. Le site est racheté par une association d'aide aux jeunes en difficulté, qui y installe un home : le Domaine de Beauplateau devient un foyer d'hébergement et de formation professionnelle. En décembre 1990, un incendie ravage l'ancien couvent ; seule une aile et une partie de l'ancienne église sont sauvées. En février 2016, l'ASBL est mise en liquidation et la Province de Luxembourg reprend les services d'accueil pour les jeunes.\n\nÀ voir aux alentours. Une statue du Christ Rédempteur sur un socle de grès au carrefour, une petite chapelle en briques et moellons de grès au nord du site, un oratoire et la chapelle Notre-Dame de Lorette. L'Allée des Hêtres, plantée en 1905 par Fernand du Bus de Warnaffe (environ 350 hêtres), relie la conciergerie de Gérimont à la route N848.\n\nTextes du panneau d'information « Beauplateau et le couvent des rédemptoristes » (Brigitte Hatert).",
+  "pratique": "Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · site de la route historique de Sainte-Ode"
  }
 ]
