@@ -177,4 +177,7 @@ LX2 = {
 'pontrechrival': {'en': ('Old bridge over the Laval stream, a tributary of the Ourthe, in Rechrival. The painter Émile Faynot painted it in September 1929.', 'Rechrival, 6680 Sainte-Ode'),
  'nl': ('Oude brug over de Lavalbeek, een zijrivier van de Ourthe, in Rechrival. De schilder Émile Faynot schilderde ze in september 1929.', 'Rechrival, 6680 Sainte-Ode'),
  'de': ('Alte Brücke über den Laval-Bach, einen Nebenfluss der Ourthe, in Rechrival. Der Maler Émile Faynot malte sie im September 1929.', 'Rechrival, 6680 Sainte-Ode')},
+'pontfosset': {'en': ('Small rural stone bridge with three basket-handle arches over the Laval stream, in the hamlet of Fosset. Built in the early 19th century, it is no longer open to traffic. It appears on the municipal coat of arms.', 'Start of the T1 Pont de Fosset walk (6.6 km). Local curiosity no. 4 on the walking map.'),
+ 'nl': ('Kleine landelijke stenen brug met drie korfbogen over de Lavalbeek, in het gehucht Fosset. Gebouwd begin 19e eeuw, niet meer open voor verkeer. Ze staat op het gemeentewapen.', 'Vertrek van wandeling T1 Pont de Fosset (6,6 km). Lokale bezienswaardigheid nr. 4 op de wandelkaart.'),
+ 'de': ('Kleine ländliche Steinbrücke mit drei Korbbögen über den Laval-Bach im Weiler Fosset. Anfang des 19. Jahrhunderts erbaut, heute für den Verkehr gesperrt. Sie ist im Gemeindewappen abgebildet.', 'Start der Wanderung T1 Pont de Fosset (6,6 km). Örtliche Sehenswürdigkeit Nr. 4 der Wanderkarte.')},
 }
