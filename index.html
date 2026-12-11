@@ -178,7 +178,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261211c').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261211d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -190,8 +190,8 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-const FORP=fetch('forest.png?v=20261211c').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
-Promise.all([FORP,fetch('tillet.json?v=20261211c').then(r=>r.json()),fetch('lieux.json?v=20261211c').then(r=>r.json()),fetch('services.json?v=20261211c').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261211c').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+const FORP=fetch('forest.png?v=20261211d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
+Promise.all([FORP,fetch('tillet.json?v=20261211d').then(r=>r.json()),fetch('lieux.json?v=20261211d').then(r=>r.json()),fetch('services.json?v=20261211d').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261211d').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -283,7 +283,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261211c').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261211d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);});
 }
@@ -611,7 +611,7 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
         const po=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2.6,6),rmat('iron'));po.position.set(px,z+1.3,-py);const pn=new THREE.Mesh(new THREE.PlaneGeometry(0.8,1.0),sm);pn.position.set(px,z+2.3,-py);pn.rotation.y=th+(u===A?-Math.PI/2:Math.PI/2);monGroup.add(po,pn);}}
     if(buf.pos.length){const m=meshFrom(buf,new THREE.MeshBasicMaterial({color:0xc8323a,transparent:true,opacity:0.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}));m.renderOrder=8;monGroup.add(m);}}
   /* pont de Rechrival : vieux pont de pierre à trois arches sur le ruisseau de Laval (d'après le tableau d'É. Faynot, 1929) */{
-    const cx=3403.5,cy=-252.2,th=Math.atan2(-246+256,3410-3399),L=19,Wd=5.6,z0=G0(cx,cy);
+    const cx=3406.2,cy=-249.4,th=(141.4-90)*Math.PI/180,L=19,Wd=5.6,z0=G0(cx,cy);
     const top=x=>0.6+1.9*(1-Math.pow(2*x/L,2));
     const cv=document.createElement('canvas');cv.width=cv.height=256;const c2=cv.getContext('2d');c2.fillStyle='#4e4740';c2.fillRect(0,0,256,256);
     for(let y=0;y<256;y+=18+((y*7)%9)){let x=-((y*13)%30);while(x<256){const w=22+Math.abs((x*y+7)%26),hh=14+Math.abs((x+y)%8),g=95+Math.abs((x*31+y*17)%55);c2.fillStyle=`rgb(${g+8},${g},${g-10})`;c2.beginPath();c2.ellipse(x+w/2,y+hh/2+3,Math.max(2,w/2-1.5),Math.max(2,hh/2-1),((x+y)%7-3)*0.05,0,7);c2.fill();x+=w;}}
@@ -627,9 +627,23 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
     for(const ax of [-2.72,2.72])for(const s of [-1,1]){const g=new THREE.BoxGeometry(1.25,2.2,1.25);uvs(g);const c=new THREE.Mesh(g,sm);c.rotation.y=Math.PI/4;c.position.set(ax,-0.4,s*(Wd/2));c.castShadow=true;pg.add(c);}
     monGroup.add(pg);
     /* l'eau du ruisseau sous les arches */
-    const wl=D.w.find(w=>w[2]==='Laval'&&(()=>{for(let k=0;k<w[1].length;k+=2)if(Math.hypot(w[1][k]-cx,w[1][k+1]-cy)<40)return true;return false;})());
-    if(wl){const pts=[];for(let k=0;k<wl[1].length;k+=2)if(Math.hypot(wl[1][k]-cx,wl[1][k+1]-cy)<45)pts.push(wl[1][k],wl[1][k+1]);if(pts.length>=4){const buf={pos:[],uv:[],idx:[],cur:[]};ribbon(pts,3.6,0.1,buf,2);const m=meshFrom(buf,new THREE.MeshLambertMaterial({color:0x5c7f8a,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}));monGroup.add(m);}}
+    {/* le ruisseau s'élargit sous les trois arches */const sd=141.4*Math.PI/180,ux=Math.cos(sd),uy=Math.sin(sd),P=[],I=[];const N=40;
+      for(let k=0;k<=N;k++){const t=-22+44*k/N,hw=1.9+4.6*Math.exp(-Math.pow(t/7.5,2));for(const s of [-1,1]){const x=cx+ux*t-uy*hw*s,y=cy+uy*t+ux*hw*s;P.push(x,G0(x,y)+0.12,-y);}if(k<N){const a=2*k;I.push(a,a+2,a+1,a+1,a+2,a+3);}}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+      const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x5c7f8a,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}));monGroup.add(m);}
     const rk=new THREE.MeshLambertMaterial({color:0xa39c90});for(const [dx,dy,r] of [[-4,-6,0.6],[3,-7,0.45],[-6,5,0.5],[5,6,0.7],[1,-9,0.4]]){const st=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),rk);const x=cx+dx,y=cy+dy;st.position.set(x,G0(x,y)+r*0.3,-y);st.rotation.set(dx,dy,r*5);st.castShadow=true;monGroup.add(st);}}
+  /* Allée des Hêtres (Beauplateau) : drève d'environ 350 hêtres plantée en 1905, en couleurs d'automne */{
+    const segs=D.r.filter(r=>r[2]==='Allée des Hêtres'&&r[0]==='unclassified').map(r=>{const p=[];for(let k=0;k<r[1].length;k+=2)p.push([r[1][k],r[1][k+1]]);return p;});
+    let line=[[284,-1292]];const used=new Set();for(let it=0;it<10;it++){const e=line[line.length-1];let f=-1,rev=false;segs.forEach((s,k)=>{if(used.has(k)||f>=0)return;if(Math.hypot(s[0][0]-e[0],s[0][1]-e[1])<2){f=k;rev=false;}else if(Math.hypot(s[s.length-1][0]-e[0],s[s.length-1][1]-e[1])<2){f=k;rev=true;}});if(f<0)break;used.add(f);const s=rev?segs[f].slice().reverse():segs[f];line=line.concat(s.slice(1));}
+    if(line.length>2){const pos=[];let acc=0;for(let i=1;i<line.length;i++){const [x0,y0]=line[i-1],[x1,y1]=line[i],L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L;for(let s=(7-acc%7)%7;s<L;s+=7){for(const sg of [-1,1]){const x=x0+ux*s-uy*5.5*sg,y=y0+uy*s+ux*5.5*sg;pos.push([x,y]);}}acc+=L;}
+      const parts=[],P=[],N=[],C=[];const add=(g,col)=>{g=g.index?g.toNonIndexed():g;g.computeVertexNormals();const c=new THREE.Color(col),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));C.push(c.r,c.g,c.b);}};
+      const tr=new THREE.CylinderGeometry(0.07,0.1,0.42,7,1,true);tr.translate(0,0.21,0);add(tr,'#4a4744');
+      for(const [r,sx,sy,x,y,z] of [[1,1,0.62,0,0.64,0],[0.62,1,0.8,0.42,0.55,0.18],[0.6,1,0.8,-0.4,0.58,-0.2],[0.55,1,0.8,0.05,0.84,0.05]]){const b=new THREE.IcosahedronGeometry(r,1);b.scale(sx,sy,sx);b.translate(x,y,z);add(b,'#ffffff');}
+      const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+      const im=new THREE.InstancedMesh(G,new THREE.MeshLambertMaterial({vertexColors:true}),pos.length);im.castShadow=im.receiveShadow=true;
+      const AUT=[0xc0641e,0xd98a2b,0xb04a17,0xc9a038,0x9c3d16,0xd4762a,0x8f6a26],m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s3=new THREE.Vector3(),p3=new THREE.Vector3(),cc=new THREE.Color();
+      pos.forEach(([x,y],k)=>{const hh=22+((k*37)%7);const rr=hh*0.3;p3.set(x,G0(x,y)-0.3,-y);q.setFromAxisAngle(new THREE.Vector3(0,1,0),k*1.7);s3.set(rr,hh,rr);m4.compose(p3,q,s3);im.setMatrixAt(k,m4);cc.setHex(AUT[(k*5+(k>>3))%AUT.length]);im.setColorAt(k,cc);});
+      monGroup.add(im);window.HETRES=pos.length;}}
   /* place d'Amberloup (Sainte-Mère-Église) : pavés, potelets, échoppes du marché du terroir */{const PL=[[74,2526],[90,2531],[92,2578],[78,2582],[75,2560]];
     const cv=document.createElement('canvas');cv.width=cv.height=128;const cx2=cv.getContext('2d');cx2.fillStyle='#9c9a95';cx2.fillRect(0,0,128,128);for(let yy=0;yy<128;yy+=16)for(let xx=0;xx<128;xx+=16){const g=140+Math.random()*40|0;cx2.fillStyle=`rgb(${g},${g-2},${g-6})`;cx2.fillRect(xx+((yy/16)%2?8:0)+1,yy+1,14,14);}
     const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;const sh=new THREE.Shape();PL.forEach((q,k)=>k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));
@@ -1377,7 +1391,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261211c').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261211d').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
