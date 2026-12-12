@@ -1117,10 +1117,10 @@
   "id": "centresportif",
   "nom": "Nouveau centre sportif d'Amberloup",
   "type": "sport",
-  "x": -225,
-  "y": 1935,
+  "x": -188,
+  "y": 1975,
   "zone": "Amberloup",
-  "texte": "Deux terrains de football, une tribune couverte, des vestiaires et une buvette, de l'autre côté du ruisseau de Rancourt.",
+  "texte": "Deux terrains de football côte à côte, une tribune couverte, des vestiaires et une buvette, de l'autre côté du ruisseau de Rancourt.",
   "pratique": "Rue du Rancourt, 6680 Amberloup"
  }
 ]
