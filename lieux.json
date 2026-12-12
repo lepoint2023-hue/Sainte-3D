@@ -30,15 +30,6 @@
   "source": "https://www.paysdebastogne.be/details/ALD-01-08H4-1EZN&type=11/"
  },
  {
-  "id": "foot",
-  "nom": "Terrain de football",
-  "type": "sport",
-  "x": -300,
-  "y": 257,
-  "texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
-  "source": "https://www.openstreetmap.org/"
- },
- {
   "id": "vue",
   "nom": "Point de vue sur Tillet",
   "type": "vue",
@@ -1111,5 +1102,15 @@
   "texte": "Couvent et noviciat des Rédemptoristes, construit à Beauplateau en 1881. Vers 1930, plus de 100 religieux y vivaient. Fermé en 1974, il est devenu le Domaine de Beauplateau, un centre d'accueil pour les jeunes. Un incendie en a détruit une grande partie en 1990.",
   "plus": "La fondation. En 1881, les Rédemptoristes font construire leur couvent sur un terrain d'une vingtaine d'hectares offert par les familles Desclée et du Bus de Warnaffe, originaires de Tournai. Les Rédemptoristes de Belgique y font leur noviciat et on y enseigne les quatre années de théologie. À partir de 1903, après les lois d'expulsion des congrégations en France, le couvent accueille aussi des étudiants et des religieux rédemptoristes français en exil. À son apogée, vers 1930, il compte plus de 100 religieux.\n\nUn rôle social. Avec sa ferme, le couvent sert un peu d'école d'agriculture et d'horticulture pour les habitants de la région. Pendant la Seconde Guerre mondiale, de nombreux civils se réfugient dans ses caves. Le couvent cache des réfractaires au travail obligatoire, des Juifs traqués par les nazis et des jeunes des Cantons de l'Est.\n\nLe déclin. Après la guerre, la communauté diminue fortement avec le départ des résidents polonais et néerlandais, puis des novices néerlandophones. La ferme est vendue en 1961 et le couvent ferme ses portes en 1974.\n\nLe Domaine de Beauplateau. Le site est racheté par une association d'aide aux jeunes en difficulté, qui y installe un home : le Domaine de Beauplateau devient un foyer d'hébergement et de formation professionnelle. En décembre 1990, un incendie ravage l'ancien couvent ; seule une aile et une partie de l'ancienne église sont sauvées. En février 2016, l'ASBL est mise en liquidation et la Province de Luxembourg reprend les services d'accueil pour les jeunes.\n\nÀ voir aux alentours. Une statue du Christ Rédempteur sur un socle de grès au carrefour, une petite chapelle en briques et moellons de grès au nord du site, un oratoire et la chapelle Notre-Dame de Lorette. L'Allée des Hêtres, plantée en 1905 par Fernand du Bus de Warnaffe (environ 350 hêtres), relie la conciergerie de Gérimont à la route N848.\n\nTextes du panneau d'information « Beauplateau et le couvent des rédemptoristes » (Brigitte Hatert).",
   "pratique": "Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · site de la route historique de Sainte-Ode"
+ },
+ {
+  "id": "lactranquillite",
+  "nom": "Lac de la Tranquillité",
+  "type": "nature",
+  "x": -293,
+  "y": 265,
+  "zone": "Tillet",
+  "texte": "Petit lac à Tillet, avec une île au milieu. Des canards y nagent.",
+  "pratique": "Rue de la Pierre du Gayet, 6680 Tillet"
  }
 ]
