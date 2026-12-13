@@ -183,7 +183,10 @@ LX2 = {
 'couventbeauplateau': {'en': ('Redemptorist convent and novitiate, built in Beauplateau in 1881. Around 1930 more than 100 religious lived there. Closed in 1974, it became the Domaine de Beauplateau, a youth care centre. A fire destroyed much of it in 1990.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · stop on the Sainte-Ode historic route'),
  'nl': ('Klooster en noviciaat van de redemptoristen, in 1881 gebouwd in Beauplateau. Rond 1930 woonden er meer dan 100 kloosterlingen. Na de sluiting in 1974 werd het het Domaine de Beauplateau, een opvangcentrum voor jongeren. Een brand verwoestte een groot deel in 1990.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · halte van de historische route van Sainte-Ode'),
  'de': ('Kloster und Noviziat der Redemptoristen, 1881 in Beauplateau erbaut. Um 1930 lebten dort über 100 Ordensleute. Nach der Schließung 1974 wurde es zur Domaine de Beauplateau, einem Jugendhilfezentrum. 1990 zerstörte ein Brand große Teile.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · Station der historischen Route von Sainte-Ode')},
-'centresportif': {'en': ('Two football pitches, a covered stand, changing rooms and a refreshment bar, on the other side of the Rancourt stream.', 'Rue du Rancourt, 6680 Amberloup'),
- 'nl': ('Twee voetbalvelden, een overdekte tribune, kleedkamers en een kantine, aan de overkant van de Rancourtbeek.', 'Rue du Rancourt, 6680 Amberloup'),
- 'de': ('Zwei Fußballplätze, eine überdachte Tribüne, Umkleiden und ein Imbiss, auf der anderen Seite des Rancourt-Bachs.', 'Rue du Rancourt, 6680 Amberloup')},
+'centresportif': {'en': ("Two floodlit football pitches with covered stands and two car parks, along the Amberloup road. Right next to it, a scout camp.", "Rue d'Amberloup, 6681 Lavacherie"),
+ 'nl': ("Twee verlichte voetbalvelden met overdekte tribunes en twee parkings, langs de weg naar Amberloup. Vlak ernaast een scoutskamp.", "Rue d'Amberloup, 6681 Lavacherie"),
+ 'de': ("Zwei beleuchtete Fußballplätze mit überdachten Tribünen und zwei Parkplätzen an der Straße nach Amberloup. Direkt daneben ein Pfadfinderlager.", "Rue d'Amberloup, 6681 Lavacherie")},
+'lactranquillite': {'en': ("Small lake in Tillet with an island in the middle. Ducks swim on it.", "Rue de la Pierre du Gayet, 6680 Tillet"),
+ 'nl': ("Klein meer in Tillet met een eilandje in het midden. Er zwemmen eenden.", "Rue de la Pierre du Gayet, 6680 Tillet"),
+ 'de': ("Kleiner See in Tillet mit einer Insel in der Mitte. Enten schwimmen darauf.", "Rue de la Pierre du Gayet, 6680 Tillet")},
 }
