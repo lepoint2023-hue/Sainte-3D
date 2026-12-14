@@ -1110,7 +1110,7 @@
   "x": -293,
   "y": 265,
   "zone": "Tillet",
-  "texte": "Petit lac à Tillet, avec une île au milieu. Des canards y nagent.",
+  "texte": "Projet de petit lac à Tillet, avec une île au milieu et des canards. Ce projet est à l'étude : le lac n'existe pas encore.",
   "pratique": "Rue de la Pierre du Gayet, 6680 Tillet"
  },
  {
@@ -1120,7 +1120,7 @@
   "x": -920,
   "y": 3995,
   "zone": "Lavacherie",
-  "texte": "Deux terrains de football éclairés avec tribunes couvertes, deux parkings, le long de la route d'Amberloup. Juste à côté, un camp scout.",
+  "texte": "Projet de complexe sportif le long de la route d'Amberloup : deux terrains de football éclairés avec tribunes couvertes et deux parkings. Juste à côté, un camp scout. Ce projet est à l'étude : le complexe n'existe pas encore.",
   "pratique": "Rue d'Amberloup, 6681 Lavacherie"
  }
 ]

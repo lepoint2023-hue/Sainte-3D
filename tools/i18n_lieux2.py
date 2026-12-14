@@ -183,10 +183,12 @@ LX2 = {
 'couventbeauplateau': {'en': ('Redemptorist convent and novitiate, built in Beauplateau in 1881. Around 1930 more than 100 religious lived there. Closed in 1974, it became the Domaine de Beauplateau, a youth care centre. A fire destroyed much of it in 1990.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · stop on the Sainte-Ode historic route'),
  'nl': ('Klooster en noviciaat van de redemptoristen, in 1881 gebouwd in Beauplateau. Rond 1930 woonden er meer dan 100 kloosterlingen. Na de sluiting in 1974 werd het het Domaine de Beauplateau, een opvangcentrum voor jongeren. Een brand verwoestte een groot deel in 1990.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · halte van de historische route van Sainte-Ode'),
  'de': ('Kloster und Noviziat der Redemptoristen, 1881 in Beauplateau erbaut. Um 1930 lebten dort über 100 Ordensleute. Nach der Schließung 1974 wurde es zur Domaine de Beauplateau, einem Jugendhilfezentrum. 1990 zerstörte ein Brand große Teile.', 'Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · Station der historischen Route von Sainte-Ode')},
-'centresportif': {'en': ("Two floodlit football pitches with covered stands and two car parks, along the Amberloup road. Right next to it, a scout camp.", "Rue d'Amberloup, 6681 Lavacherie"),
- 'nl': ("Twee verlichte voetbalvelden met overdekte tribunes en twee parkings, langs de weg naar Amberloup. Vlak ernaast een scoutskamp.", "Rue d'Amberloup, 6681 Lavacherie"),
- 'de': ("Zwei beleuchtete Fußballplätze mit überdachten Tribünen und zwei Parkplätzen an der Straße nach Amberloup. Direkt daneben ein Pfadfinderlager.", "Rue d'Amberloup, 6681 Lavacherie")},
-'lactranquillite': {'en': ("Small lake in Tillet with an island in the middle. Ducks swim on it.", "Rue de la Pierre du Gayet, 6680 Tillet"),
- 'nl': ("Klein meer in Tillet met een eilandje in het midden. Er zwemmen eenden.", "Rue de la Pierre du Gayet, 6680 Tillet"),
- 'de': ("Kleiner See in Tillet mit einer Insel in der Mitte. Enten schwimmen darauf.", "Rue de la Pierre du Gayet, 6680 Tillet")},
+'centresportif': {'en': ('Planned sports complex along the Amberloup road: two floodlit football pitches with covered stands and two car parks. Right next to it, a scout camp. This project is under study: the complex does not exist yet.', "Rue d'Amberloup, 6681 Lavacherie"),
+ 'nl': ('Gepland sportcomplex langs de weg naar Amberloup: twee verlichte voetbalvelden met overdekte tribunes en twee parkings. Vlak ernaast een scoutskamp. Dit project wordt bestudeerd: het complex bestaat nog niet.', "Rue d'Amberloup, 6681 Lavacherie"),
+ 'de': ('Geplanter Sportkomplex an der Straße nach Amberloup: zwei beleuchtete Fußballplätze mit überdachten Tribünen und zwei Parkplätzen. Direkt daneben ein Pfadfinderlager. Das Projekt wird geprüft: Den Komplex gibt es noch nicht.', "Rue d'Amberloup, 6681 Lavacherie")},
+
+'lactranquillite': {'en': ('Planned small lake in Tillet, with an island in the middle and ducks. This project is under study: the lake does not exist yet.', 'Rue de la Pierre du Gayet, 6680 Tillet'),
+ 'nl': ('Gepland meertje in Tillet, met een eiland in het midden en eenden. Dit project wordt bestudeerd: het meer bestaat nog niet.', 'Rue de la Pierre du Gayet, 6680 Tillet'),
+ 'de': ('Geplanter kleiner See in Tillet mit einer Insel in der Mitte und Enten. Das Projekt wird geprüft: Den See gibt es noch nicht.', 'Rue de la Pierre du Gayet, 6680 Tillet')},
+
 }
