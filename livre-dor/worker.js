@@ -1,4 +1,4 @@
-// Sainte-Ode 3D — livre d'or et histoires des visiteurs
+// Sainte-Ode 3D — livre d'or, histoires des visiteurs et tableau des chasseurs de trésors
 // Cloudflare Worker + KV. Liaison KV : SO3D. Secret : ADMIN_TOKEN.
 // Les messages arrivent « en attente » et ne sont publiés qu'après validation par l'Office.
 
@@ -41,7 +41,7 @@ export default {
       const list = await getList(env, 'public');
       const type = url.searchParams.get('type'), lieu = url.searchParams.get('lieu');
       const out = list.filter(m => (!type || m.type === type) && (!lieu || m.lieu === lieu))
-        .map(({ id, type, lieu, nom, origine, texte, date }) => ({ id, type, lieu, nom, origine, texte, date }));
+        .map(({ id, type, lieu, nom, origine, texte, date, ms, onsite }) => ({ id, type, lieu, nom, origine, texte, date, ...(type === 'record' ? { ms, onsite } : {}) }));
       return json(req, out);
     }
 
@@ -49,10 +49,19 @@ export default {
     if (req.method === 'POST' && p === '/messages') {
       let b; try { b = await req.json(); } catch { return json(req, { error: 'format' }, 400); }
       if (b.site) return json(req, { ok: true }); // champ piège anti-robots
-      const type = b.type === 'histoire' ? 'histoire' : 'livre';
+      const type = b.type === 'histoire' ? 'histoire' : b.type === 'record' ? 'record' : 'livre';
       const texte = clean(b.texte, MAX_TXT), nom = clean(b.nom, MAX_NOM) || 'Anonyme';
       const origine = clean(b.origine, MAX_NOM), lieu = clean(b.lieu, MAX_LIEU), lieuNom = clean(b.lieuNom, 120);
-      if (texte.length < 5) return json(req, { error: 'court' }, 400);
+      // chasse au trésor : temps entre 10 minutes et 60 jours, horodatages cohérents
+      let ms = 0, onsite = false;
+      if (type === 'record') {
+        ms = Math.round(+b.ms || 0); onsite = !!b.onsite;
+        const steps = Array.isArray(b.steps) ? b.steps.map(Number) : [];
+        if (!(ms >= 600000 && ms <= 60 * 86400000)) return json(req, { error: 'temps' }, 400);
+        if (steps.length !== 8 || steps.some(x => !(x >= +b.t0 && x <= +b.t1 + 1000))) return json(req, { error: 'etapes' }, 400);
+        if (Math.abs((+b.t1 - +b.t0) - ms) > 5000 || +b.t1 > Date.now() + 120000) return json(req, { error: 'temps' }, 400);
+        if (nom === 'Anonyme' && !clean(b.nom, MAX_NOM)) return json(req, { error: 'nom' }, 400);
+      } else if (texte.length < 5) return json(req, { error: 'court' }, 400);
       if (!b.accord) return json(req, { error: 'accord' }, 400);
       // limite : 5 messages par heure et par connexion (empreinte, pas l'adresse IP en clair)
       const ip = req.headers.get('CF-Connecting-IP') || 'x';
@@ -60,7 +69,7 @@ export default {
       const n = +(await env.SO3D.get(k) || 0);
       if (n >= 5) return json(req, { error: 'trop' }, 429);
       await env.SO3D.put(k, String(n + 1), { expirationTtl: 3700 });
-      const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type, lieu, lieuNom, nom, origine, texte,
+      const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type, lieu, lieuNom, nom, origine, texte, ...(type === 'record' ? { ms, onsite } : {}),
         lang: clean(b.lang, 5), date: new Date().toISOString().slice(0, 10) };
       const pend = await getList(env, 'pending');
       if (pend.length > 500) return json(req, { error: 'plein' }, 503);
