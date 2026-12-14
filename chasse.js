@@ -159,6 +159,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(
 if(st.on&&!st.t0)st.t0=Date.now();
 /* anciennes parties : le chrono ne peut pas commencer après une découverte */
 {const f=Object.values(st.found).filter(v=>v>1e12);if(f.length&&st.t0>Math.min(...f))st.t0=Math.min(...f);}
+/* chasse terminée dans une ancienne version : on arrête le chrono à la découverte du dernier trésor */
+if(st.found.gardien&&!st.t1){st.t1=Math.max(...Object.values(st.found).filter(v=>v>1e12),st.t0);st.phase='done';}
+if(st.t1&&st.t1<st.t0)st.t1=st.t0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const nFound=()=>SPOTS.filter(s=>st.found[s.id]).length;
 /* un seul trésor actif à la fois : chaque découverte révèle le suivant */
@@ -181,7 +184,7 @@ const css=document.createElement('style');css.textContent=`
 #hunt .hint{margin:6px 0;padding:6px 10px;border-left:3px solid #f2c14e;background:rgba(242,193,78,.1);border-radius:0 8px 8px 0}
 #hunt .big{font-size:52px;text-align:center;line-height:1.1}#hunt .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:9px;background:#6a994e;color:#fff}
 #hunt .chr{font-variant-numeric:tabular-nums;font-weight:600}#hunt ol.rec{padding-left:26px;margin:6px 0}#hunt ol.rec li{margin:4px 0}#hunt ol.rec small{opacity:.7}
-#hunt form input[type=text],#hunt form textarea{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:#fff;color:#1d2a1a;-webkit-text-fill-color:#1d2a1a;caret-color:#1d2a1a}#hunt form ::placeholder{color:#7a8274;-webkit-text-fill-color:#7a8274;opacity:1}#hunt form label{display:flex;gap:6px;font-size:12.5px;margin:6px 0;align-items:flex-start}
+#hunt form input[type=text],#hunt form textarea{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin:4px 0;background:#fff;color:#1d2a1a;-webkit-text-fill-color:#1d2a1a;caret-color:#1d2a1a}#hunt form input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:#1d2a1a}#hunt form ::placeholder{color:#7a8274;-webkit-text-fill-color:#7a8274;opacity:1}#hunt form label{display:flex;gap:6px;font-size:12.5px;margin:6px 0;align-items:flex-start}
 #bHunt.busy{opacity:.6}#bHunt.glow .mi{animation:hgl 1.6s ease-in-out infinite}@keyframes hgl{50%{filter:drop-shadow(0 0 6px #f2c14e)}}
 #htoast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:60;text-align:center;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;width:min(340px,90vw)}
 #htoast.on{transform:translate(-50%,-50%) scale(1);opacity:1}#htoast .e{font-size:64px;line-height:1}#htoast h3{font:600 22px Fraunces,serif;margin:4px 0}
