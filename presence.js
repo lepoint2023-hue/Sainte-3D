@@ -1,6 +1,6 @@
 /* Sainte-Ode 3D — « Promeneurs » : voir les autres utilisateurs de la carte, et se montrer (au choix).
    Les positions passent en direct par ntfy.sh, sans être conservées (Cache: no).
-   Sur place : position arrondie à ~100 m. Partage désactivé par défaut, arrêt automatique après 1 h. */
+   Partage désactivé par défaut (au choix), position exacte, arrêt automatique après 3 h. */
 (function(){
 'use strict';
 const S=window.SO3D;if(!S||window.PRES)return;
@@ -10,23 +10,23 @@ const TX={
 fr:{t:'Promeneurs',intro:"Voyez qui se balade sur la carte en ce moment, et montrez-vous aux autres si vous le souhaitez.",
   see:'Voir les autres promeneurs',show:'Me montrer aux autres',stop:'Ne plus me montrer',pick:'Choisissez votre icône',
   now:(r,v)=>`👋 En ce moment : ${r} sur place · ${v} en virtuel`,none:'Personne d\'autre pour le moment.',
-  on:m=>`Vous êtes visible ${m} jusqu'à`,real:'sur place (position arrondie à ~100 m)',virt:'en promenade virtuelle',air:'Passez à pied, à vélo, en montgolfière… ou localisez-vous (📍) pour apparaître sur la carte des autres.',
-  leg:'🔴 sur place · 🔵 promenade virtuelle',priv:"Sur place, votre position est arrondie à environ 100 m. Rien n'est enregistré : votre icône disparaît dès que vous quittez la carte, et le partage s'arrête tout seul après 1 heure.",close:'Fermer'},
+  on:m=>`Vous êtes visible ${m} jusqu'à`,real:'sur place (position exacte)',virt:'en promenade virtuelle',air:'Passez à pied, à vélo, en montgolfière… ou localisez-vous (📍) pour apparaître sur la carte des autres.',
+  leg:'🔴 sur place · 🔵 promenade virtuelle',priv:"En vous montrant, les autres utilisateurs voient votre position exacte sur la carte. Rien n'est enregistré : votre icône disparaît dès que vous quittez la carte, et le partage s'arrête tout seul après 3 heures.",close:'Fermer'},
 en:{t:'Walkers',intro:'See who is exploring the map right now, and show yourself to others if you wish.',
   see:'Show other walkers',show:'Show me to others',stop:'Stop showing me',pick:'Choose your icon',
   now:(r,v)=>`👋 Right now: ${r} on site · ${v} virtual`,none:'Nobody else at the moment.',
-  on:m=>`You are visible ${m} until`,real:'on site (position rounded to ~100 m)',virt:'on a virtual walk',air:'Go on foot, by bike, by balloon… or locate yourself (📍) to appear on other people\'s map.',
-  leg:'🔴 on site · 🔵 virtual walk',priv:'On site, your position is rounded to about 100 m. Nothing is stored: your icon disappears as soon as you leave the map, and sharing stops by itself after 1 hour.',close:'Close'},
+  on:m=>`You are visible ${m} until`,real:'on site (exact position)',virt:'on a virtual walk',air:'Go on foot, by bike, by balloon… or locate yourself (📍) to appear on other people\'s map.',
+  leg:'🔴 on site · 🔵 virtual walk',priv:'When you show yourself, other users see your exact position on the map. Nothing is stored: your icon disappears as soon as you leave the map, and sharing stops by itself after 3 hours.',close:'Close'},
 nl:{t:'Wandelaars',intro:'Zie wie er nu over de kaart wandelt, en laat jezelf zien als je dat wilt.',
   see:'Andere wandelaars tonen',show:'Mij tonen aan anderen',stop:'Mij niet meer tonen',pick:'Kies je pictogram',
   now:(r,v)=>`👋 Nu: ${r} ter plaatse · ${v} virtueel`,none:'Op dit moment niemand anders.',
-  on:m=>`Je bent zichtbaar ${m} tot`,real:'ter plaatse (positie afgerond op ~100 m)',virt:'op virtuele wandeling',air:'Ga te voet, met de fiets, de ballon… of lokaliseer jezelf (📍) om op de kaart van anderen te verschijnen.',
-  leg:'🔴 ter plaatse · 🔵 virtuele wandeling',priv:'Ter plaatse wordt je positie afgerond op ongeveer 100 m. Er wordt niets bewaard: je pictogram verdwijnt zodra je de kaart verlaat, en het delen stopt vanzelf na 1 uur.',close:'Sluiten'},
+  on:m=>`Je bent zichtbaar ${m} tot`,real:'ter plaatse (exacte positie)',virt:'op virtuele wandeling',air:'Ga te voet, met de fiets, de ballon… of lokaliseer jezelf (📍) om op de kaart van anderen te verschijnen.',
+  leg:'🔴 ter plaatse · 🔵 virtuele wandeling',priv:'Als je jezelf toont, zien andere gebruikers je exacte positie op de kaart. Er wordt niets bewaard: je pictogram verdwijnt zodra je de kaart verlaat, en het delen stopt vanzelf na 3 uur.',close:'Sluiten'},
 de:{t:'Wanderer',intro:'Sieh, wer gerade auf der Karte unterwegs ist, und zeig dich anderen, wenn du möchtest.',
   see:'Andere Wanderer anzeigen',show:'Mich anderen zeigen',stop:'Mich nicht mehr zeigen',pick:'Wähle dein Symbol',
   now:(r,v)=>`👋 Gerade: ${r} vor Ort · ${v} virtuell`,none:'Im Moment sonst niemand.',
-  on:m=>`Du bist sichtbar ${m} bis`,real:'vor Ort (Position auf ~100 m gerundet)',virt:'auf virtuellem Spaziergang',air:'Geh zu Fuß, mit dem Rad, im Ballon… oder orte dich (📍), um auf der Karte der anderen zu erscheinen.',
-  leg:'🔴 vor Ort · 🔵 virtueller Spaziergang',priv:'Vor Ort wird deine Position auf etwa 100 m gerundet. Nichts wird gespeichert: Dein Symbol verschwindet, sobald du die Karte verlässt, und das Teilen endet nach 1 Stunde von selbst.',close:'Schließen'}};
+  on:m=>`Du bist sichtbar ${m} bis`,real:'vor Ort (genaue Position)',virt:'auf virtuellem Spaziergang',air:'Geh zu Fuß, mit dem Rad, im Ballon… oder orte dich (📍), um auf der Karte der anderen zu erscheinen.',
+  leg:'🔴 vor Ort · 🔵 virtueller Spaziergang',priv:'Wenn du dich zeigst, sehen andere Nutzer deine genaue Position auf der Karte. Nichts wird gespeichert: Dein Symbol verschwindet, sobald du die Karte verlässt, und das Teilen endet nach 3 Stunden von selbst.',close:'Schließen'}};
 const L=()=>TX[S.LANG]||TX.fr;
 const ID=Math.random().toString(36).slice(2,10);
 let cfg={see:true,share:false,icon:0,until:0};
@@ -55,7 +55,7 @@ function sprite(o){const c=document.createElement('canvas');c.width=c.height=128
 /* ---------- envoi (seulement si l'utilisateur l'a choisi) ---------- */
 let last={t:0,x:0,y:0,k:''},pT=0;
 function payload(){const me=S.me;
-  if(me&&Date.now()-me.t<120000){return {k:'r',x:Math.floor(me.x/100)*100+50,y:Math.floor(me.y/100)*100+50,a:0};}
+  if(me&&Date.now()-me.t<120000){return {k:'r',x:Math.round(me.x),y:Math.round(me.y),a:0};}
   if(S.mode==='air')return null;const v=S.veh;if(!v)return null;
   return {k:'v',x:Math.round(v.x),y:Math.round(v.y),a:S.mode==='balloon'||S.mode==='fly'?Math.round(Math.max(0,(v.h||0)-S.Y(v.x,v.y))):0};}
 function send(m){try{fetch(URL_,{method:'POST',headers:{'Cache':'no','Firebase':'no'},body:JSON.stringify(Object.assign({i:ID},m)),keepalive:true}).catch(()=>{});}catch(e){}}
@@ -63,8 +63,8 @@ function tick(){if(!cfg.share)return;if(Date.now()>cfg.until){stopShare();return
   const p=payload(),now=Date.now();
   if(!p){if(last.k){send({g:1});last={t:now,x:0,y:0,k:''};}return;}
   const moved=Math.hypot(p.x-last.x,p.y-last.y);
-  if(p.k!==last.k||now-last.t>40000||(moved>(p.k==='r'?50:15)&&now-last.t>8000)){send({k:p.k,x:p.x,y:p.y,a:p.a,e:cfg.icon});last={t:now,x:p.x,y:p.y,k:p.k};}}
-function startShare(i){cfg.icon=i;cfg.share=true;cfg.until=Date.now()+3600000;save();last={t:0,x:0,y:0,k:''};tick();draw();}
+  if(p.k!==last.k||now-last.t>40000||(moved>15&&now-last.t>8000)){send({k:p.k,x:p.x,y:p.y,a:p.a,e:cfg.icon});last={t:now,x:p.x,y:p.y,k:p.k};}}
+function startShare(i){cfg.icon=i;cfg.share=true;cfg.until=Date.now()+3*3600000;save();last={t:0,x:0,y:0,k:''};tick();draw();}
 function stopShare(){if(last.k)send({g:1});cfg.share=false;save();last={t:0,x:0,y:0,k:''};draw();btn();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cfg.share&&last.k){send({g:1});last={t:0,x:0,y:0,k:''};}});
 addEventListener('pagehide',()=>{if(cfg.share&&last.k)send({g:1});});

@@ -2132,7 +2132,7 @@ window.SO3D={get THREE(){return THREE},get scene(){return scene},get camera(){re
   musStart:()=>{musOn=true;$('#bMus').setAttribute('aria-pressed',true);musStart();},
   get gb(){try{return GB;}catch(e){return '';}},get me(){return PRES_ME;},
   ll2xy:(lat,lon)=>{const kx=111320*Math.cos(D.origin[0]*Math.PI/180);return [(lon-D.origin[1])*kx,(lat-D.origin[0])*110574];}};
-let PRES_ME=null,presLoad=null;function presOpen(show=true){if(window.PRES){if(show)PRES.open();return;}if(!presLoad)presLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='presence.js?v=20261214h';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).catch(()=>{presLoad=null;});presLoad&&presLoad.then(()=>show&&window.PRES&&PRES.open());}window.presOpen=presOpen;
+let PRES_ME=null,presLoad=null;function presOpen(show=true){if(window.PRES){if(show)PRES.open();return;}if(!presLoad)presLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='presence.js?v=20261214i';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).catch(()=>{presLoad=null;});presLoad&&presLoad.then(()=>show&&window.PRES&&PRES.open());}window.presOpen=presOpen;
 let huntLoad=null;function huntOpen(show=true){if(window.HUNT){if(show)HUNT.open();return;}if(!huntLoad){$('#bHunt').classList.add('busy');huntLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='chasse.js?v=20261214h';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).then(()=>{$('#bHunt').classList.remove('busy');}).catch(()=>{huntLoad=null;$('#bHunt').classList.remove('busy');});}
   huntLoad&&huntLoad.then(()=>show&&window.HUNT&&HUNT.open());}
 function showPoi(o,act){
