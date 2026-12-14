@@ -40,7 +40,7 @@ fr:{title:'Chasse au trésor',sub:"Les sept trésors d'Odilon",
   yourT:x=>`Votre temps : ${x}`,recT:'Les chasseurs de trésors',recBtn:'🏆 Les chasseurs de trésors',recSign:'🏆 Inscrire mon nom',
   recForm:'Inscrivez votre nom au tableau des chasseurs de trésors',nom:'Prénom ou pseudo',orig:'Village, ville ou pays (facultatif)',mot:'Un petit mot (facultatif)',
   accord:"J'accepte que mon prénom ou pseudo et mon temps soient publiés sur la carte après relecture.",send:'Envoyer',sending:'Envoi…',
-  sent:"Merci ! Votre nom apparaîtra au tableau après relecture par l'Office du Tourisme.",err:"L'envoi n'a pas fonctionné. Réessayez plus tard.",
+  sent:"Merci ! Votre nom apparaîtra au tableau après relecture par l'Office du Tourisme.",err:"L'envoi n'a pas fonctionné. Réessayez plus tard.",errR:"Trop d'envois depuis cette connexion, réessayez dans une heure.",errT:"Le temps n'est pas accepté : une chasse complète dure au moins 10 minutes.",errS:"Le parcours n'est pas complet : il faut avoir trouvé les huit trésors.",
   recEmpty:'Personne encore… à vous de jouer !',recOff:"Le tableau s'affiche sur la version en ligne de la carte.",loading:'Chargement…',ons:'📍 sur place',gb:"📖 Livre d'or",
   items:{
    fromage:{ani:'Gaston le renard',obj:'Le fromage qui chante',h:["Gaston rôde là où l'on vend les bons produits du terroir.","Au cœur du village de la maison communale.","À pied, autour de la place d'Amberloup, près du futur Office du Tourisme."],a:"Ce fromage fredonne quand on le coupe. Gaston refuse de dire quelle chanson… on soupçonne un air de fanfare."},
@@ -73,7 +73,7 @@ en:{title:'Treasure hunt',sub:"Odilon's seven treasures",
   yourT:x=>`Your time: ${x}`,recT:'The treasure hunters',recBtn:'🏆 The treasure hunters',recSign:'🏆 Add my name',
   recForm:"Put your name on the treasure hunters' board",nom:'First name or nickname',orig:'Village, town or country (optional)',mot:'A short message (optional)',
   accord:'I agree that my first name or nickname and my time may be published on the map after review.',send:'Send',sending:'Sending…',
-  sent:'Thank you! Your name will appear on the board after review by the Tourist Office.',err:'Sending failed. Please try again later.',
+  sent:'Thank you! Your name will appear on the board after review by the Tourist Office.',err:'Sending failed. Please try again later.',errR:'Too many submissions from this connection, try again in an hour.',errT:'This time cannot be accepted: a complete hunt takes at least 10 minutes.',errS:'The hunt is not complete: all eight treasures must be found.',
   recEmpty:'Nobody yet… your turn!',recOff:'The board is shown on the online version of the map.',loading:'Loading…',ons:'📍 on site',gb:'📖 Guestbook',
   items:{
    fromage:{ani:'Gaston the fox',obj:'The singing cheese',h:["Gaston prowls where good local produce is sold.","In the heart of the village with the town hall.","On foot, around the Amberloup square, near the future Tourist Office."],a:"This cheese hums when you cut it. Gaston refuses to say which song… people suspect a brass-band tune."},
@@ -106,7 +106,7 @@ nl:{title:'Schattenjacht',sub:'De zeven schatten van Odilon',
   yourT:x=>`Jouw tijd: ${x}`,recT:'De schattenjagers',recBtn:'🏆 De schattenjagers',recSign:'🏆 Mijn naam toevoegen',
   recForm:'Zet je naam op het bord van de schattenjagers',nom:'Voornaam of bijnaam',orig:'Dorp, stad of land (facultatief)',mot:'Een woordje (facultatief)',
   accord:'Ik ga ermee akkoord dat mijn voornaam of bijnaam en mijn tijd na nalezing op de kaart worden gepubliceerd.',send:'Versturen',sending:'Versturen…',
-  sent:'Bedankt! Je naam verschijnt op het bord na nalezing door het Toerismebureau.',err:'Versturen is mislukt. Probeer het later opnieuw.',
+  sent:'Bedankt! Je naam verschijnt op het bord na nalezing door het Toerismebureau.',err:'Versturen is mislukt. Probeer het later opnieuw.',errR:'Te veel inzendingen vanaf deze verbinding, probeer het over een uur opnieuw.',errT:'Deze tijd wordt niet aanvaard: een volledige jacht duurt minstens 10 minuten.',errS:'De jacht is niet volledig: alle acht schatten moeten gevonden zijn.',
   recEmpty:'Nog niemand… aan jou!',recOff:'Het bord wordt getoond in de online versie van de kaart.',loading:'Laden…',ons:'📍 ter plaatse',gb:'📖 Gastenboek',
   items:{
    fromage:{ani:'Gaston de vos',obj:'De zingende kaas',h:['Gaston sluipt rond waar lekkere streekproducten verkocht worden.','In het hart van het dorp met het gemeentehuis.','Te voet, rond het plein van Amberloup, bij het toekomstige Toerismebureau.'],a:'Deze kaas neuriet als je hem snijdt. Gaston wil niet zeggen welk liedje… men vermoedt een fanfaredeuntje.'},
@@ -139,7 +139,7 @@ de:{title:'Schatzsuche',sub:'Die sieben Schätze von Odilon',
   yourT:x=>`Deine Zeit: ${x}`,recT:'Die Schatzsucher',recBtn:'🏆 Die Schatzsucher',recSign:'🏆 Meinen Namen eintragen',
   recForm:'Trag deinen Namen in die Tafel der Schatzsucher ein',nom:'Vorname oder Spitzname',orig:'Dorf, Stadt oder Land (freiwillig)',mot:'Ein kurzes Wort (freiwillig)',
   accord:'Ich bin einverstanden, dass mein Vorname oder Spitzname und meine Zeit nach Prüfung auf der Karte veröffentlicht werden.',send:'Senden',sending:'Wird gesendet…',
-  sent:'Danke! Dein Name erscheint nach Prüfung durch das Fremdenverkehrsamt auf der Tafel.',err:'Das Senden hat nicht geklappt. Versuch es später noch einmal.',
+  sent:'Danke! Dein Name erscheint nach Prüfung durch das Fremdenverkehrsamt auf der Tafel.',err:'Das Senden hat nicht geklappt. Versuch es später noch einmal.',errR:'Zu viele Einsendungen von dieser Verbindung, versuch es in einer Stunde erneut.',errT:'Diese Zeit wird nicht angenommen: Eine vollständige Suche dauert mindestens 10 Minuten.',errS:'Die Suche ist nicht vollständig: Alle acht Schätze müssen gefunden sein.',
   recEmpty:'Noch niemand… du bist dran!',recOff:'Die Tafel wird in der Online-Version der Karte angezeigt.',loading:'Wird geladen…',ons:'📍 vor Ort',gb:'📖 Gästebuch',
   items:{
    fromage:{ani:'Gaston der Fuchs',obj:'Der singende Käse',h:['Gaston schleicht dort herum, wo gute regionale Produkte verkauft werden.','Im Herzen des Dorfes mit dem Gemeindehaus.','Zu Fuß, rund um den Platz von Amberloup, beim künftigen Fremdenverkehrsamt.'],a:'Dieser Käse summt, wenn man ihn anschneidet. Gaston verrät nicht, welches Lied… man vermutet eine Blasmusik-Melodie.'},
@@ -157,6 +157,8 @@ const IT=id=>L().items[id];
 let st={on:false,found:{},onsite:{},hints:{},phase:'seven',cine:false,t0:0,t1:0,sent:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
 if(st.on&&!st.t0)st.t0=Date.now();
+/* anciennes parties : le chrono ne peut pas commencer après une découverte */
+{const f=Object.values(st.found).filter(v=>v>1e12);if(f.length&&st.t0>Math.min(...f))st.t0=Math.min(...f);}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const nFound=()=>SPOTS.filter(s=>st.found[s.id]).length;
 /* un seul trésor actif à la fois : chaque découverte révèle le suivant */
@@ -248,6 +250,8 @@ pan.addEventListener('click',e=>{if(e.target.closest('.x')){close();return;}cons
 async function signSubmit(e){e.preventDefault();const T=L(),f=e.currentTarget,s=f.querySelector('.hs'),b=f.querySelector('button'),fd=new FormData(f);
   if(!fd.get('accord'))return;b.disabled=true;s.textContent=T.sending;
   try{const r=await fetch(S.gb+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'record',nom:fd.get('nom'),origine:fd.get('origine'),texte:fd.get('texte'),site:fd.get('site'),accord:true,lang:S.LANG,ms:elapsed(),onsite:[...SPOTS,GARD].every(q=>st.onsite[q.id]),t0:st.t0,t1:st.t1,steps:[...SPOTS,GARD].map(q=>st.found[q.id]||0)})});
+    if(r.status===429){s.textContent=T.errR;b.disabled=false;return;}
+    if(r.status===400){const j=await r.json().catch(()=>({}));s.textContent=j.error==='temps'?T.errT:j.error==='etapes'?T.errS:T.err;b.disabled=false;return;}
     if(!r.ok)throw 0;st.sent=true;save();draw();}
   catch(err){s.textContent=T.err;b.disabled=false;}}
 
