@@ -45,13 +45,22 @@ async function notify(req, env, m) {
   const base = new URL(req.url).origin, q = a => hmac(env, m.id + ':' + a).then(s => `${base}/quick?id=${m.id}&a=${a}&s=${s}`);
   const title = m.type === 'record' ? `🏆 Chasseur de trésors : ${m.nom} (${fmtMs(m.ms)})` : m.type === 'histoire' ? `✍️ Histoire · ${m.lieuNom || m.lieu}` : `📖 Livre d'or : ${m.nom}`;
   const body = (m.texte || '(sans message)') + (m.origine ? `\n— ${m.nom}, ${m.origine}` : `\n— ${m.nom}`);
-  await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+  const hdr = { 'Content-Type': 'application/json' }; if (env.NTFY_TOKEN) hdr.Authorization = 'Bearer ' + env.NTFY_TOKEN;
+  const payload = JSON.stringify({
     topic: env.NTFY_TOPIC, title, message: body.slice(0, 900), tags: ['sainte-ode'], click: env.ADMIN_URL || ADMIN_URL_DEF,
     actions: [
       { action: 'view', label: '✅ Publier', url: await q('approve'), clear: true },
       { action: 'view', label: '❌ Refuser', url: await q('reject'), clear: true },
       { action: 'view', label: 'Ouvrir', url: env.ADMIN_URL || ADMIN_URL_DEF },
-    ] }) }).catch(() => {});
+    ] });
+  // jusqu'à 3 essais ; le résultat du dernier envoi est consultable sur /sante (sans aucune donnée privée)
+  let st = 0, info = '';
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch('https://ntfy.sh/', { method: 'POST', headers: hdr, body: payload }); st = r.status; info = st === 200 ? '' : (await r.text()).slice(0, 160); if (r.ok) break; }
+    catch (e) { st = -1; info = String(e).slice(0, 160); }
+    await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+  }
+  await env.SO3D.put('ntfy:last', JSON.stringify({ at: new Date().toISOString(), status: st, info })).catch(() => {});
 }
 async function quick(req, env, url) {
   const id = url.searchParams.get('id') || '', a = url.searchParams.get('a'), s = url.searchParams.get('s') || '';
@@ -115,6 +124,10 @@ export default {
       const job = notify(req, env, m); if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
       return json(req, { ok: true });
     }
+
+    // État de l'alerte téléphone (diagnostic, sans donnée privée)
+    if (req.method === 'GET' && p === '/sante')
+      return json(req, { version: 4, alerte: !!env.NTFY_TOPIC, jeton: !!env.NTFY_TOKEN, dernierEnvoi: JSON.parse((await env.SO3D.get('ntfy:last')) || 'null') });
 
     // Publier / refuser depuis la notification du téléphone (lien signé, valable pour ce seul message)
     if (p === '/quick') return quick(req, env, url);
