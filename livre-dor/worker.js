@@ -31,8 +31,45 @@ function isAdmin(req, env) {
   return env.ADMIN_TOKEN && a === 'Bearer ' + env.ADMIN_TOKEN;
 }
 
+// ---------- alerte sur le téléphone (application gratuite ntfy) ----------
+// Variable secrète Cloudflare NTFY_TOPIC = nom du canal (à garder secret). Facultatif : ADMIN_URL.
+const ADMIN_URL_DEF = 'https://lepoint2023-hue.github.io/sainte-3d/livre-dor/admin.html';
+async function hmac(env, s) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.ADMIN_TOKEN || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const fmtMs = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ' h ' : '') + m + ' min'; };
+async function notify(req, env, m) {
+  if (!env.NTFY_TOPIC || !env.ADMIN_TOKEN) return;
+  const base = new URL(req.url).origin, q = a => hmac(env, m.id + ':' + a).then(s => `${base}/quick?id=${m.id}&a=${a}&s=${s}`);
+  const title = m.type === 'record' ? `🏆 Chasseur de trésors : ${m.nom} (${fmtMs(m.ms)})` : m.type === 'histoire' ? `✍️ Histoire · ${m.lieuNom || m.lieu}` : `📖 Livre d'or : ${m.nom}`;
+  const body = (m.texte || '(sans message)') + (m.origine ? `\n— ${m.nom}, ${m.origine}` : `\n— ${m.nom}`);
+  await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    topic: env.NTFY_TOPIC, title, message: body.slice(0, 900), tags: ['sainte-ode'], click: env.ADMIN_URL || ADMIN_URL_DEF,
+    actions: [
+      { action: 'http', label: '✅ Publier', url: await q('approve'), method: 'POST', clear: true },
+      { action: 'http', label: '❌ Refuser', url: await q('reject'), method: 'POST', clear: true },
+      { action: 'view', label: 'Ouvrir', url: env.ADMIN_URL || ADMIN_URL_DEF },
+    ] }) }).catch(() => {});
+}
+async function quick(req, env, url) {
+  const id = url.searchParams.get('id') || '', a = url.searchParams.get('a'), s = url.searchParams.get('s') || '';
+  if (!['approve', 'reject'].includes(a) || !env.ADMIN_TOKEN || s !== await hmac(env, id + ':' + a)) return new Response('Lien invalide.', { status: 403 });
+  const page = t => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:18px system-ui;padding:24px">${t}</body>`, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  let pend = await getList(env, 'pending'), pub = await getList(env, 'public');
+  const m = pend.find(x => x.id === id);
+  if (!m) return req.method === 'POST' ? new Response('Déjà traité.') : page('Ce message a déjà été traité.');
+  if (req.method !== 'POST') // ouverture dans un navigateur : on demande confirmation (évite les clics involontaires)
+    return page(`<p>${a === 'approve' ? 'Publier' : 'Refuser'} ce message de <b>${m.nom.replace(/[<&]/g, '')}</b> ?</p><form method="post"><button style="font:inherit;padding:10px 18px">${a === 'approve' ? '✅ Publier' : '❌ Refuser'}</button></form>`);
+  pend = pend.filter(x => x.id !== id);
+  if (a === 'approve') { pub.unshift(m); pub = pub.slice(0, MAX_PUBLIC); }
+  await putList(env, 'pending', pend); await putList(env, 'public', pub);
+  return new Response(a === 'approve' ? 'Publié ✅' : 'Refusé ❌', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
 
@@ -74,8 +111,12 @@ export default {
       const pend = await getList(env, 'pending');
       if (pend.length > 500) return json(req, { error: 'plein' }, 503);
       pend.push(m); await putList(env, 'pending', pend);
+      const job = notify(req, env, m); if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
       return json(req, { ok: true });
     }
+
+    // Publier / refuser depuis la notification du téléphone (lien signé, valable pour ce seul message)
+    if (p === '/quick') return quick(req, env, url);
 
     // Administration (Office du Tourisme)
     if (p.startsWith('/admin/')) {
