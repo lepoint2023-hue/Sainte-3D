@@ -146,7 +146,7 @@ UI = [
 ("messages","messages","berichten","Nachrichten"),
 ("message","message","bericht","Nachricht"),
 ("dernier :","latest:","laatste:","zuletzt:"),
-("Votre message est trop court (5 caractères minimum).","Your message is too short (5 characters minimum).","Je bericht is te kort (minimaal 5 tekens).","Deine Nachricht ist zu kurz (mindestens 5 Zeichen)."),
+("Votre message est vide.","Your message is empty.","Je bericht is leeg.","Deine Nachricht ist leer."),
 ("L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.","Sending failed. Check your connection and try again.","Versturen is mislukt. Controleer je verbinding en probeer opnieuw.","Das Senden hat nicht geklappt. Prüfe deine Verbindung und versuch es erneut."),
 ("🪑 S’asseoir sur le banc","🪑 Sit on the bench","🪑 Op het bankje zitten","🪑 Auf die Bank setzen"),
 ("Se lever","Stand up","Opstaan","Aufstehen"),

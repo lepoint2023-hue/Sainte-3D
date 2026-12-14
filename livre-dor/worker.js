@@ -98,7 +98,7 @@ export default {
         if (steps.length !== 8 || steps.some(x => !(x >= +b.t0 && x <= +b.t1 + 1000))) return json(req, { error: 'etapes' }, 400);
         if (Math.abs((+b.t1 - +b.t0) - ms) > 5000 || +b.t1 > Date.now() + 120000) return json(req, { error: 'temps' }, 400);
         if (nom === 'Anonyme' && !clean(b.nom, MAX_NOM)) return json(req, { error: 'nom' }, 400);
-      } else if (texte.length < 5) return json(req, { error: 'court' }, 400);
+      } else if (texte.length < 1) return json(req, { error: 'court' }, 400);
       if (!b.accord) return json(req, { error: 'accord' }, 400);
       // limite : 5 messages par heure et par connexion (empreinte, pas l'adresse IP en clair)
       const ip = req.headers.get('CF-Connecting-IP') || 'x';
