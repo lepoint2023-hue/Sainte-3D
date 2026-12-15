@@ -1,8 +1,11 @@
-// Sainte-Ode 3D — livre d'or, histoires des visiteurs et tableau des chasseurs de trésors
+// Sainte-Ode 3D et Saint-Hubert 3D — livre d'or, histoires des visiteurs et tableau des chasseurs de trésors
 // Cloudflare Worker + KV. Liaison KV : SO3D. Secret : ADMIN_TOKEN.
 // Les messages arrivent « en attente » et ne sont publiés qu'après validation par l'Office.
 
 const ORIGINS = ['https://lepoint2023-hue.github.io'];
+// commune : 'so' (Sainte-Ode, par défaut, messages sans champ) ou 'sh' (Saint-Hubert)
+const COMMUNES = { so: 'Sainte-Ode', sh: 'Saint-Hubert' };
+const comOf = m => (m && m.commune === 'sh') ? 'sh' : 'so';
 const MAX_TXT = 800, MAX_NOM = 60, MAX_LIEU = 40, MAX_PUBLIC = 600;
 
 function cors(req) {
@@ -43,11 +46,12 @@ const fmtMs = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600),
 async function notify(req, env, m) {
   if (!env.NTFY_TOPIC || !env.ADMIN_TOKEN) return;
   const base = new URL(req.url).origin, q = a => hmac(env, m.id + ':' + a).then(s => `${base}/quick?id=${m.id}&a=${a}&s=${s}`);
-  const title = m.type === 'record' ? `🏆 Chasseur de trésors : ${m.nom} (${fmtMs(m.ms)})` : m.type === 'histoire' ? `✍️ Histoire · ${m.lieuNom || m.lieu}` : `📖 Livre d'or : ${m.nom}`;
+  const pre = comOf(m) === 'sh' ? '[Saint-Hubert] ' : '';
+  const title = pre + (m.type === 'record' ? `🏆 Chasseur de trésors : ${m.nom} (${fmtMs(m.ms)})` : m.type === 'histoire' ? `✍️ Histoire · ${m.lieuNom || m.lieu}` : `📖 Livre d'or : ${m.nom}`);
   const body = (m.texte || '(sans message)') + (m.origine ? `\n— ${m.nom}, ${m.origine}` : `\n— ${m.nom}`);
   const hdr = { 'Content-Type': 'application/json' }; if (env.NTFY_TOKEN) hdr.Authorization = 'Bearer ' + env.NTFY_TOKEN;
   const payload = JSON.stringify({
-    topic: env.NTFY_TOPIC, title, message: body.slice(0, 900), tags: ['sainte-ode'], click: env.ADMIN_URL || ADMIN_URL_DEF,
+    topic: env.NTFY_TOPIC, title, message: body.slice(0, 900), tags: [comOf(m) === 'sh' ? 'saint-hubert' : 'sainte-ode'], click: env.ADMIN_URL || ADMIN_URL_DEF,
     actions: [
       { action: 'view', label: '✅ Publier', url: await q('approve'), clear: true },
       { action: 'view', label: '❌ Refuser', url: await q('reject'), clear: true },
@@ -71,7 +75,7 @@ async function quick(req, env, url) {
   const e = s => String(s || '').replace(/[<&>"]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;', '"': '&quot;' }[c]));
   if (!m) return page('<p>✔️ Ce message a déjà été traité.</p>');
   if (req.method !== 'POST') // confirmation (évite les publications par erreur)
-    return page(`<p style="font-size:15px;color:#5b6657">${m.type === 'record' ? '🏆 Chasse au trésor' : m.type === 'histoire' ? '✍️ Histoire · ' + e(m.lieuNom || m.lieu) : "📖 Livre d'or"}</p><blockquote style="margin:0 0 18px;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid #dde2d8">${e(m.texte) || '<i>(sans message)</i>'}<br><small>— ${e(m.nom)}${m.origine ? ', ' + e(m.origine) : ''}</small></blockquote><form method="post"><button style="font:600 19px system-ui;padding:14px 22px;border-radius:12px;border:0;color:#fff;background:${a === 'approve' ? '#2f5d2a' : '#8a1f1f'};width:100%">${a === 'approve' ? '✅ Publier ce message' : '❌ Refuser ce message'}</button></form>`);
+    return page(`<p style="font-size:15px;color:#5b6657">${COMMUNES[comOf(m)]} · ${m.type === 'record' ? '🏆 Chasse au trésor' : m.type === 'histoire' ? '✍️ Histoire · ' + e(m.lieuNom || m.lieu) : "📖 Livre d'or"}</p><blockquote style="margin:0 0 18px;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid #dde2d8">${e(m.texte) || '<i>(sans message)</i>'}<br><small>— ${e(m.nom)}${m.origine ? ', ' + e(m.origine) : ''}</small></blockquote><form method="post"><button style="font:600 19px system-ui;padding:14px 22px;border-radius:12px;border:0;color:#fff;background:${a === 'approve' ? '#2f5d2a' : '#8a1f1f'};width:100%">${a === 'approve' ? '✅ Publier ce message' : '❌ Refuser ce message'}</button></form>`);
   pend = pend.filter(x => x.id !== id);
   if (a === 'approve') { pub.unshift(m); pub = pub.slice(0, MAX_PUBLIC); }
   await putList(env, 'pending', pend); await putList(env, 'public', pub);
@@ -86,8 +90,8 @@ export default {
     // Messages publiés (lecture publique)
     if (req.method === 'GET' && p === '/messages') {
       const list = await getList(env, 'public');
-      const type = url.searchParams.get('type'), lieu = url.searchParams.get('lieu');
-      const out = list.filter(m => (!type || m.type === type) && (!lieu || m.lieu === lieu))
+      const type = url.searchParams.get('type'), lieu = url.searchParams.get('lieu'), com = url.searchParams.get('commune') === 'sh' ? 'sh' : 'so';
+      const out = list.filter(m => comOf(m) === com && (!type || m.type === type) && (!lieu || m.lieu === lieu))
         .map(({ id, type, lieu, nom, origine, texte, date, ms, onsite }) => ({ id, type, lieu, nom, origine, texte, date, ...(type === 'record' ? { ms, onsite } : {}) }));
       return json(req, out);
     }
@@ -117,7 +121,7 @@ export default {
       if (n >= 5) return json(req, { error: 'trop' }, 429);
       await env.SO3D.put(k, String(n + 1), { expirationTtl: 3700 });
       const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type, lieu, lieuNom, nom, origine, texte, ...(type === 'record' ? { ms, onsite } : {}),
-        lang: clean(b.lang, 5), date: new Date().toISOString().slice(0, 10) };
+        ...(b.commune === 'sh' ? { commune: 'sh' } : {}), lang: clean(b.lang, 5), date: new Date().toISOString().slice(0, 10) };
       const pend = await getList(env, 'pending');
       if (pend.length > 500) return json(req, { error: 'plein' }, 503);
       pend.push(m); await putList(env, 'pending', pend);
@@ -127,7 +131,7 @@ export default {
 
     // État de l'alerte téléphone (diagnostic, sans donnée privée)
     if (req.method === 'GET' && p === '/sante')
-      return json(req, { version: 4, alerte: !!env.NTFY_TOPIC, jeton: !!env.NTFY_TOKEN, dernierEnvoi: JSON.parse((await env.SO3D.get('ntfy:last')) || 'null') });
+      return json(req, { version: 5, alerte: !!env.NTFY_TOPIC, jeton: !!env.NTFY_TOKEN, dernierEnvoi: JSON.parse((await env.SO3D.get('ntfy:last')) || 'null') });
 
     // Publier / refuser depuis la notification du téléphone (lien signé, valable pour ce seul message)
     if (p === '/quick') return quick(req, env, url);

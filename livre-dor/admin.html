@@ -25,7 +25,7 @@ let U='',T='';try{U=localStorage.getItem('so3d-gb-url')||'https://so3d-livre-dor
 $('#url').value=U;$('#tok').value=T;
 async function api(path,body){const r=await fetch(U.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+T,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status===401?'Mot de passe incorrect':'Erreur '+r.status);return r.json();}
 const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),mm=Math.floor(s%3600/60),x=s%60;return (h?h+' h ':'')+String(mm).padStart(2,'0')+' min '+String(x).padStart(2,'0')+' s';};
-function row(m,pending){const where=m.type==='histoire'?'Histoire · '+esc(m.lieuNom||m.lieu):m.type==='record'?'🏆 Chasse au trésor · '+fmt(m.ms)+(m.onsite?' · 📍 sur place':' · en ligne'):'Livre d\'or';
+function row(m,pending){const where=(m.commune==='sh'?'<b style="color:#8a4b12">Saint-Hubert</b> · ':'<b>Sainte-Ode</b> · ')+m.type==='histoire'?'Histoire · '+esc(m.lieuNom||m.lieu):m.type==='record'?'🏆 Chasse au trésor · '+fmt(m.ms)+(m.onsite?' · 📍 sur place':' · en ligne'):'Livre d\'or';
   return `<div class="m" data-id="${m.id}"><div class="meta">${where} · ${esc(m.nom)}${m.origine?' ('+esc(m.origine)+')':''} · ${esc(m.date)}${m.lang?' · '+esc(m.lang):''}</div>`+
   (pending?`<textarea>${esc(m.texte)}</textarea><div class="acts"><button data-a="approve">✓ Publier</button><button class="no" data-a="reject">✕ Refuser</button></div>`:`<div>${esc(m.texte)}</div><div class="acts"><button class="lt" data-a="unpublish">Retirer</button></div>`)+'</div>';}
 async function load(){if(!U||!T){$('#st').textContent='Indique l\'adresse du Worker et le mot de passe.';return;}
