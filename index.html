@@ -180,7 +180,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261214l').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261215a').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
@@ -192,8 +192,8 @@ const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 
 let CAN=null;
-const FORP=fetch('forest.png?v=20261214l').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
-Promise.all([FORP,fetch('tillet.json?v=20261214l').then(r=>r.json()),fetch('lieux.json?v=20261214l').then(r=>r.json()),fetch('services.json?v=20261214l').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261214l').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+const FORP=fetch('forest.png?v=20261215a').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null);
+Promise.all([FORP,fetch('tillet.json?v=20261215a').then(r=>r.json()),fetch('lieux.json?v=20261215a').then(r=>r.json()),fetch('services.json?v=20261215a').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261215a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -272,6 +272,22 @@ function init(){
   scene=new THREE.Scene();scene.background=new THREE.Color(0xbcd3e6);scene.fog=new THREE.Fog(0xbcd3e6,5000,14000);
   camera=new THREE.PerspectiveCamera(45,1,0.3,30000);
   controls=new THREE.MapControls(camera,renderer.domElement);controls.zoomSpeed=1.2;controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.48;controls.minDistance=20;controls.maxDistance=11000;
+/* déplacement à un doigt / clic gauche : on « attrape » le sol sous le doigt (vitesse naturelle même carte inclinée), avec inertie */
+controls.enablePan=false;
+const GRAB={on:false,ptr:new Map(),p0:null,vel:new THREE.Vector3(),lt:0,ray:new THREE.Raycaster(),pl:new THREE.Plane(new THREE.Vector3(0,1,0),0),v2:new THREE.Vector2(),hit:new THREE.Vector3()};
+function grabHit(e){const r=renderer.domElement.getBoundingClientRect();GRAB.v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);GRAB.ray.setFromCamera(GRAB.v2,camera);
+  const d=GRAB.ray.ray.direction;if(d.y>-0.03){d.y=-0.03;d.normalize();}/* au-delà de l'horizon : on vise le loin, sans s'emballer */
+  GRAB.pl.constant=-controls.target.y;const p=GRAB.ray.ray.intersectPlane(GRAB.pl,GRAB.hit);if(!p)return null;const o=GRAB.ray.ray.origin,L=p.distanceTo(o),mx=Math.max(1500,camera.position.distanceTo(controls.target)*8);
+  if(L>mx)p.copy(o).addScaledVector(GRAB.ray.ray.direction,mx);return p.clone();}
+renderer.domElement.addEventListener('pointerdown',e=>{GRAB.ptr.set(e.pointerId,1);GRAB.vel.set(0,0,0);
+  if(GRAB.ptr.size===1&&mode==='air'&&(e.pointerType!=='mouse'||e.button===0)){GRAB.p0=grabHit(e);GRAB.on=!!GRAB.p0;GRAB.lt=performance.now();}else GRAB.on=false;});
+renderer.domElement.addEventListener('pointermove',e=>{if(!GRAB.on||GRAB.ptr.size!==1||mode!=='air')return;const p=grabHit(e);if(!p)return;const d=GRAB.p0.clone().sub(p);d.y=0;
+  const lim=Math.max(60,camera.position.distanceTo(controls.target)*1.5);if(d.length()>lim)d.setLength(lim);camera.position.add(d);controls.target.add(d);grabY();
+  const now=performance.now(),dt=Math.max(8,now-GRAB.lt)/1000;GRAB.vel.lerp(d.clone().divideScalar(dt),0.5);GRAB.lt=now;});
+const grabEnd=e=>{GRAB.ptr.delete(e.pointerId);if(GRAB.on&&performance.now()-GRAB.lt>90)GRAB.vel.set(0,0,0);GRAB.on=false;};
+['pointerup','pointercancel','pointerleave'].forEach(k=>renderer.domElement.addEventListener(k,grabEnd));
+function grabY(){const t=controls.target,dy=Y(t.x,-t.z)-t.y;t.y+=dy;camera.position.y+=dy;}
+window.grabStep=function(dt){if(GRAB.on||mode!=='air'||GRAB.vel.lengthSq()<0.5)return;const d=GRAB.vel.clone().multiplyScalar(dt);camera.position.add(d);controls.target.add(d);grabY();GRAB.vel.multiplyScalar(Math.pow(0.04,dt));}
   scene.add(new THREE.HemisphereLight(0xffffff,0x6b7a55,0.7));
   const sun=new THREE.DirectionalLight(0xfff1d6,0.95);sun.position.set(g.cx-4500,6000,-g.cy+3600);sun.castShadow=true;
   sun.shadow.mapSize.set(4096,4096);const sh=Math.max(g.W,g.H)/2+300;Object.assign(sun.shadow.camera,{left:-sh,right:sh,top:sh,bottom:-sh,near:10,far:12000});sun.shadow.bias=-0.0005;
@@ -285,7 +301,7 @@ function init(){
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();$('#load').remove();setMode('air');
-  fetch('ortho.jpg?v=20261214l').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  fetch('ortho.jpg?v=20261215a').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);adaptRes(dt);});
 }
@@ -1431,7 +1447,7 @@ function hdGeo(t){const g=G(),w=Math.min(1000,g.x0+g.W-t.x),h=Math.min(1000,g.y0
   const p=geo.attributes.position,uv=geo.attributes.uv;for(let q=0;q<p.count;q++){p.setY(q,Y(p.getX(q),-p.getZ(q)));uv.setXY(q,uv.getX(q)*w/1000,uv.getY(q)*h/1000);}
   geo.computeVertexNormals();return geo;}
 function hdLoad(key){const [i,j]=key.split('_').map(Number),g=G(),t={key,x:g.x0+i*1000,y:g.y0+j*1000};HD.set(key,t);hdBusy=true;
-  fetch('hd/'+key+'.jpg?v=20261214l').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
+  fetch('hd/'+key+'.jpg?v=20261215a').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,HDMOB?{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'}:{}))
   .then(im=>{hdBusy=false;if(HD.get(key)!==t){im.close&&im.close();return;}t.im=im;const S=HDMOB?1024:2048;t.cv=document.createElement('canvas');t.cv.width=t.cv.height=S;
     t.tex=new THREE.CanvasTexture(t.cv);t.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();hdOver(t);
     t.mesh=new THREE.Mesh(hdGeo(t),new THREE.MeshLambertMaterial({map:t.tex,polygonOffset:true,polygonOffsetFactor:-0.5,polygonOffsetUnits:-1}));t.mesh.receiveShadow=true;hdGrp.add(t.mesh);})
@@ -2187,7 +2203,7 @@ function frame(dt){
   if(mode!=='air')vehStep(dt);else{airKeys(dt);controls.update();const cp=camera.position,gy=Y(cp.x,-cp.z)+25;if(cp.y<gy){cp.y=gy;const t=controls.target,ty=Y(t.x,-t.z);if(t.y<ty)t.y=ty;camera.lookAt(t);}}
   stepCreatures(dt);stepSky(dt);updSvc(dt,mode==='air'?camera.position.distanceTo(controls.target):0);
   mmStep(dt);
-  hnStep(dt);bgmStep(dt);waterStep(dt);
+  hnStep(dt);bgmStep(dt);waterStep(dt);if(window.grabStep)window.grabStep(dt);
   /* la caméra reste au-dessus de l'eau du lac (on voit Ode sous la surface) */
   if(mode!=='air'&&LAKE.lv!=null){const c=camera.position,uv=lakeUV(c.x,-c.z);if((uv[0]/(LAKE.A+6))**2+(uv[1]/(LAKE.B+6))**2<1&&c.y<LAKE.lv+0.6)c.y=LAKE.lv+0.6;}
   renderer.render(scene,camera);
@@ -2232,8 +2248,8 @@ window.SO3D={get THREE(){return THREE},get scene(){return scene},get camera(){re
   musStart:()=>{musOn=true;$('#bMus').setAttribute('aria-pressed',true);musStart();},
   get gb(){try{return GB;}catch(e){return '';}},get me(){return PRES_ME;},
   ll2xy:(lat,lon)=>{const kx=111320*Math.cos(D.origin[0]*Math.PI/180);return [(lon-D.origin[1])*kx,(lat-D.origin[0])*110574];}};
-let PRES_ME=null,presLoad=null;function presOpen(show=true){if(window.PRES){if(show)PRES.open();return;}if(!presLoad)presLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='presence.js?v=20261214l';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).catch(()=>{presLoad=null;});presLoad&&presLoad.then(()=>show&&window.PRES&&PRES.open());}window.presOpen=presOpen;
-let huntLoad=null;function huntOpen(show=true){if(window.HUNT){if(show)HUNT.open();return;}if(!huntLoad){$('#bHunt').classList.add('busy');huntLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='chasse.js?v=20261214l';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).then(()=>{$('#bHunt').classList.remove('busy');}).catch(()=>{huntLoad=null;$('#bHunt').classList.remove('busy');});}
+let PRES_ME=null,presLoad=null;function presOpen(show=true){if(window.PRES){if(show)PRES.open();return;}if(!presLoad)presLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='presence.js?v=20261215a';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).catch(()=>{presLoad=null;});presLoad&&presLoad.then(()=>show&&window.PRES&&PRES.open());}window.presOpen=presOpen;
+let huntLoad=null;function huntOpen(show=true){if(window.HUNT){if(show)HUNT.open();return;}if(!huntLoad){$('#bHunt').classList.add('busy');huntLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='chasse.js?v=20261215a';s.onload=ok;s.onerror=ko;document.head.appendChild(s);}).then(()=>{$('#bHunt').classList.remove('busy');}).catch(()=>{huntLoad=null;$('#bHunt').classList.remove('busy');});}
   huntLoad&&huntLoad.then(()=>show&&window.HUNT&&HUNT.open());}
 function showPoi(o,act){
   clearSel();let src='';try{src=new URL(o.source).hostname.replace('www.','');}catch(e){}
