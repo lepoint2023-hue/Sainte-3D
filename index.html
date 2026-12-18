@@ -904,8 +904,8 @@ function makeTrees(){
   const fg=TSPEC.map((T,k)=>{const col=new THREE.Color([ '#2d4c30','#335a3b','#466b4a','#8da84f','#3e5c36','#557f35','#4a6b2a','#93b54c','#5f8a3a','#9ab55a','#2e7d32'][k]);
     let g;if(k<4){g=new THREE.ConeGeometry(1,0.9,6,1,true);g.translate(0,0.55,0);}else{g=new THREE.IcosahedronGeometry(1,0);g.scale(1,k===8?0.46:0.55,1);g.translate(0,k===4?0.8:0.6,0);}
     g=g.toNonIndexed();g.computeVertexNormals();const c=[];for(let i=0;i<g.attributes.position.count;i++)c.push(col.r,col.g,col.b);g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;});
-  TSPF=fg.map((g,k)=>{const m=new THREE.InstancedMesh(g,mat,1);m.count=0;m.userData={g,k,asp:TSPEC[k].asp,list:[],cap:1,far:1};m.receiveShadow=true;m.frustumCulled=false;treeC.add(m);return m;});
-  TSP=geos.map((g,k)=>{const m=new THREE.InstancedMesh(g,mat,1);m.count=0;m.userData={g,k,asp:TSPEC[k].asp,list:[],cap:1};m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;treeC.add(m);return m;});
+  TSPF=fg.map((g,k)=>{const m=new THREE.InstancedMesh(g,mat,1);m.count=0;m.userData={g,k,asp:TSPEC[k].asp,list:[],cap:1,far:1};m.setColorAt(0,new THREE.Color(1,1,1));m.receiveShadow=true;m.frustumCulled=false;treeC.add(m);return m;});
+  TSP=geos.map((g,k)=>{const m=new THREE.InstancedMesh(g,mat,1);m.count=0;m.userData={g,k,asp:TSPEC[k].asp,list:[],cap:1};m.setColorAt(0,new THREE.Color(1,1,1));m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;treeC.add(m);return m;});
 }
 function treeDensR(){return HDMOB?650:950;}
 function placeTrees(force){if(!TREES)return;const tg=controls?controls.target:{x:0,z:0};const cp=camera?camera.position:{x:0,y:0,z:0};
@@ -915,7 +915,7 @@ function placeTrees(force){if(!TREES)return;const tg=controls?controls.target:{x
   for(let i=0;i<T.n;i++){const dx=T.X[i]-cx,dy=T.Y[i]-cy,d2=dx*dx+dy*dy+h2;let den=1;if(d2>R02){den=R02/d2;if(den<fl)den=fl;if(T.RK[i]>=den*255)continue;}
     const tdx=T.X[i]-tx,tdy=T.Y[i]-ty,e=[T.X[i],T.Y[i],T.H[i],T.S[i],Math.min(2.4,Math.pow(den,-0.42)),T.RO[i]*0.0246,i];(d2<NR2||tdx*tdx+tdy*tdy<NR2*0.25?near:far)[T.S[i]].push(e);}
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),col=new THREE.Color(),up=new THREE.Vector3(0,1,0);const all=[];
-  const fill=(arr,lists,shadow)=>arr.forEach((m,k)=>{let L=lists[k];if(L.length>m.userData.cap){const cap=Math.ceil(L.length*1.4),nm=new THREE.InstancedMesh(m.userData.g,m.material,cap);nm.userData=Object.assign({},m.userData,{cap});nm.castShadow=shadow;nm.receiveShadow=true;nm.frustumCulled=false;nm.visible=m.visible;treeC.remove(m);m.dispose&&m.dispose();treeC.add(nm);arr[k]=m=nm;}
+  const fill=(arr,lists,shadow)=>arr.forEach((m,k)=>{let L=lists[k];if(L.length>m.userData.cap){const cap=Math.ceil(L.length*1.4),nm=new THREE.InstancedMesh(m.userData.g,m.material,cap);nm.userData=Object.assign({},m.userData,{cap});nm.setColorAt(0,new THREE.Color(1,1,1));nm.castShadow=shadow;nm.receiveShadow=true;nm.frustumCulled=false;nm.visible=m.visible;treeC.remove(m);m.dispose&&m.dispose();treeC.add(nm);arr[k]=m=nm;}
     const a=TSPEC[k].asp;L.forEach((t,i)=>{p.set(t[0],Y(t[0],t[1])-0.3,-t[1]);q.setFromAxisAngle(up,t[5]);const hh=t[2]*t[4];s.set(hh*a,hh,hh*a);m4.compose(p,q,s);m.setMatrixAt(i,m4);
       const u=TH32(t[6],77),v=0.84+u*0.3;col.setRGB(v*(0.96+TH32(t[6],78)*0.08),v,v*(0.94+TH32(t[6],79)*0.08));m.setColorAt(i,col);all.push(t);});
     m.count=L.length;m.userData.list=L;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;});
