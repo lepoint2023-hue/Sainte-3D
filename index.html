@@ -2618,10 +2618,14 @@ function buildWater(){if(waterGrp){scene.remove(waterGrp);waterGrp.traverse(m=>{
   if(bS.pos.length){const m=meshFrom(bS,mk(0x3d8fe8,0.75));m.renderOrder=9;waterGrp.add(m);}
   /* un nom tous les ~700 m le long de chaque cours d'eau */
   for(const [nm,segs] of names){for(const [L,a] of segs){const n=Math.max(1,Math.round(L/700));let acc=0,next=L/(n+1),k=0;
-      for(let i=2;i<a.length&&k<n;i+=2){const d=Math.hypot(a[i]-a[i-2],a[i+1]-a[i-1]);acc+=d;if(acc>=next){next+=L/(n+1);const nmK=nm.toLowerCase().replace(/^l'/,'');if(WL.some(l=>l.k===nmK&&Math.hypot(l.x-a[i],l.y-a[i+1])<650))continue;const el=document.createElement('div');el.className='wlab';el.textContent=nm;document.body.appendChild(el);WL.push({x:a[i],y:a[i+1],el,k:nmK,big:/Ourthe|Laval/.test(nm)});k++;}}}}}
+      for(let i=2;i<a.length&&k<n;i+=2){const d=Math.hypot(a[i]-a[i-2],a[i+1]-a[i-1]);acc+=d;if(acc>=next){next+=L/(n+1);const nmK=/^(La )?(L' ?Homme|Lhomme|Lomme)$/i.test(nm)?'lomme':nm.toLowerCase().replace(/^l'/,'');if(WL.some(l=>l.k===nmK&&Math.hypot(l.x-a[i],l.y-a[i+1])<650))continue;const el=document.createElement('div');el.className='wlab';el.textContent=/^(La )?(L' ?Homme|Lhomme|Lomme)$/i.test(nm)?'La Lomme':nm;document.body.appendChild(el);WL.push({x:a[i],y:a[i+1],el,k:nmK,big:/Ourthe|Laval/.test(nm)});k++;}}}}}
 function waterStep(dt){if(!waterOn)return;if(mode!==wMode&&(mode==='air')!==(wMode==='air'))buildWater();if((wT+=dt)<0.1)return;wT=0;const w=innerWidth,h=innerHeight,cd=mode==='air'?camera.position.distanceTo(controls.target):300;
-  for(const l of WL){if(!l.big&&cd>4500){l.el.style.display='none';continue;}v3.set(l.x,Y(l.x,l.y)+3,-l.y);v3.project(camera);if(v3.z>1||Math.abs(v3.x)>1||Math.abs(v3.y)>1){l.el.style.display='none';continue;}
-    l.el.style.display='block';l.el.style.left=((v3.x+1)/2*w)+'px';l.el.style.top=((1-v3.y)/2*h)+'px';}}
+  const gap=mode==='air'&&cd>900?Math.min(520,180+cd*0.09):0,shown=[],cp=camera.position;
+  for(const l of WL){if(!l.big&&cd>4500){l.el.style.display='none';continue;}
+    if(gap&&Math.hypot(l.x-cp.x,l.y+cp.z)>cd*2.2){l.el.style.display='none';continue;}
+    v3.set(l.x,Y(l.x,l.y)+3,-l.y);v3.project(camera);if(v3.z>1||Math.abs(v3.x)>1||Math.abs(v3.y)>1){l.el.style.display='none';continue;}
+    const sx=(v3.x+1)/2*w,sy=(1-v3.y)/2*h;if(gap&&shown.some(s=>s.k===l.k&&Math.hypot(s.x-sx,s.y-sy)<gap)){l.el.style.display='none';continue;}shown.push({k:l.k,x:sx,y:sy});
+    l.el.style.display='block';l.el.style.left=sx+'px';l.el.style.top=sy+'px';}}
 }
 
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('input,textarea,a,[contenteditable],#info p'))return;e.preventDefault();},{capture:true});
