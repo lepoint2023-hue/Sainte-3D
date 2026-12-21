@@ -2113,7 +2113,7 @@ function tourStart(id,v){const c=TOURS.find(c=>c.id===id);if(!c)return;if(ride||
   let x,y;if(mode==='air'){const t=controls.target;x=t.x;y=-t.z;}else{x=veh.x;y=veh.y;}
   const all=c.ids.map(tourGet).filter(Boolean),stops=c.ordered?all:tourOrder(all,x,y);
   {const o=stops[0];if(v!=='air'){const d=Math.hypot(o.x-x,o.y-y)||1,k=Math.min(1,(GROUND.includes(v)?45:140)/d);let px=o.x+(x-o.x)*k,py=o.y+(y-o.y)*k;if(GROUND.includes(v))[px,py]=snapRoad(px,py,120);{const rv=(v==='balloon'||v==='fly'||v==='car')?-1:1;setMode(v,[px,py,Math.atan2(-(o.x-px)*rv,(o.y-py)*rv)]);}if(v==='balloon')veh.h=Y(veh.x,veh.y)+140;}
-   else{if(mode!=='air')setMode('air');const t0=controls.target,dv=camera.position.clone().sub(t0),z=Y(o.x,o.y);controls.target.set(o.x,z,-o.y);if(dv.length()>900)dv.setLength(900);camera.position.set(o.x+dv.x,z+Math.max(dv.y,250),-o.y+dv.z);controls.update();}}
+   else{if(mode!=='air')setMode('air');if(c.intro){const O=overview();controls.target.copy(O.tgt);camera.position.copy(O.pos);controls.update();}else{const t0=controls.target,dv=camera.position.clone().sub(t0),z=Y(o.x,o.y);controls.target.set(o.x,z,-o.y);if(dv.length()>900)dv.setLength(900);camera.position.set(o.x+dv.x,z+Math.max(dv.y,250),-o.y+dv.z);controls.update();}}}
   tour={c,stops,i:0,v,ph:'go',t:0,pause:false,voice:tour?tour.voice:true,spoken:false};document.body.classList.add('touring');
   $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico;$('#tourBar').title=t(c.nom);tourStep();if(c.intro){const T=tour;T.introBusy=true;card(`<span class="tag">${c.ico}</span><h2>${esc(t(c.nom))}</h2><p>${esc(t(c.intro))}</p>`);tourSay(t(c.intro),()=>{if(tour!==T)return;T.introBusy=false;if(T.waitIntro){T.waitIntro=false;tourArrive();}});}}
 const FRU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],FRD={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante',7:'septante',8:'quatre-vingt',9:'nonante'};
@@ -2139,11 +2139,15 @@ const FOC={small:{air:55,st:[40,60],h:[22,38],g:10,ring:6},mid:{air:170,st:[80,1
 function tourFoc(o){if(o._foc)return FOC[o._foc];let k=FOCUS_ID[o.id];if(!k){const ty=o.type||o.tag||'';if(/patrimoine|mémoire|monument/i.test(ty)){let bd=1e9;for(const b of D.b){const a=b[0];if(Math.abs(a[0]-o.x)>80||Math.abs(a[1]-o.y)>80)continue;let cx=0,cy=0,n=a.length/2;for(let q=0;q<a.length;q+=2){cx+=a[q];cy+=a[q+1];}const d=Math.hypot(cx/n-o.x,cy/n-o.y);if(d<bd)bd=d;}k=bd>12?'small':'mid';}else k='wide';}o._foc=k;return FOC[k];}
 let focRing=null;function focShow(o){const F=tourFoc(o);if(!F.ring){if(focRing)focRing.visible=false;return;}if(!focRing){focRing=new THREE.Mesh(new THREE.RingGeometry(0.82,1,48),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide}));focRing.rotation.x=-Math.PI/2;focRing.renderOrder=25;scene.add(focRing);}focRing.scale.set(F.ring,F.ring,1);focRing.position.set(o.x,Y(o.x,o.y)+0.4,-o.y);focRing.visible=true;}
 function focHide(){if(focRing)focRing.visible=false;}
+let OVV=null;function overview(){if(OVV)return OVV;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const a=D.commune;if(a)for(let k=0;k<a.length;k+=2){x0=Math.min(x0,a[k]);x1=Math.max(x1,a[k]);y0=Math.min(y0,a[k+1]);y1=Math.max(y1,a[k+1]);}else{const g=G();x0=g.x0;x1=g.x0+g.W;y0=g.y0;y1=g.y0+g.H;}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,S=Math.max(x1-x0,y1-y0),z=Y(cx,cy);return OVV={tgt:new THREE.Vector3(cx,z,-cy),pos:new THREE.Vector3(cx,z+S*0.58,-(cy-S*0.5))};}
+function overviewStep(){if(!tour)return;if(tour.introBusy){const O=overview();if(!tour._fog){tour._fog=[scene.fog.near,scene.fog.far];scene.fog.near=7000;scene.fog.far=26000;}if(mode!=='air'){camera.position.copy(O.pos);camera.lookAt(O.tgt);}}
+  else if(tour._fog){scene.fog.near=tour._fog[0];scene.fog.far=tour._fog[1];tour._fog=null;}}
 function tourArrive(){if(tour.introBusy){tour.ph='wait';tour.waitIntro=true;return;}const o=tour.stops[tour.i];tour.ph='stop';tour.t=0;focShow(o);if(o.v){card(`${photoHTML(o.id)}<span class="tag">${esc(o.tag)}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>`);gbAttach(o.id,o.nom);}else showPoi(o,false);if(tour.v==='air'&&!tour.c.sober){controls.autoRotate=true;controls.autoRotateSpeed=0.6;}
   const txt=t(o.nom)+'. '+t(o.texte||'');tour.need=Math.max(10,txt.length/14);
   tour.spoken=!(tour.voice&&'speechSynthesis' in window);const T=tour,I=tour.i;tourSay(txt,()=>{if(tour===T&&T.i===I)T.spoken=true;});}
 function tourNext(){if(!tour)return;if(tour.i+1>=tour.stops.length){tourStop(true);return;}tour.i++;tourStep();}
-function tourStop(done){if(!tour)return;tour=null;focHide();controls.autoRotate=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());document.body.classList.remove('touring');$('#tourBar').style.display='none';
+function tourStop(done){if(!tour)return;if(tour._fog){scene.fog.near=tour._fog[0];scene.fog.far=tour._fog[1];}tour=null;focHide();controls.autoRotate=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());document.body.classList.remove('touring');$('#tourBar').style.display='none';
   if(done){card(`<span class="tag">✨</span><h2>Fin du circuit</h2><p>Merci d'avoir suivi la découverte ! Tu peux reprendre la main ou choisir un autre circuit.</p><div class="acts"><button class="btn" id="gbEnd">📖 Laisser un mot dans le livre d'or</button></div>`);$('#gbEnd').onclick=gbOpen;}}
 /* pilote automatique pour la montgolfière et la soucoupe */
 function tourGround(dt){const o=tour.stops[tour.i],rev=mode==='car'?-1:1;tour.t+=dt;
@@ -2164,7 +2168,7 @@ function tourPilot(dt){if(!tour||tour.v==='air'||tour.pause)return null;if(GROUN
   const yw=Math.atan2(dx,-dy);let df=yw-veh.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));
   if(tour.t>tour.need&&tour.spoken||tour.t>tour.need*1.8+6)tourNext();
   const want=Y(o.x,o.y)+F.h[bi];return {f:d<stand-40?-0.2:0,turn:Math.max(-1,Math.min(1,df*2)),up:Math.max(-1,Math.min(1,(want-veh.h)/30)),vmax:20};}
-function tourAirTick(dt){if(!tour||tour.v!=='air'||tour.pause)return;if(tour.ph==='go'){const a=tour.air;if(!a)return;a.s=Math.min(1,a.s+dt/a.dur*(keys.ShiftLeft||keys.ShiftRight?2.5:1));const e=a.s<.5?2*a.s*a.s:1-((-2*a.s+2)**2)/2;
+function tourAirTick(dt){overviewStep();if(!tour||tour.v!=='air'||tour.pause)return;if(tour.ph==='go'){const a=tour.air;if(!a||tour.introBusy)return;a.s=Math.min(1,a.s+dt/a.dur*(keys.ShiftLeft||keys.ShiftRight?2.5:1));const e=a.s<.5?2*a.s*a.s:1-((-2*a.s+2)**2)/2;
     controls.target.lerpVectors(a.t0,a.t1,e);const L=a.l0+(tourFoc(tour.stops[tour.i]).air-a.l0)*e+Math.sin(Math.PI*e)*Math.min(1800,a.t0.distanceTo(a.t1)*0.5);camera.position.copy(controls.target).addScaledVector(a.dir,L);camera.lookAt(controls.target);if(a.s>=1){tour.air=null;tourArrive();}return;}
   if(tour.ph!=='stop')return;tour.t+=dt;if(tour.t>tour.need&&tour.spoken||tour.t>tour.need*1.8+6)tourNext();}
 
@@ -2242,6 +2246,7 @@ function frame(dt){
   hnStep(dt);bgmStep(dt);waterStep(dt);if(window.grabStep)window.grabStep(dt);
   /* la caméra reste au-dessus de l'eau du lac (on voit Ode sous la surface) */
   if(mode!=='air'&&LAKE.lv!=null){const c=camera.position,uv=lakeUV(c.x,-c.z);if((uv[0]/(LAKE.A+6))**2+(uv[1]/(LAKE.B+6))**2<1&&c.y<LAKE.lv+0.6)c.y=LAKE.lv+0.6;}
+  if(tour&&(tour.introBusy||tour._fog)&&mode!=='air')overviewStep();
   renderer.render(scene,camera);
   const w=innerWidth,h=innerHeight,cd=mode==='air'?camera.position.distanceTo(controls.target):0;
   const proj=(x,y,dz)=>{v3.set(x,Y(x,y)+dz,-y);const d=camera.position.distanceTo(v3);v3.project(camera);return [d,v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,(v3.x+1)/2*w,(1-v3.y)/2*h];};
