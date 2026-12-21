@@ -2097,9 +2097,9 @@ function frNum(n){if(n<20)return FRU[n];if(n<100){const d=Math.floor(n/10),u=n%1
   if(n<1e6){const k=Math.floor(n/1000),r=n%1000;const w=k===1?'mille':frNum(k)+' mille';return r?w+' '+frNum(r):w;}return String(n);}
 function frOrd(n){if(n===1)return 'premier';let w=frNum(n);if(/cinq$/.test(w))return w+'uième';if(/neuf$/.test(w))return w.slice(0,-1)+'vième';if(/e$/.test(w))w=w.slice(0,-1);if(/s$/.test(w)&&/cents$|vingts$/.test(w))w=w.slice(0,-1);return w+'ième';}
 function romanN(r){const V={I:1,V:5,X:10,L:50,C:100};let n=0;for(let i=0;i<r.length;i++){const a=V[r[i]],b=V[r[i+1]]||0;n+=a<b?-a:a;}return n;}
-function frSpeak(x){return x.replace(/\b([IVXLC]{1,6})(e|ème)\b/g,(m,r)=>frOrd(romanN(r))).replace(/\b(\d+)(er|ère)\b/g,(m,a)=>a==='1'?(m.endsWith('ère')?'première':'premier'):frOrd(+a))
+function frSpeak(x){return x.replace(/\b(\d{1,4})\s*[-–]\s*(\d{1,4})\b/g,'$1 à $2').replace(/\b([IVXLC]{2,6}|[IVX])(e|ème)\b/g,(m,r)=>frOrd(romanN(r))).replace(/\b(\d+)(er|ère)\b/g,(m,a)=>a==='1'?(m.endsWith('ère')?'première':'premier'):frOrd(+a))
   .replace(/\b(\d+)(e|ème|st|nd|rd|th)\b/g,(m,a)=>frOrd(+a)).replace(/(\d+),(\d+)/g,(m,a,b)=>frNum(+a)+' virgule '+frNum(+b)).replace(/(\d+)\s?h\b/g,(m,a)=>frNum(+a)+' heures')
-  .replace(/\b(\d{2,4})(?=[\s.,;:)]|$)/g,(m,a)=>/^0/.test(a)?(/^0+$/.test(a)?a.split('').map(()=>'zéro').join(' '):'zéro '+frNum(+a.replace(/^0+/,''))):frNum(+a)).replace(/\b(\d)\b/g,(m,a)=>FRU[+a]).replace(/€/g,' euros').replace(/m³/g,' mètres cubes').replace(/\bDr\b/g,'docteur').replace(/\bn°\s?/g,'numéro ');}
+  .replace(/\b(\d{2,4})(?=[\s.,;:)]|$)/g,(m,a)=>/^0/.test(a)?(/^0+$/.test(a)?a.split('').map(()=>'zéro').join(' '):'zéro '+frNum(+a.replace(/^0+/,''))):frNum(+a)).replace(/\b(\d)\b/g,(m,a)=>FRU[+a]).replace(/€/g,' euros').replace(/m³/g,' mètres cubes').replace(/\bDr\b/g,'docteur').replace(/\bn°\s?/g,'numéro ').replace(/\bkm\b/g,'kilomètres');}
 const VOXH=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};let VOXSET=null,voxA=null;
 let VOXIDX={};fetch('voix/index.json?v=20261221a').then(r=>r.ok?r.json():{}).then(a=>{VOXIDX=Array.isArray(a)?{fr:a}:a;for(const k in VOXIDX)VOXIDX[k]=new Set(VOXIDX[k]);VOXSET=true;}).catch(()=>{});
 function voxStop(){if(voxA){const a=voxA;voxA=null;a.onended=a.onerror=null;a.pause();}}
