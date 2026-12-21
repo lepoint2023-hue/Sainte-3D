@@ -2084,13 +2084,13 @@ let tour=null;
 function tourPanel(){return `<h2>✨ Découverte guidée</h2><p class="prat">Choisis un circuit : on te conduit d'étape en étape et la fiche de chaque lieu s'affiche${'speechSynthesis' in window?' et peut être lue à voix haute':''}. Tu peux mettre en pause, passer une étape ou arrêter quand tu veux, et changer de moyen de transport en route avec « Se déplacer ».</p>`+
   TOURS.map(c=>{const n=c.ids.filter(tourGet).length;return `<div class="tc"><h3>${c.ico} ${esc(c.nom)}</h3><p>${esc(c.txt)}</p><p>${n} étapes</p><div class="acts"><button class="btn go1" data-tour="${c.id}" data-v="balloon">🎈 En montgolfière</button><button class="btn" data-tour="${c.id}" data-v="fly">🛸 En soucoupe</button><button class="btn" data-tour="${c.id}" data-v="air">✈️ Vue d'avion</button><button class="btn" data-tour="${c.id}" data-v="walk">🚶 À pied</button></div></div>`;}).join('');}
 function tourOrder(list,x,y){const out=[],rest=list.slice();while(rest.length){let b=0,bd=1e18;rest.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});const o=rest.splice(b,1)[0];out.push(o);x=o.x;y=o.y;}return out;}
-function tourStart(id,v){const c=TOURS.find(c=>c.id===id);if(!c)return;if(ride||chute)return;stopGuide&&guide&&stopGuide();
+function tourStart(id,v){const c=TOURS.find(c=>c.id===id);if(!c)return;if(ride||chute)return;stopGuide&&guide&&stopGuide();if(tour)tourStop(false);voxStop();try{speechSynthesis.cancel();}catch(e){}
   let x,y;if(mode==='air'){const t=controls.target;x=t.x;y=-t.z;}else{x=veh.x;y=veh.y;}
   const all=c.ids.map(tourGet).filter(Boolean),stops=c.ordered?all:tourOrder(all,x,y);
-  if(v!=='air'&&mode!==v){const o=stops[0],d=Math.hypot(o.x-x,o.y-y)||1,k=Math.min(1,(GROUND.includes(v)?250:600)/d);let px=o.x+(x-o.x)*k,py=o.y+(y-o.y)*k;if(GROUND.includes(v))[px,py]=snapRoad(px,py,300);setMode(v,[px,py,0]);if(v==='balloon')veh.h=Y(veh.x,veh.y)+140;}
-  if(v==='air'&&mode!=='air')setMode('air');
+  {const o=stops[0];if(v!=='air'){const d=Math.hypot(o.x-x,o.y-y)||1,k=Math.min(1,(GROUND.includes(v)?45:140)/d);let px=o.x+(x-o.x)*k,py=o.y+(y-o.y)*k;if(GROUND.includes(v))[px,py]=snapRoad(px,py,120);{const rv=(v==='balloon'||v==='fly'||v==='car')?-1:1;setMode(v,[px,py,Math.atan2(-(o.x-px)*rv,(o.y-py)*rv)]);}if(v==='balloon')veh.h=Y(veh.x,veh.y)+140;}
+   else{if(mode!=='air')setMode('air');const t0=controls.target,dv=camera.position.clone().sub(t0),z=Y(o.x,o.y);controls.target.set(o.x,z,-o.y);if(dv.length()>900)dv.setLength(900);camera.position.set(o.x+dv.x,z+Math.max(dv.y,250),-o.y+dv.z);controls.update();}}
   tour={c,stops,i:0,v,ph:'go',t:0,pause:false,voice:tour?tour.voice:true,spoken:false};document.body.classList.add('touring');
-  $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico;$('#tourBar').title=t(c.nom);tourStep();if(c.intro)tourSay(t(c.intro));}
+  $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico;$('#tourBar').title=t(c.nom);tourStep();if(c.intro){const T=tour;T.introBusy=true;card(`<span class="tag">${c.ico}</span><h2>${esc(t(c.nom))}</h2><p>${esc(t(c.intro))}</p>`);tourSay(t(c.intro),()=>{if(tour!==T)return;T.introBusy=false;if(T.waitIntro){T.waitIntro=false;tourArrive();}});}}
 const FRU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],FRD={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante',7:'septante',8:'quatre-vingt',9:'nonante'};
 function frNum(n){if(n<20)return FRU[n];if(n<100){const d=Math.floor(n/10),u=n%10;let w=FRD[d];if(d===8&&u===0)return 'quatre-vingts';if(u===0)return w;return w+(u===1&&d!==8?' et un':'-'+FRU[u]);}
   if(n<1000){const c=Math.floor(n/100),r=n%100;let w=c===1?'cent':FRU[c]+' cent';if(r===0)return c>1?w+'s':w;return w+' '+frNum(r);}
@@ -2105,13 +2105,13 @@ let VOXIDX={};fetch('voix/index.json?v=20261221a').then(r=>r.ok?r.json():{}).the
 function voxStop(){if(voxA){const a=voxA;voxA=null;a.onended=a.onerror=null;a.pause();}}
 function voxPlay(txt,end,rate){const S=VOXSET&&VOXIDX[LANG];if(!S||!txt)return false;const k=VOXH(LANG==='fr'?frSpeak(txt):txt);if(!S.has(k))return false;voxStop();try{speechSynthesis.cancel();}catch(e){}const a=new Audio('voix/'+(LANG==='fr'?'':LANG+'/')+k+'.mp3');voxA=a;if(rate)a.playbackRate=rate;const fin=()=>{if(voxA===a)voxA=null;a.onended=a.onerror=null;end&&end();};a.onended=fin;a.onerror=fin;a.play().catch(fin);return true;}
 function tourSay(txt,end){if(tour&&tour.voice&&voxPlay(txt,end))return;if(!tour||!tour.voice||!('speechSynthesis' in window)){end&&end();return;}if(LANG==='fr')txt=frSpeak(txt);const u=new SpeechSynthesisUtterance(txt);u.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE'}[LANG];const vl=LANG==='fr'?/fr[-_]BE|fr[-_]FR/i:new RegExp('^'+LANG,'i'),vs=speechSynthesis.getVoices();u.voice=vs.find(v=>vl.test(v.lang)&&/Google|Natural|Online|Neural/i.test(v.name))||vs.find(v=>vl.test(v.lang))||null;if(end){u.onend=end;u.onerror=end;}speechSynthesis.speak(u);}
-function tourStep(){const o=tour.stops[tour.i];tour.ph='go';tour.t=0;tour.spoken=false;tour.path=null;tour.stuck=0;$('#info').style.display='none';if(tour.i>0)(voxStop(),speechSynthesis&&speechSynthesis.cancel());
+function tourStep(){const o=tour.stops[tour.i];tour.ph='go';tour.t=0;tour.spoken=false;tour.path=null;tour.stuck=0;$('#info').style.display='none';if(tour.i>0){tour.introBusy=false;tour.waitIntro=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());}
   $('#tourS').textContent=`${tour.i+1}/${tour.stops.length}`;
   if(tour.v==='air'){controls.autoRotate=false;const t0=controls.target.clone(),c0=camera.position.clone(),t1=new THREE.Vector3(o.x,Y(o.x,o.y),-o.y),dir=c0.clone().sub(t0);const l0=dir.length();dir.normalize();if(dir.y<0.5){dir.y=0.5;dir.normalize();}
-    tour.air={t0,t1,dir,l0,s:0,dur:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
-function tourArrive(){const o=tour.stops[tour.i];tour.ph='stop';tour.t=0;if(o.v){card(`${photoHTML(o.id)}<span class="tag">${esc(o.tag)}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>`);gbAttach(o.id,o.nom);}else showPoi(o,false);if(tour.v==='air'&&!tour.c.sober){controls.autoRotate=true;controls.autoRotateSpeed=0.6;}
+    tour.air={t0,t1,dir,l0,s:0,dur:t0.distanceTo(t1)<60?1.2:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
+function tourArrive(){if(tour.introBusy){tour.ph='wait';tour.waitIntro=true;return;}const o=tour.stops[tour.i];tour.ph='stop';tour.t=0;if(o.v){card(`${photoHTML(o.id)}<span class="tag">${esc(o.tag)}</span><h2>${esc(o.nom)}</h2><p>${esc(o.texte)}</p>`);gbAttach(o.id,o.nom);}else showPoi(o,false);if(tour.v==='air'&&!tour.c.sober){controls.autoRotate=true;controls.autoRotateSpeed=0.6;}
   const txt=t(o.nom)+'. '+t(o.texte||'');tour.need=Math.max(10,txt.length/14);
-  tour.spoken=!(tour.voice&&'speechSynthesis' in window);tourSay(txt,()=>{if(tour)tour.spoken=true;});}
+  tour.spoken=!(tour.voice&&'speechSynthesis' in window);const T=tour,I=tour.i;tourSay(txt,()=>{if(tour===T&&T.i===I)T.spoken=true;});}
 function tourNext(){if(!tour)return;if(tour.i+1>=tour.stops.length){tourStop(true);return;}tour.i++;tourStep();}
 function tourStop(done){if(!tour)return;tour=null;controls.autoRotate=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());document.body.classList.remove('touring');$('#tourBar').style.display='none';
   if(done){card(`<span class="tag">✨</span><h2>Fin du circuit</h2><p>Merci d'avoir suivi la découverte ! Tu peux reprendre la main ou choisir un autre circuit.</p><div class="acts"><button class="btn" id="gbEnd">📖 Laisser un mot dans le livre d'or</button></div>`);$('#gbEnd').onclick=gbOpen;}}
@@ -2550,7 +2550,7 @@ function mmStep(dt){const cv=$('#mm');if(!cv)return;if((mmT+=dt)<0.2)return;mmT=
   if(stops.length){c.setLineDash([10,9]);line(stops.map(o=>[o.x,o.y]),'rgba(255,255,255,.75)',4);c.setLineDash([]);
     stops.forEach((o,k)=>{c.beginPath();c.arc(X(o.x),Yp(o.y),k===tour.i?11:8,0,7);c.fillStyle=k<tour.i?'#fc5200':k===tour.i?'#ffd23f':'#fff';c.fill();c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=2.5;c.stroke();});}
   /* ma position */const mx=Math.max(14,Math.min(W-14,X(px))),my=Math.max(14,Math.min(W-14,Yp(py)));
-  c.save();c.translate(mx,my);if(mode!=='air')c.rotate(Math.atan2(-Math.sin(veh.yaw),Math.cos(veh.yaw)));
+  c.save();c.translate(mx,my);if(mode!=='air'){const rv=(mode==='balloon'||mode==='fly'||mode==='car')?-1:1;c.rotate(Math.atan2(-Math.sin(veh.yaw)*rv,Math.cos(veh.yaw)*rv));}
   c.beginPath();c.arc(0,0,14,0,7);c.fillStyle='rgba(26,115,232,.3)';c.fill();
   if(mode!=='air'){c.beginPath();c.moveTo(0,-15);c.lineTo(9,9);c.lineTo(0,4);c.lineTo(-9,9);c.closePath();}else{c.beginPath();c.arc(0,0,8,0,7);}
   c.fillStyle='#1a73e8';c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();c.restore();
