@@ -17,7 +17,8 @@
   "y": 155,
   "texte": "La paroisse de Tillet remonte au moins au IXe siècle, sous le patronage de saint Ouen. Détruite lors de la bataille des Ardennes, l'église a été reconstruite en 1953 ; on la reconnaît à son clocher séparé de la nef. Elle conserve de précieux fonts baptismaux romans, taillés dans l'arkose de Vielsalm. C'est la seule église de la commune à sonner tous les matins entre 6 h et 7 h, plus de 80 coups : un spectacle sonore à apprécier avec un bon café.",
   "pratique": "Entrée gratuite, parking sur place. Horaires : office du tourisme de Sainte-Ode.",
-  "source": "https://www.info-lux.com/?p=1590057"
+  "source": "https://www.info-lux.com/?p=1590057",
+  "plus": "L'ancienne église, gravement endommagée pendant l'offensive des Ardennes, a été démolie en 1945. La nouvelle a été construite en 1953 sur les plans de Victor Sarlet, architecte de Marloie. Elle a gardé une cloche de bronze de 1861, ornée des douze apôtres et pesant 652 kg, qui avait été descendue à la fin de la guerre pour être envoyée en Allemagne.\n\nUne plaque sur le clocher rappelle le sergent américain Curtis Shoup (346th Infantry, 87th Infantry Division), tué près de Tillet le 7 janvier 1945 et décoré à titre posthume de la Medal of Honor.\n\nPourquoi le clocher est-il séparé de l'église ? Les sources consultées ne le disent pas : la question reste ouverte. Si vous connaissez la réponse, le Syndicat d'Initiative aimerait l'entendre."
  },
  {
   "id": "gayet",
@@ -145,7 +146,8 @@
   "y": 2127,
   "texte": "Selon la tradition, l'église a été bâtie à l'emplacement d'un temple païen du IIIe siècle. Au-dessus de la porte, une pierre porte l'inscription « Curia Arduen… » : à l'époque romaine, Amberloup aurait abrité un poste où des fonctionnaires impériaux géraient la forêt d'Ardenne.",
   "pratique": "Rue de la Vallée de l'Ourthe, Amberloup. Curiosité locale n° 1 de la carte de promenades.",
-  "source": "https://openchurches.pcc40.test.voxteneo.com/en/node/14369"
+  "source": "https://openchurches.pcc40.test.voxteneo.com/en/node/14369",
+  "plus": "L'église actuelle date de 1734 et a été remaniée en 1828. En 1823, on découvre sous le maître-autel un autel romain à quatre faces sculptées de divinités, Mercure, Hercule, Minerve et Diane selon l'interprétation ancienne ; il est aujourd'hui conservé au musée de la Ville de Luxembourg.\n\nLa pierre « Curia Arduenn… » est répertoriée dans le grand recueil des inscriptions latines (CIL XIII, 3631). On y a d'abord vu un domaine impérial chargé de la forêt ; une étude plus récente de Christoph B. Rüger y voit plutôt une confrérie d'hommes réunie autour du culte d'un ancêtre mythique."
  },
  {
   "id": "commune",
@@ -185,7 +187,8 @@
   "x": -1315,
   "y": 4809,
   "texte": "L'église de Lavacherie a été bâtie en 1836 à l'emplacement d'une ancienne chapelle. De style néogothique, elle est enduite et précédée d'une tour d'entrée. On y vient pour ses vitraux et son chemin de croix, repris parmi les curiosités locales de la carte de promenades (n° 7).",
-  "source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/"
+  "source": "https://www.parismatch.be/lifestyle/voyages/2020/02/29/sainte-ode-patrimoine-ardennais-et-terroir-de-caractere-NN7CEGQ2NBDR5BRICWLDI5VAJQ/",
+  "plus": "Les vitraux ont été renouvelés en 1960 d'après les dessins du peintre-verrier Louis-Marie Londot (1924-2010). Le chemin de croix est l'œuvre de Christian Leroy."
  },
  {
   "id": "monument",
@@ -217,7 +220,8 @@
   "lien": {
    "t": "▶ Vidéo : la source qui guérit les yeux (L'Avenir)",
    "u": "https://www.dailymotion.com/video/xa18bgq"
-  }
+  },
+  "plus": "Un pèlerinage a lieu en mai, si le temps le permet, et une procession à l'Assomption. Les sources hésitent entre le premier et le deuxième dimanche de mai : renseignez-vous auprès du Syndicat d'Initiative. L'eau de la source, recueillie dans une cuvette en forme de coquillage à gauche de la chapelle, sert toujours à se frotter les yeux.\n\nLe 21 mai 1609, les archiducs Albert et Isabelle érigent la seigneurie en fief au profit de Jehan Piret, maître des forges de Prelle et de Sainte-Ode. Le domaine reste cinq générations dans la famille ; au XVIIIe siècle, ses forges comptent parmi les plus importantes du pays.\n\nRien ne prouve qu'une religieuse nommée Ode ait vécu ici au VIIe siècle : le nom serait arrivé dans la vallée avec Jehan Piret, venu du Brabant, où la sainte était vénérée. Une belle histoire sur la manière dont une dévotion et une industrie peuvent donner son nom à tout un territoire."
  },
  {
   "id": "vueourthe",
@@ -276,11 +280,11 @@
   "type": "patrimoine",
   "x": 2098,
   "y": 2180,
-  "texte": "Petit pont rural en pierre à trois arches en anse de panier, sur le ruisseau du Laval, au hameau de Fosset. Construit au début du XIXe siècle, il n'est plus ouvert à la circulation. Il figure sur le blason de la commune.",
+  "texte": "Petit pont rural en pierre à trois arches en anse de panier, sur le ruisseau du Laval, au hameau de Fosset. Il a remplacé au XIXe siècle un passage à gué puis un pont de bois ; il n'est plus ouvert à la circulation et il est classé depuis 2019. Il figure sur le blason de la commune.",
   "pratique": "Départ de la promenade T1 du Pont de Fosset (6,6 km). Curiosité locale n° 4 de la carte de promenades.",
   "source": "https://fr.wikipedia.org/wiki/Fosset",
   "zone": "Tillet",
-  "plus": "Avant le pont. La carte de Ferraris (1775) montre encore un passage à gué à cet endroit : le pont a été construit au début du XIXe siècle, en moellons de grès, comme beaucoup d'ouvrages ruraux ardennais. Il mesure environ 12 m de long sur 4,2 m de large. Les habitants l'ont longtemps appelé le « pont romain », bien qu'il soit bien plus récent.\n\nFernand Khnopff. À la fin du XIXe siècle, le peintre symboliste Fernand Khnopff (1858-1921), dont la famille avait une maison à Fosset, y passait ses vacances, parfois avec des amis comme le poète Émile Verhaeren. Il a dessiné et peint le pont une vingtaine de fois. Ces œuvres ont fait connaître le lieu bien au-delà de l'Ardenne, notamment lors des rétrospectives de Bruxelles (1980) et du Petit Palais à Paris (2019).\n\nSauvé et restauré. Après la construction d'un pont voisin en 1968, l'ancien pont perd son utilité. Il n'est plus emprunté par la circulation depuis 1986, année où une mobilisation citoyenne et une pétition empêchent sa démolition. Il est restauré en 1996 par des ouvriers communaux formés à la restauration du patrimoine.\n\nLe blason. Le pont figure sur le blason de la commune de Sainte-Ode, née de la fusion d'Amberloup, Lavacherie et Tillet, où il symbolise l'union des villages de part et d'autre du Laval."
+  "plus": "Avant le pont. La carte de Ferraris (vers 1775) montre encore un passage à gué à cet endroit, et l'Atlas des chemins de 1844 un pont de bois en mauvais état. En 1889, le pont de pierre est décrit avec trois arches de 2,50 m, 3 m et 2,50 m. En moellons de grès, comme beaucoup d'ouvrages ruraux ardennais, il mesure environ 12 m de long sur 4,2 m de large. Les habitants l'ont longtemps appelé le « pont romain », bien qu'il soit bien plus récent.\n\nClassé. Le pont est classé depuis le 14 août 2019 pour ses intérêts architectural, historique, artistique, paysager et social.\n\nFernand Khnopff. À la fin du XIXe siècle, le peintre symboliste Fernand Khnopff (1858-1921), dont la famille avait une maison à Fosset, y passait ses vacances, parfois avec des amis comme le poète Émile Verhaeren. Il a dessiné et peint le pont une vingtaine de fois. Ces œuvres ont fait connaître le lieu bien au-delà de l'Ardenne, notamment lors des rétrospectives de Bruxelles (1980) et du Petit Palais à Paris (2019).\n\nSauvé et restauré. Après la construction d'un pont voisin en 1968, l'ancien pont perd son utilité. Il n'est plus emprunté par la circulation depuis 1986, année où une mobilisation citoyenne et une pétition empêchent sa démolition. Il est restauré en 1996 par des ouvriers communaux formés à la restauration du patrimoine.\n\nLe blason. Le pont figure sur le blason de la commune de Sainte-Ode, née de la fusion d'Amberloup, Lavacherie et Tillet, où il symbolise l'union des villages de part et d'autre du Laval."
  },
  {
   "id": "si",
@@ -300,7 +304,8 @@
   "y": 3543,
   "texte": "Zone humide d'environ 20 hectares, dans une dépression entre le Laval et l'Ourthe occidentale. L'étang date d'environ 1900 ; le site a été restauré notamment par le programme européen LIFE Loutre (2005-2011). Oiseaux, insectes, amphibiens et flore des milieux humides s'y observent, en restant discret et sur les sentiers.",
   "pratique": "Réserve naturelle domaniale. Curiosité locale n° 2 de la carte de promenades. Accès par l'aire d'accueil d'Orti. · Table de pique-nique au bord des étangs, sur le parcours de la chasse au trésor Totemus.",
-  "source": "https://www.sainte-ode-tourisme.be/visiter/nature/"
+  "source": "https://www.sainte-ode-tourisme.be/visiter/nature/",
+  "plus": "La réserve se trouve à la confluence de l'Ourthe occidentale et du ruisseau de Laval. Les épicéas plantés après la guerre ont été peu à peu exploités, notamment après les tempêtes des années 1990 ; la réouverture du paysage a favorisé le retour des milieux humides, de la cigogne noire et du castor.\n\nUn sentier artistique de 3,5 km y présente neuf œuvres."
  },
  {
   "id": "fontaine",
@@ -568,7 +573,8 @@
   "texte": "L'église de Houmont conserve le vitrail de la 17th Airborne Division, en mémoire des parachutistes américains de la bataille des Ardennes (hiver 1944-1945).",
   "pratique": "Rue Arc-en-Ciel 37, Houmont. Curiosité locale n° 5 de la carte de promenades. Départ des promenades T5 et T9.",
   "source": "https://www.sainte-ode-tourisme.be/visiter/activites-a-sainte-ode/",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "La paroisse de Houmont est attestée dès 1282. L'église actuelle a été reconstruite en 1898, puis endommagée pendant la bataille des Ardennes ; le vitrail de la 17th Airborne Division a été posé après 1945.\n\nL'église est le point de départ de la Route du Souvenir de Sainte-Ode, un circuit de 55 km sur les pas des parachutistes, et de la marche Dead Man's Ridge, qui attire des familles américaines venues honorer leurs ancêtres."
  },
  {
   "id": "grotte",
@@ -577,7 +583,8 @@
   "x": 4151,
   "y": -2260,
   "texte": "Petite grotte de dévotion mariale près de Houmont.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le 8 janvier 1945, pendant les combats de Dead Man's Ridge, un photographe de l'armée américaine saisit ici le caporal Charles McNulty, de la 17th Airborne Division, en prière devant la grotte."
  },
  {
   "id": "isidore",
@@ -730,7 +737,8 @@
   "y": 6911,
   "zone": "Lavacherie",
   "texte": "Belvédère au-dessus de la vallée de Sainte-Ode. La documentation locale y signale les « remparts du Cheslin », interprétés comme un ancien refuge de l'âge du Fer.",
-  "pratique": "Restez sur les chemins : accès et limites de propriété à respecter."
+  "pratique": "Restez sur les chemins : accès et limites de propriété à respecter.",
+  "plus": "En 1897, Adrien Hock relève sur la crête, au lieu-dit Cheslain, des fossés et des retranchements dont le nom même du lieu confirmerait le caractère militaire. Les auteurs hésitent entre une fortification du limes romain et un ouvrage plus ancien ; le camp du général romain Labiénus, lui, relève de la légende."
  },
  {
   "id": "freyr",
