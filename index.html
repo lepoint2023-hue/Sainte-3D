@@ -182,7 +182,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261221c').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261222a').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -2639,7 +2639,7 @@ function hnStep(dt){if((hnT+=dt)<0.12)return;hnT=0;if(!HN){if(!BL||!BL.length)re
 /* ---------- l'accueil devant la maison communale ---------- */
 let bgmWT=0,BGM_AT=null,bgmSp=null,bgmTex=null,bgmBub=null,bgmT=0;
 let bgmSaid=-1e9;try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}catch(e){}
-function bgmSay(){const txt='Hey, bienvenue dans ma commune !';if(voxPlay(txt))return true;if(!('speechSynthesis' in window))return false;try{const u=new SpeechSynthesisUtterance(txt);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/fr[-_]BE/i.test(v.lang)&&/male|homme|Bernard|Antoine|Paul|Henri/i.test(v.name))||vs.find(v=>/fr[-_]BE/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang)&&/Paul|Henri|Thomas|Antoine|Male|Homme/i.test(v.name))||vs.find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'fr-BE';u.rate=1;u.pitch=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}catch(e){return false;}}
+function bgmSay(){const txt='Hey, bienvenue dans ma commune !';{const L0=LANG;LANG='fr';const ok=voxPlay(txt);LANG=L0;if(ok)return true;}if(!('speechSynthesis' in window))return false;try{const u=new SpeechSynthesisUtterance(txt);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/fr[-_]BE/i.test(v.lang)&&/male|homme|Bernard|Antoine|Paul|Henri/i.test(v.name))||vs.find(v=>/fr[-_]BE/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang)&&/Paul|Henri|Thomas|Antoine|Male|Homme/i.test(v.name))||vs.find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'fr-BE';u.rate=1;u.pitch=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}catch(e){return false;}}
 function bgmStep(dt){if(!BGM_AT)return;if((bgmT+=dt)<0.05)return;bgmT=0;
   if(!bgmTex){bgmTex={};const ld=new THREE.TextureLoader();for(const n of ['front','side34','side','back']){bgmTex[n]=ld.load('img/bgm/'+n+'.png?v=1');}bgmTex.wave=ld.load('img/bgm/wave_atlas.webp?v=1');bgmTex.wave.repeat.set(1/8,1/6);
     bgmSp=new THREE.Sprite(new THREE.SpriteMaterial({map:bgmTex.front,transparent:true,alphaTest:0.3}));bgmSp.center.set(0.5,0);scene.add(bgmSp);
