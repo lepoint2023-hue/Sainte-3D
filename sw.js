@@ -1,0 +1,54 @@
+/* Service worker : la carte fonctionne aussi hors connexion (fichiers mis en cache au fil de la visite ou via « Hors connexion »). */
+const C = 'carte3d-v1';
+const CDN = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'];
+const FRESH = /(\/|index\.html|\.json)$/;
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(C);
+    try { const o = await (await fetch('offline.json', { cache: 'no-store' })).json(); await c.addAll(o.core.concat(CDN)); } catch (err) {}
+    self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', e => {
+  const r = e.request; if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  const own = u.origin === self.location.origin, cdn = CDN.some(x => r.url.startsWith(x.split('?')[0]));
+  if (!own && !cdn) return;
+  if (own && /\/livre-dor\//.test(u.pathname)) return;
+  e.respondWith((async () => {
+    const c = await caches.open(C);
+    if (own && FRESH.test(u.pathname)) {           // index et données : réseau d'abord, cache en secours
+      try { const n = await fetch(r); if (n.ok) c.put(u.pathname, n.clone()); return n; }
+      catch (err) { return (await c.match(u.pathname)) || (await c.match(r, { ignoreSearch: true })) || Response.error(); }
+    }
+    const hit = await c.match(r, { ignoreSearch: true });  // images, voix, tuiles : cache d'abord
+    if (hit && !r.headers.get('range')) return hit;
+    if (hit) { // lecture audio par morceaux : on renvoie le fichier entier en 206
+      const b = await hit.arrayBuffer(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
+      const s = +m[1], end = m[2] ? +m[2] : b.byteLength - 1;
+      return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.byteLength}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
+    }
+    try {
+      const n = await fetch(r.headers.get('range') ? new Request(r.url) : r);
+      if (n.ok && n.status === 200) c.put(new Request(r.url.split('?')[0]), n.clone());
+      if (r.headers.get('range') && n.status === 200) return n;
+      return n;
+    } catch (err) { return Response.error(); }
+  })());
+});
+self.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'precache') return;
+  const port = e.ports[0], list = e.data.urls;
+  (async () => {
+    const c = await caches.open(C); let done = 0, fail = 0; const N = 6; let i = 0;
+    async function worker() { while (i < list.length) { const u = list[i++];
+      try { if (!(await c.match(u, { ignoreSearch: true }))) { const n = await fetch(u); if (n.ok) await c.put(u, n); else fail++; } } catch (err) { fail++; }
+      done++; if (done % 10 === 0 || done === list.length) port.postMessage({ done, total: list.length, fail }); } }
+    await Promise.all(Array.from({ length: N }, worker));
+    port.postMessage({ done: list.length, total: list.length, fail, end: true });
+  })();
+});

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f6b4f"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Sainte-Ode en 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -133,7 +134,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
         <div class="seg" role="group" aria-label="Fond de carte"><button class="btn" id="fMap" aria-pressed="true">Plan</button><button class="btn" id="fPhoto" aria-pressed="false">Photo<small class="fsub">plus fluide</small></button><button class="btn" id="fHD" aria-pressed="false" title="Photo aérienne détaillée (chargée autour de vous)">Photo HD<small class="fsub">plus détaillée</small></button></div>
         <label class="relief" for="ex">Relief <input id="ex" type="range" min="1" max="4" step="0.5" value="2.5"><output id="exo">×2,5</output></label>
         <button class="btn" id="bTree" aria-pressed="true">Arbres</button><button class="btn" id="bLab" aria-pressed="true">Noms des lieux</button><button class="btn" id="bStreet" aria-pressed="true">Noms des rues</button><button class="btn" id="bHist" aria-pressed="true">Ancien tram et voie romaine</button><button class="btn" id="bWater" aria-pressed="false">Cours d'eau</button><button class="btn" id="bSon" aria-pressed="true">Voix des habitants</button>
-      </div></div>
+      <button class="btn" id="bOff">📥 Hors connexion</button></div></div>
     <button class="btn ico" id="bMus" aria-pressed="false" aria-label="Musique" title="Musique d'ambiance"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M9 17.5a3 3 0 1 1-2-2.83V5l12-2v11.5a3 3 0 1 1-2-2.83V6.3L9 7.6z"/></svg><span class="ml">Musique</span></button>
     <button class="btn ico notr" id="bLangTop" aria-label="Langue / Language" title="Langue / Language / Taal / Sprache"><b id="bLangTxt" style="font-size:12px;letter-spacing:.5px">FR</b></button>
     <button class="btn gbtop" id="bGb" title="Livre d'or : laissez un mot"><span class="mi">📖</span><span class="lbl">Livre d'or</span></button>
@@ -182,7 +183,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261223d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261223e').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -2550,6 +2551,34 @@ function meSprite(){if(meSp)return meSp;const c=document.createElement('canvas')
   const t=new THREE.CanvasTexture(c);meSp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,sizeAttenuation:false,transparent:true}));meSp.scale.set(0.05,0.05,1);meSp.renderOrder=30;scene.add(meSp);return meSp;}
 function meVague(km,acc){meStop();card(`<span class="tag">📍</span><h2>Position trop imprécise</h2><p>Ton appareil ne connaît ta position qu'approximativement : c'est fréquent sur un ordinateur sans GPS ou avec un VPN, qui situent la connexion internet et pas l'endroit où tu te trouves. Sur un téléphone avec la localisation activée, ça fonctionne.</p><p class="sub">≈ ${km} km · ± ${Math.round(acc/1000)} km</p>`);}
 function meStop(){if(meWatch!=null)navigator.geolocation.clearWatch(meWatch);meWatch=null;$('#bMe').classList.remove('on','busy');if(meSp)meSp.visible=false;PRES_ME=null;}
+
+/* ---------- hors connexion : application installable + téléchargement des fichiers ---------- */
+let SWR=null;try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(r=>SWR=r).catch(()=>{});}catch(e){}
+function offOpen(){
+  if(!SWR){card(`<span class="tag">📥</span><h2>${t('Hors connexion')}</h2><p>${t('Cette fonction est disponible sur le site de la carte (lepoint2023-hue.github.io), ouvert dans Chrome, Safari ou Edge.')}</p>`);return;}
+  fetch('offline.json').then(r=>r.json()).then(o=>{const lg=LANG,ids=[...((VOXIDX&&VOXIDX[lg])||[])];
+    const voix=ids.map(k=>'voix/'+(lg==='fr'?'':lg+'/')+k+'.mp3');
+    const mo=Math.round((o.files.reduce((s,f)=>s+f[1],0)+ids.length*90000)/1e6);
+    card(`<span class="tag">📥</span><h2>${t('Utiliser la carte sans réseau')}</h2><p>${t('Pratique en forêt : la carte, les photos, les vues aériennes détaillées et les voix dans ta langue sont enregistrées sur ton téléphone.')}</p><p>≈ ${mo} ${t('Mo')} · ${t('à faire en Wi-Fi')}</p><p><button class="btn go1" id="offGo">📥 ${t('Télécharger')}</button></p><p class="sub" id="offSt"></p><p class="prat">${t('Astuce : ajoute la carte à l\'écran d\'accueil (menu du navigateur, « Ajouter à l\'écran d\'accueil ») pour l\'ouvrir comme une application.')}</p>`);
+    document.getElementById('offGo').onclick=async()=>{const b=document.getElementById('offGo'),st=document.getElementById('offSt');b.disabled=true;
+      try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist();}catch(e){}
+      const sw=(await navigator.serviceWorker.ready).active;if(!sw){st.textContent=t('Recharge la page puis réessaie.');b.disabled=false;return;}
+      const urls=o.core.concat(o.files.map(f=>f[0]),voix,['voix/index.json']),ch=new MessageChannel();
+      ch.port1.onmessage=e=>{const d=e.data;st.textContent=d.end?(d.fail?`${t('Terminé')} (${d.fail} ${t('fichiers non téléchargés')}).`:`✅ ${t('Terminé : la carte fonctionne maintenant sans réseau.')}`):`${Math.round(d.done*100/d.total)} %`;if(d.end)b.disabled=false;};
+      sw.postMessage({type:'precache',urls},[ch.port2]);st.textContent='0 %';};
+  }).catch(()=>card(`<p>${t('Impossible de préparer le téléchargement pour le moment.')}</p>`));}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bOff'))offOpen();});
+/* ---------- audioguide sur place : raconte les lieux quand on passe à côté ---------- */
+let GUIDE=true;try{GUIDE=localStorage.getItem('so3d-guide')!=='0';}catch(e){}
+const guideDone=new Set();let guideL=null,guideT=0;
+function guideToggle(){GUIDE=!GUIDE;try{localStorage.setItem('so3d-guide',GUIDE?'1':'0');}catch(e){}const b=document.getElementById('bGuide');if(b)b.textContent=t(GUIDE?'🎧 Audioguide sur place : activé':'🎧 Audioguide sur place : désactivé');if(!GUIDE)voxStop();}
+function guideList(){if(guideL)return guideL;const seen=new Set();guideL=[];for(const c of TOURS){if(/^(vielocale|dormir|terroir)$/.test(c.id))continue;for(const id of c.ids){if(seen.has(id))continue;const o=tourGet(id);if(o&&o.texte){seen.add(id);guideL.push(o);}}}return guideL;}
+function guideCheck(x,y){if(!GUIDE||tour)return;const now=Date.now();if(now-guideT<4000)return;if(voxA&&!voxA.paused)return;
+  let best=null,bd=1e9;for(const o of guideList()){if(guideDone.has(o.id))continue;const d=Math.hypot(o.x-x,o.y-y);if(d<(o.v?75:55)&&d<bd){bd=d;best=o;}}
+  if(!best)return;guideT=now;guideDone.add(best.id);for(const o of guideList())if(Math.hypot(o.x-best.x,o.y-best.y)<15)guideDone.add(o.id);
+  if(best.v){card(`${photoHTML(best.id)}<span class="tag">🎧 ${esc(best.tag)}</span><h2>${esc(best.nom)}</h2><p>${esc(best.texte)}</p>`);gbAttach(best.id,best.nom);}else showPoi(best,false);
+  try{navigator.vibrate&&navigator.vibrate([120,80,120]);}catch(e){}
+  voxPlay(t(best.nom)+'. '+t(best.texte||''));}
 function locateMe(){
   if(meWatch!=null){meStop();return;}
   if(!navigator.geolocation){card('<span class="tag">📍</span><h2>Localisation indisponible</h2><p>Ce navigateur ne permet pas de connaître ta position.</p>');return;}
@@ -2562,10 +2591,10 @@ function locateMe(){
       if(acc>1500){meLast={km,acc};return;}/* position grossière : on attend une meilleure mesure (voir minuterie) */
       meStop();
       card(`<span class="tag">📍</span><h2>Tu n'es pas à Sainte-Ode</h2><p>Ce bouton te place sur la carte quand tu te trouves sur le territoire de Sainte-Ode.</p><p class="sub">≈ ${km} km</p>`);return;}
-    PRES_ME={x,y,t:Date.now()};b.classList.remove('busy');b.classList.add('on');const s=meSprite();s.visible=true;s.position.set(x,Y(x,y)+3,-y);
+    PRES_ME={x,y,t:Date.now()};guideCheck(x,y);b.classList.remove('busy');b.classList.add('on');const s=meSprite();s.visible=true;s.position.set(x,Y(x,y)+3,-y);
     if(meFirst){meFirst=false;if(mode!=='air')setMode('air');flyTo(x,y,380);
       let v=null,vd=1e9;for(const o of L)if(o.type==='village'){const d=Math.hypot(o.x-x,o.y-y);if(d<vd){vd=d;v=o;}}
-      card(`<span class="tag">📍</span><h2>Tu es ici</h2><p><b>${esc(v.nom)}</b> · <span>Section ${esc(v.zone||'')}</span></p><p>Le point bleu suit ta position. Touche à nouveau le bouton pour l'arrêter.</p><p><button class="btn" onclick="presOpen()">👋 Me montrer aux autres promeneurs</button></p><p class="prat"><a href="${sview(x,y)}" target="_blank" rel="noopener">👁 Street View</a></p>`);}
+      card(`<span class="tag">📍</span><h2>Tu es ici</h2><p><b>${esc(v.nom)}</b> · <span>Section ${esc(v.zone||'')}</span></p><p>Le point bleu suit ta position. Touche à nouveau le bouton pour l'arrêter.</p><p><button class="btn" id="bGuide" onclick="guideToggle()">${GUIDE?'🎧 Audioguide sur place : activé':'🎧 Audioguide sur place : désactivé'}</button></p><p class="sub">${t('En marchant, quand tu passes près d\'un lieu raconté dans les découvertes, sa fiche s\'ouvre et l\'histoire est lue.')}</p><p><button class="btn" onclick="presOpen()">👋 Me montrer aux autres promeneurs</button></p><p class="prat"><a href="${sview(x,y)}" target="_blank" rel="noopener">👁 Street View</a></p>`);}
   },err=>{meStop();card(`<span class="tag">📍</span><h2>Position introuvable</h2><p>${err.code===1?'La localisation a été refusée. Autorise-la pour ce site dans les réglages du navigateur (icône à gauche de l\'adresse), puis réessaie.':'Impossible d\'obtenir ta position pour le moment. Vérifie que la localisation de l\'appareil est activée, puis réessaie.'}</p>`);},
   {enableHighAccuracy:true,maximumAge:0,timeout:20000});}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bMe'))locateMe();});
