@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261218a').then(r=>r.json()),fetch('lieux.json?v=20261223i').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261223i').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -412,7 +412,7 @@ function indexBuildings(){
     let cx=0,cy=0;for(const q of p){cx+=q[0];cy+=q[1];}cx/=p.length;cy/=p.length;
     const kind=['church','religious','chapel','public','school'].includes(ty)?'pub':['farm_auxiliary','warehouse','barn','shed','garage','garages','industrial','stable'].includes(ty)?'aux':ty==='farm'?'farm':'house';
     const R=rect(p),ar=area(p);
-    BL.push({idx,p,t,ty,h,cx,cy,kind,R,ar,special:(t.amenity==='shelter'||t.building==='roof'||t.building==='carport')?'shelter':t.name==='Église Saint-Ouen'?'church':t.name==='Église Saint-Aubain'?'staubin':t.name==='Chapelle de la Bonne Dame'?'bonnedame':t.name==='Château-ferme de Laval'?'castle:laval':t.name==='Château du Celly'?'castle:celly':t.name==='Château de Le Jardin'?'castle:jardin':t.name==='Petit Chateau De Beauplateau'?'castle:beauplateau':(Math.hypot(cx+392,cy-2919)<3&&ty==='public')?'castle:commune':(Math.hypot(cx+35,cy-2607)<4&&ar>1500)?'castle:ambra':(t.building==='church'&&t.name!=='Église Saint-Ouen')?'churchG':t.building==='chapel'&&!/Grotte/.test(t.name||'')?'chapel':(ty==='religious'&&Math.hypot(cx-75,cy-150)<60?'tower':null)});
+    BL.push({idx,p,t,ty,h,cx,cy,kind,R,ar,special:(t.amenity==='shelter'||t.building==='roof'||t.building==='carport')?'shelter':t.name==='Église Saint-Ouen'?'church':t.name==='Église Saint-Aubain'?'staubin':t.name==='Chapelle de la Bonne Dame'?'bonnedame':t.name==='Château-ferme de Laval'?'castle:laval':t.name==='Château du Celly'?'castle:celly':t.name==='Château de Le Jardin'?'castle:jardin':t.name==='Petit Chateau De Beauplateau'?'castle:beauplateau':(Math.hypot(cx+392,cy-2919)<3&&ty==='public')?'castle:commune':(Math.hypot(cx+35,cy-2607)<4&&ar>1500)?'castle:ambra':(t.building==='church'&&t.name!=='Église Saint-Ouen')?'churchG':t.building==='chapel'&&(!/Grotte/.test(t.name||'')||(D.b[idx][5]&&D.b[idx][5].chapel))?'chapel':(ty==='religious'&&Math.hypot(cx-75,cy-150)<60?'tower':null)});
     const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
     for(let i=Math.floor(Math.min(...xs)/BK);i<=Math.floor(Math.max(...xs)/BK);i++)for(let j=Math.floor(Math.min(...ys)/BK);j<=Math.floor(Math.max(...ys)/BK);j++){const kk=bkey(i,j);if(!BUCK.has(kk))BUCK.set(kk,[]);BUCK.get(kk).push(p);}
     if(t.name&&t.name!=='Église Saint-Ouen'&&!(L||[]).some(o=>Math.hypot(o.x-cx,o.y-cy)<90))labels.push({name:t.name,x:cx,y:cy,dz:h+5,cls:''});
@@ -458,7 +458,7 @@ function buildBuildings(){BIDX=null;HN=null;
     else if(B.special==='bonnedame'){buildBonneDame(grp,B,bury,top);}
     else if(B.special&&B.special.startsWith('castle:')){buildCastle(grp,B,bury,B.special.slice(7),OV);}
     else if(B.special==='churchG'){const T=OV&&OV.tower||{};buildChurchG(grp,B,bury,{wall:T.wall||(OV&&OV.w)||['white','schist','stone'][Math.floor(hsh(B.idx*5)*3)],s:T.s||Math.min(6,(R.v1-R.v0)*0.7),h:T.h||Math.max(13,(B.h||8)+5),sp:T.sp||10,sides:T.sides||8,clock:T.clock,apse:p.length>14});}
-    else if(B.special==='chapel'){if(ar<7)buildShrine(grp,B,bury);else buildChapelG(grp,B,bury,top,(OV&&OV.w)||['white','schist','stone'][Math.floor(hsh(B.idx*3)*3)]);}
+    else if(B.special==='chapel'){if(ar<7&&!(OV&&OV.chapel))buildShrine(grp,B,bury);else buildChapelG(grp,B,bury,top,(OV&&OV.w)||['white','schist','stone'][Math.floor(hsh(B.idx*3)*3)]);}
     else if(B.special==='tower'){buildTower(grp,B,shp,bury);}
     else if(B.special==='shelter'){// abri ouvert : poteaux en bois et toit, sans murs
       const len=R.u1-R.u0,wid=R.v1-R.v0,eave=2.3,ridge=eave+Math.min(1.4,wid*0.3);
