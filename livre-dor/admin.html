@@ -13,12 +13,17 @@ button.no{background:#fff;color:#8a1f1f;border-color:#8a1f1f}button.lt{backgroun
 .m{background:#fff;border:1px solid #dde2d8;border-radius:10px;padding:10px 12px;margin:8px 0}
 .meta{font-size:13px;color:#5b6657;margin-bottom:6px}.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .msg{font-size:14px;color:#5b6657}
-</style></head><body><main>
-<h1>📖 Livre d'or, histoires et chasseurs de trésors · modération</h1>
+.pg{display:flex;flex-wrap:wrap;gap:8px}.pi{width:150px;background:#fff;border:1px solid #dde2d8;border-radius:10px;padding:6px;font-size:12px}.pi img{width:100%;height:110px;object-fit:cover;border-radius:6px;cursor:pointer}.pp img{width:100%;max-height:60vh;object-fit:contain;border-radius:8px;background:#222}
+section h3{font-size:15px;margin:16px 0 6px}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script></head><body><main>
+<h1>📖 Livre d'or, histoires, chasseurs de trésors et photos · modération</h1>
 <div class="cfg"><input id="url" placeholder="Adresse du Worker (https://…workers.dev)"><input id="tok" type="password" placeholder="Mot de passe administrateur"><button id="save">Se connecter</button></div>
 <p class="msg" id="st">Les messages en attente ne sont visibles par personne tant que tu ne les as pas publiés.</p>
-<h2>En attente</h2><div id="pend"></div>
-<h2>Publiés</h2><div id="pub"></div>
+<div class="cfg" style="margin-top:4px"><button class="lt" id="tabM">📖 Messages</button><button class="lt" id="tabP">📷 Photos des visiteurs</button></div>
+<section id="secM"><h2>En attente</h2><div id="pend"></div>
+<h2>Publiés</h2><div id="pub"></div></section>
+<section id="secP" style="display:none"><h2>📷 Photos en attente</h2><div id="ppend"></div>
+<h2>🖼️ Banque d'images (photos publiées)</h2><div class="acts"><button id="zipAll">⬇️ Tout télécharger (zip)</button></div><div id="ppub"></div></section>
 </main><script>
 const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let U='',T='';try{U=localStorage.getItem('so3d-gb-url')||'https://so3d-livre-dor.lepoint2023.workers.dev';T=localStorage.getItem('so3d-gb-tok')||'';}catch(e){}
@@ -38,4 +43,29 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button[dat
   b.disabled=true;try{await api('/admin/'+b.dataset.a,{id,texte:ta?ta.value:undefined});await load();}catch(err){alert(err.message);b.disabled=false;}});
 $('#save').onclick=()=>{U=$('#url').value.trim();T=$('#tok').value.trim();try{localStorage.setItem('so3d-gb-url',U);localStorage.setItem('so3d-gb-tok',T);}catch(e){}load();};
 load();
+
+const B=()=>U.replace(/\/$/,'');
+async function blobOf(id,big){const r=await fetch(B()+'/'+(big?'photo':'thumb')+'/'+id+'.jpg',{headers:{'Authorization':'Bearer '+T}});if(!r.ok)throw new Error('Erreur '+r.status);return r.blob();}
+const fname=m=>(m.commune==='sh'?'saint-hubert':'sainte-ode')+'_'+String(m.lieu).replace(/[^\w-]/g,'_')+'_'+m.date+'_'+m.id+'.jpg';
+const pmeta=m=>`${m.commune==='sh'?'Saint-Hubert':'Sainte-Ode'} · <b>${esc(m.lieuNom||m.lieu)}</b> · ${esc(m.nom)} · ${esc(m.date)}${m.w?' · '+m.w+'×'+m.h:''}${m.kb?' · '+m.kb+' Ko':''}`;
+let PH={pending:[],public:[]};
+async function loadP(){try{PH=await api('/admin/photos');}catch(e){$('#st').textContent=e.message;return;}
+  $('#ppend').innerHTML=PH.pending.length?PH.pending.map(m=>`<div class="m pp" data-pid="${m.id}"><div class="meta">${pmeta(m)}</div><img alt=""><div class="acts"><button data-p="papprove">✓ Publier</button><button class="no" data-p="preject">✕ Refuser</button></div></div>`).join(''):'<p class="msg">Aucune photo en attente.</p>';
+  const g={};PH.public.forEach(m=>{const k=(m.commune||'so')+'|'+m.lieu;(g[k]=g[k]||[]).push(m);});
+  $('#ppub').innerHTML=Object.keys(g).length?Object.entries(g).map(([k,L])=>`<h3>${L[0].commune==='sh'?'Saint-Hubert':'Sainte-Ode'} · ${esc(L[0].lieuNom||L[0].lieu)} (${L.length}) <button class="lt" data-zip="${esc(k)}">⬇️ zip</button></h3><div class="pg">${L.map(m=>`<div class="pi" data-pid="${m.id}"><img alt="" loading="lazy" src="${B()}/thumb/${m.id}.jpg" onclick="window.open('${B()}/photo/${m.id}.jpg')"><div>${esc(m.nom)} · ${esc(m.date)}</div><div class="acts"><a href="${B()}/photo/${m.id}.jpg?dl=${encodeURIComponent(fname(m))}">⬇️</a><button class="no" data-p="punpublish">Retirer</button></div></div>`).join('')}</div>`).join(''):'<p class="msg">Aucune photo publiée pour l\'instant.</p>';
+  for(const el of document.querySelectorAll('#ppend [data-pid]')){try{el.querySelector('img').src=URL.createObjectURL(await blobOf(el.dataset.pid,true));}catch(e){}}
+  $('#tabP').textContent='📷 Photos des visiteurs'+(PH.pending.length?' ('+PH.pending.length+' en attente)':'');}
+async function zip(list,name){if(!list.length)return;if(!window.JSZip){alert('Le module zip ne s\'est pas chargé.');return;}const z=new JSZip();let i=0;
+  for(const m of list){$('#st').textContent='Préparation du zip… '+(++i)+'/'+list.length;const r=await fetch(B()+'/photo/'+m.id+'.jpg');if(r.ok)z.file(fname(m),await r.blob());}
+  z.file('infos.csv','fichier;commune;lieu;auteur;date;largeur;hauteur\n'+list.map(m=>[fname(m),m.commune||'so',m.lieuNom||m.lieu,m.nom,m.date,m.w,m.h].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\n'));
+  const b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.zip';a.click();$('#st').textContent='Zip prêt.';}
+document.addEventListener('click',async e=>{const z=e.target.closest('[data-zip]');if(z){const [c,l]=z.dataset.zip.split('|');zip(PH.public.filter(m=>(m.commune||'so')===c&&m.lieu===l),'photos_'+c+'_'+l);return;}
+  const b=e.target.closest('button[data-p]');if(!b)return;const id=b.closest('[data-pid]').dataset.pid,a=b.dataset.p;
+  if(a!=='papprove'&&!confirm(a==='preject'?'Refuser et supprimer cette photo ?':'Retirer cette photo de la carte (elle sera supprimée) ?'))return;
+  b.disabled=true;try{await api('/admin/'+a,{id});await loadP();}catch(err){alert(err.message);b.disabled=false;}});
+$('#zipAll').onclick=()=>zip(PH.public,'banque_images_visiteurs');
+const tab=w=>{$('#secM').style.display=w==='m'?'':'none';$('#secP').style.display=w==='p'?'':'none';if(w==='p')loadP();try{localStorage.setItem('so3d-gb-tab',w);}catch(e){}};
+$('#tabM').onclick=()=>tab('m');$('#tabP').onclick=()=>tab('p');
+try{if(localStorage.getItem('so3d-gb-tab')==='p'||location.hash==='#photos')tab('p');}catch(e){}
+loadP();
 </script></body></html>
