@@ -137,7 +137,8 @@
   "y": 2189,
   "texte": "Amberloup accueille l'administration communale et l'un des repères les plus singuliers de Sainte-Ode : l'église Saint-Martin. Au-dessus du portail, une pierre noire porte l'inscription « Curia Arduenna », souvenir d'un lieu de rassemblement ou d'administration de la forêt ardennaise à l'époque romaine. L'église actuelle date de 1734 et fut agrandie en 1828. Le domaine d'Amberloup est déjà cité en 888, quand le roi Arnoul confirme sa donation à l'église d'Aix-la-Chapelle.",
   "source": "https://www.openstreetmap.org/",
-  "zone": "Amberloup"
+  "zone": "Amberloup",
+  "plus": "Le nom lui-même fait rêver. On l'explique parfois par une ancienne famille d'Amberloup, ou par une demeure perchée en hauteur, à l'abri des loups. Les formes anciennes racontent autre chose : Amberlao en 888, Amarlaus en 896, Amberlus en 1152. Les spécialistes y voient plutôt deux vieux mots liés à l'eau, « amber », la rivière, et « lo », l'étang ou le marais. Le loup serait donc entré dans le nom bien plus tard, par simple ressemblance des sons."
  },
  {
   "id": "stmartin",
@@ -814,7 +815,7 @@
   "type": "village",
   "x": -1349,
   "y": 2000,
-  "texte": "Tonny, au bord de l'Ourthe, est une étape pratique pour les voyageurs : son camping, rue des Rainettes, accueille les visiteurs de passage. On y trouve aussi « La Récré », où se trouve l'Espace Public Numérique de la commune. Tonny fut une commune à part entière jusqu'au 1er octobre 1823, date de sa réunion à Amberloup.",
+  "texte": "Tonny, au bord de l'Ourthe, est une étape pratique pour les voyageurs : son camping, rue des Rainettes, accueille les visiteurs de passage. On y trouve aussi « La Récré », où se trouve l'Espace Public Numérique de la commune. Tonny est aussi un village de la jeunesse : le Patro de Sainte-Ode se réunit chaque samedi matin à la vieille école, et la maison de jeunes le CRAB y organise des activités. Le CRAB, Centre Régional d'Animation de Beauplateau, est né sur le domaine de Beauplateau ; c'est une maison de jeunes reconnue en catégorie 1, ce qui est rare en milieu rural. Tonny fut une commune à part entière jusqu'au 1er octobre 1823, date de sa réunion à Amberloup.",
   "zone": "Amberloup"
  },
  {
