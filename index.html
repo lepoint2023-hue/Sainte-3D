@@ -123,8 +123,8 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
     <button class="btn" id="bRoutes" aria-pressed="false"><span class="mi">🥾</span>Balades<span class="ml">&nbsp;balisées</span></button>
     <button class="btn" id="bTour" aria-pressed="false"><span class="mi">✨</span>Découverte<span class="ml">&nbsp;guidée</span></button>
     <button class="btn" id="bLieux" aria-pressed="false"><span class="mi">📍</span>Lieux<span class="ml">&nbsp;à découvrir</span></button>
-    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Choisis ton moyen de transport : à pied, vélo, montgolfière, soucoupe"><span id="modeIco">🚲</span> <span class="lbl">Se déplacer</span><span class="ml">&nbsp;: à pied, vélo, montgolfière…</span></button>
-      <div class="card menu" id="modeMenu"><div class="mh">Choisis ton moyen de transport</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue libre</button><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mPier" aria-pressed="false">🦵 P.P</button><button class="btn fun" id="mPY" aria-pressed="false">🦸 Super-héros</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Soucoupe roulante</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div>
+    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Déplacement : vue aérienne ou à pied"><span id="modeIco">🌍</span> <span class="lbl">Déplacement</span></button>
+      <div class="card menu" id="modeMenu"><div class="mh">Déplacement</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue aérienne</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mFunT" aria-expanded="false" style="font-size:12.5px;opacity:.8;justify-content:space-between">✨ Déplacement fun <span id="mFunA">▸</span></button><div id="mFunBox" style="display:none;flex-direction:column;gap:6px;padding-left:10px;border-left:2px solid #e3dccb"><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mPier" aria-pressed="false">🦵 P.P</button><button class="btn fun" id="mPY" aria-pressed="false">🦸 Super-héros</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Bolide</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div></div>
     <button class="btn notr" id="bHunt" title="Chasse au trésor"><span class="mi">🗝️</span><span class="lbl" id="bHuntL">Chasses</span></button>
     <button class="btn" id="bPrat" aria-pressed="false"><span class="mi">ℹ️</span><span class="dl">Pratique</span><span class="ml">Infos pratiques</span></button>
     <div class="pop"><button class="btn ico" id="bAff" aria-expanded="false" aria-label="Affichage" title="Affichage"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ml">Affichage de la carte</span></button>
@@ -182,7 +182,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261223b').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261223d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -1135,7 +1135,7 @@ function setMode(m,at){
   const ga=!at&&!tour&&m!==mode?goalAt(m):null;if(ga&&m!=='air')at=ga;
   const prev=mode;mode=m;
   for(const [id,k] of [['#mAir','air'],['#mBal','balloon'],['#mBike','bike'],['#mCar','car'],['#mFly','fly']])$(id).setAttribute('aria-pressed',m===k);for(const [id,s] of [['#mWalk','ode'],['#mPier','pierard'],['#mPY','py']])$(id).setAttribute('aria-pressed',m==='walk'&&SKIN===s);
-  $('#modeIco').textContent=m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'🦵':'🦸'):{air:'🚲',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Se déplacer':m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'P.P':'Super-héros'):{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Soucoupe roulante',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
+  $('#modeIco').textContent=m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'🦵':'🦸'):{air:'🌍',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Déplacement':m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'P.P':'Super-héros'):{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Bolide',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
   const touch=matchMedia('(pointer:coarse)').matches;
   if((m==='bike'||m==='walk')&&exag>1.5&&prevExag==null){prevExag=exag;setExag(1.5);}
   if(m!=='bike'&&m!=='walk'&&prevExag!=null){const e=prevExag;prevExag=null;setExag(e);}
@@ -2487,6 +2487,7 @@ function setupUI(){
   const jr=()=>{joy.x=joy.y=0;jb.style.transform='';};jz.addEventListener('pointerup',jr);jz.addEventListener('pointercancel',jr);
   $('#run').onclick=e=>{runToggle=!runToggle;e.target.setAttribute('aria-pressed',runToggle);};
   $('#mAir').onclick=()=>mode!=='air'&&setMode('air');
+  $('#mFunT').onclick=e=>{e.stopPropagation();const b=$('#mFunBox'),o=b.style.display==='none';b.style.display=o?'flex':'none';$('#mFunA').textContent=o?'▾':'▸';$('#mFunT').setAttribute('aria-expanded',o);};
   $('#mBal').onclick=()=>mode!=='balloon'&&setMode('balloon');
   $('#mFly').onclick=()=>{if(mode!=='fly'){const t=controls.target;setMode('fly',mode==='air'?[t.x,-t.z]:null);}};
   $('#mCar').onclick=()=>{if(mode!=='car'){const c=L.find(o=>o.id==='tillet');const t=controls.target;const far=mode==='air'&&Math.hypot(t.x,-t.z)>2000&&!parkNear();setMode('car',far&&c?[...snapRoad(c.x,c.y)]:null);}};
