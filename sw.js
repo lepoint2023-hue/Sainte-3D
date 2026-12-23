@@ -26,7 +26,10 @@ self.addEventListener('fetch', e => {
       catch (err) { return (await c.match(u.pathname)) || (await c.match(r, { ignoreSearch: true })) || Response.error(); }
     }
     const hit = await c.match(r, { ignoreSearch: true });  // images, voix, tuiles : cache d'abord
-    if (hit && !r.headers.get('range')) return hit;
+    if (hit && !r.headers.get('range')) {  // on sert le cache et on le rafraîchit discrètement (voix refaites, photos mises à jour)
+      if (own) e.waitUntil(fetch(r).then(n => { if (n.ok && n.status === 200) return c.put(new Request(r.url.split('?')[0]), n); }).catch(() => {}));
+      return hit;
+    }
     if (hit) { // lecture audio par morceaux : on renvoie le fichier entier en 206
       const b = await hit.arrayBuffer(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
       const s = +m[1], end = m[2] ? +m[2] : b.byteLength - 1;
