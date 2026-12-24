@@ -441,10 +441,11 @@
   "id": "wachirock",
   "nom": "Domaine de Wachirock",
   "type": "hebergement",
-  "x": 1535,
-  "y": 2802,
+  "x": 1692,
+  "y": 2873,
   "texte": "Camping au lieu-dit Wachirock, à Sprimont, dans le cadre de la vallée du Laval, avec un restaurant-brasserie. Le site de l'ancien moulin à eau de Wachirock a été réaménagé pour l'accueil et la restauration.",
-  "pratique": "Wachirock 5, Sprimont · 0495 82 43 20 (coordonnées à confirmer)"
+  "pratique": "Wachirock 5, Sprimont · 0495 82 43 20",
+  "plus": "Le camping propose des emplacements délimités, avec branchement électrique, et des sanitaires (douche chaude payante). Pétanque, football et aire de jeux pour les enfants ; le ruisseau tout proche offre un petit coin de baignade. Les chiens sont les bienvenus. La terrasse du restaurant-brasserie donne sur l'eau, au pied de l'ancien moulin."
  },
  {
   "id": "menil",
