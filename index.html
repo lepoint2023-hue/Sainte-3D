@@ -131,7 +131,7 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
     <div class="pop"><button class="btn ico" id="bAff" aria-expanded="false" aria-label="Affichage" title="Affichage"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ml">Affichage de la carte</span></button>
       <div class="card menu" id="affMenu">
         <div class="seg" role="group" aria-label="Langue" id="langSeg"><button class="btn" data-l="fr" aria-pressed="true">FR</button><button class="btn" data-l="en" aria-pressed="false">EN</button><button class="btn" data-l="nl" aria-pressed="false">NL</button><button class="btn" data-l="de" aria-pressed="false">DE</button></div>
-        <div class="seg" role="group" aria-label="Fond de carte"><button class="btn" id="fMap" aria-pressed="true">Plan</button><button class="btn" id="fPhoto" aria-pressed="false">Photo<small class="fsub">plus fluide</small></button><button class="btn" id="fHD" aria-pressed="false" title="Photo aérienne détaillée (chargée autour de vous)">Photo HD<small class="fsub">plus détaillée</small></button></div>
+        <div class="seg" role="group" aria-label="Fond de carte"><button class="btn" id="fMap" aria-pressed="true">Plan</button><button class="btn" id="fPhoto" aria-pressed="false">Photo<small class="fsub">plus fluide</small></button><button class="btn" id="fHD" aria-pressed="false" title="Photo aérienne détaillée (chargée autour de vous)">Photo HD<small class="fsub">plus détaillée</small></button><button class="btn" id="fFer" aria-pressed="false" title="Carte de Ferraris, 1770-1778 (Service public de Wallonie)">1777<small class="fsub">carte ancienne</small></button></div><div id="ferBox" style="display:none;margin:6px 0 2px;font-size:12px"><label style="display:flex;align-items:center;gap:8px"><span>1777</span><input type="range" id="ferMix" min="0" max="100" value="100" style="flex:1"><span id="ferNow">Aujourd'hui</span></label><small id="ferSt" style="opacity:.7"></small></div>
         <label class="relief" for="ex">Relief <input id="ex" type="range" min="1" max="4" step="0.5" value="2.5"><output id="exo">×2,5</output></label>
         <button class="btn" id="bTree" aria-pressed="true">Arbres</button><button class="btn" id="bLab" aria-pressed="true">Noms des lieux</button><button class="btn" id="bStreet" aria-pressed="true">Noms des rues</button><button class="btn" id="bHist" aria-pressed="true">Ancien tram et voie romaine</button><button class="btn" id="bWater" aria-pressed="false">Cours d'eau</button><button class="btn" id="bSon" aria-pressed="true">Voix des habitants</button>
       <button class="btn" id="bOff">📥 Hors connexion</button></div></div>
@@ -183,7 +183,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224l').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224m').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -200,7 +200,7 @@ upd();if(!ok)setTimeout(()=>{upd();P.classList.add('on');},900);})();
 new MutationObserver(()=>document.body.classList.toggle('card-open',document.getElementById('info').style.display==='block')).observe(document.getElementById('info'),{attributes:true,attributeFilter:['style']});
 if(LANG!=='fr')setLang(LANG);else trAll();
 
-let D,L,exag=2.5,labelsOn=true,mode='air',scene,camera,renderer,controls,terrain,skirt,tex,baseCv,mapCv,orthoImg=null,useOrtho=false;
+let D,L,exag=2.5,labelsOn=true,mode='air',scene,camera,renderer,controls,terrain,skirt,tex,baseCv,mapCv,orthoImg=null,useOrtho=false,ferImg=null,useFer=false,ferMix=1,ferBusy=false;
 let bGroup,roadGroup,routeGroup,treeC,treeB,pick=[],labels=[],pins=[],sel=null,zmin=0,routeOn=new Set(),runToggle=false;
 const keys={},joy={x:0,y:0};let lastPoi=null,helpT=0,nearO=null;
 const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224l').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224m').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -382,6 +382,7 @@ function drawHist(c,X,Yp,k){if(!histOn||typeof HIST==='undefined')return;const l
 function drawRoutes(){
   const g=G(),c=mapCv.getContext('2d'),S=mapCv.width,SH=mapCv.height,sc=S/g.W;
   if(useOrtho&&orthoImg)c.drawImage(orthoImg,0,0,S,SH);else c.drawImage(baseCv,0,0);
+  if(useFer&&ferImg){c.save();c.globalAlpha=ferMix;c.drawImage(ferImg,0,0,S,SH);c.restore();}
   c.lineCap=c.lineJoin='round';
   if(D.commune){const a=D.commune,P=(k)=>[(a[k]-g.x0)*sc,(1-(a[k+1]-g.y0)/g.H)*SH];c.beginPath();c.rect(0,0,S,SH);c.moveTo(...P(0));for(let k=2;k<a.length;k+=2)c.lineTo(...P(k));c.closePath();
     c.fillStyle='rgba(232,236,240,.62)';c.fill('evenodd');c.beginPath();c.moveTo(...P(0));for(let k=2;k<a.length;k+=2)c.lineTo(...P(k));c.closePath();
@@ -1471,6 +1472,17 @@ function stepSky(dt){if(sky)sky.position.copy(camera.position);for(const c of cl
 /* ---------- boucle ---------- */
 const v3=new THREE.Vector3();let poiT=0;
 
+/* ---------- Carte de Ferraris (1770-1778), service de visualisation du SPW, posée sur le relief ---------- */
+const FER_URL='https://geoservices.wallonie.be/arcgis/rest/services/CARTES_ANCIENNES/FERRARIS/MapServer/export';
+async function ferLoad(){if(ferBusy)return;ferBusy=true;const st=$('#ferSt');st.textContent=t('Chargement de la carte de 1777…');
+  try{const g=G(),kx=111320*Math.cos(D.origin[0]*Math.PI/180),lat=y=>D.origin[0]+y/110574,lon=x=>D.origin[1]+x/kx;
+    const N=2,PW=2048,PH=Math.round(PW*g.H/g.W),cv=document.createElement('canvas');cv.width=PW*N;cv.height=PH*N;const c=cv.getContext('2d');
+    const jobs=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x0=g.x0+g.W*i/N,x1=g.x0+g.W*(i+1)/N,y1=g.y0+g.H*(1-j/N),y0=g.y0+g.H*(1-(j+1)/N);
+      const u=FER_URL+'?bbox='+[lon(x0),lat(y0),lon(x1),lat(y1)].map(v=>v.toFixed(6)).join(',')+'&bboxSR=4326&imageSR=4326&size='+PW+','+PH+'&format=jpg&transparent=false&f=image';
+      jobs.push(fetch(u,{mode:'cors'}).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{c.drawImage(im,i*PW,j*PH,PW,PH);im.close&&im.close();}));}
+    await Promise.all(jobs);ferImg=cv;st.textContent=t('Carte de Ferraris (1770-1778) · Service public de Wallonie');drawRoutes();}
+  catch(e){st.textContent=t('La carte de 1777 n’a pas pu être chargée (connexion ou service indisponible).');}
+  ferBusy=false;}
 /* ---------- Photo HD : dalles 1 km de photo aérienne (50 cm/pixel) chargées autour de soi ---------- */
 const HDT=new Set([[8,0],[9,0],[10,0],[11,0],[8,1],[9,1],[10,1],[11,1],[12,1],[7,2],[8,2],[9,2],[10,2],[11,2],[12,2],[6,3],[7,3],[8,3],[9,3],[10,3],[11,3],[12,3],[13,3],[5,4],[6,4],[7,4],[8,4],[9,4],[10,4],[11,4],[12,4],[13,4],[14,4],[5,5],[6,5],[7,5],[8,5],[9,5],[10,5],[11,5],[12,5],[13,5],[14,5],[5,6],[6,6],[7,6],[8,6],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[15,6],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7],[8,7],[9,7],[10,7],[11,7],[12,7],[13,7],[14,7],[15,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[0,9],[1,9],[2,9],[3,9],[4,9],[5,9],[6,9],[7,9],[8,9],[9,9],[10,9],[11,9],[12,9],[0,10],[1,10],[2,10],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[12,10],[1,11],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11],[2,12],[3,12],[4,12],[5,12],[6,12],[7,12],[8,12],[9,12],[10,12],[3,13],[4,13],[5,13],[6,13],[7,13]].map(a=>a[0]+'_'+a[1])),HD=new Map(),HDMOB=matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<700;
 let hdOn=false,hdBusy=false,hdGrp=null;
@@ -2528,7 +2540,10 @@ function setupUI(){
   $('#near').onclick=()=>{if(nearO)showPoi(nearO,false);$('#near').style.display='none';};
   $('#bSon').onclick=e=>{soundOn=!soundOn;e.target.setAttribute('aria-pressed',soundOn);if(!soundOn){voxStop();if('speechSynthesis' in window)speechSynthesis.cancel();}};
   $('#bTree').onclick=e=>{const on=!treeC.visible;treeC.visible=treeB.visible=on;e.target.setAttribute('aria-pressed',on);};
-  const setBg=b=>{if(b!=='plan'&&!orthoImg)return;useOrtho=b!=='plan';hdSet(b==='hd');[['fMap','plan'],['fPhoto','photo'],['fHD','hd']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));drawRoutes();};
+  const setBg=b=>{if(b==='fer'){useFer=true;useOrtho=!!orthoImg;hdSet(false);$('#ferBox').style.display='';[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));if(!ferImg)ferLoad();drawRoutes();return;}
+    if(b!=='plan'&&!orthoImg)return;useFer=false;$('#ferBox').style.display='none';useOrtho=b!=='plan';hdSet(b==='hd');[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));drawRoutes();};
+  $('#fFer').onclick=()=>setBg('fer');
+  $('#ferMix').oninput=e=>{ferMix=e.target.value/100;drawRoutes();};
   $('#fMap').onclick=()=>setBg('plan');$('#fPhoto').onclick=()=>setBg('photo');$('#fHD').onclick=()=>setBg('hd');
   
   $('#ex').oninput=e=>{$('#exo').textContent='×'+fr(+e.target.value);};
