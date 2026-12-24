@@ -592,11 +592,11 @@
  },
  {
   "id": "grotte",
-  "nom": "Grotte Notre-Dame de Lourdes",
+  "nom": "Chapelle Notre-Dame de Lourdes",
   "type": "croix",
   "x": 4151,
   "y": -2260,
-  "texte": "Petite grotte de dévotion mariale près de Houmont.",
+  "texte": "Petite chapelle en pierre du pays, couverte d'ardoises, dédiée à Notre-Dame de Lourdes, au bord de la route à l'entrée de Houmont. Derrière ses portes en bois veille une statue de la Vierge ; à côté, une table de pique-nique et le panneau de la Route historique invitent à la halte.",
   "zone": "Tillet",
   "plus": "Le 8 janvier 1945, pendant les combats de Dead Man's Ridge, un photographe de l'armée américaine saisit ici le caporal Charles McNulty, de la 17th Airborne Division, en prière devant la grotte."
  },
@@ -1155,5 +1155,26 @@
   "zone": "Tillet",
   "texte": "Projet de petit lac à Tillet, avec une île au milieu et des canards. Ce projet est à l'étude : le lac n'existe pas encore.",
   "pratique": "Rue de la Pierre du Gayet, 6680 Tillet"
+ },
+ {
+  "id": "grottegerimont",
+  "nom": "Grotte Notre-Dame de Lourdes de Gérimont",
+  "type": "patrimoine",
+  "x": 700,
+  "y": -770,
+  "texte": "À l'entrée de Gérimont, rue de la Grotte, cette grotte dédiée à Notre-Dame de Lourdes a été construite en six semaines, en 1954, sur les plans de l'architecte Delooz, qui en avait déjà conçu soixante-cinq autres. Le terrain avait été offert par Monsieur et Madame Dubus de Warnaffe.",
+  "pratique": "Rue de la Grotte, Gérimont (Tillet)",
+  "zone": "Tillet"
+ },
+ {
+  "id": "paliseul",
+  "nom": "La croix Paliseul",
+  "type": "patrimoine",
+  "x": -327,
+  "y": 2121,
+  "texte": "Juste à droite de l'entrée de l'église Saint-Martin, cette croix de pierre est la plus ancienne pierre tombale conservée de l'ancien cimetière d'Amberloup. Elle honore Marie Marguerite Paliseul, morte le 7 janvier 1777, bienfaitrice de l'église et dame en partie de la cour foncière de Tonny.",
+  "pratique": "À droite de l'entrée de l'église Saint-Martin, Amberloup",
+  "zone": "Amberloup",
+  "source": "https://pcdr-sainte-ode.eklablog.com/croix-paliseul-a87081015"
  }
 ]
