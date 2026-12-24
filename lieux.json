@@ -444,9 +444,10 @@
   "x": 1460,
   "y": 1560,
   "zone": "Tillet",
-  "texte": "Élevage de moutons au hameau de Menil, avec un gîte à la ferme et une salle polyvalente. La ferme fait partie des 25 sites de la route historique de Sainte-Ode. Visites et ateliers pédagogiques pour enfants sur demande.",
+  "texte": "À la Ferme du Menil, ancienne exploitation familiale, Anne accueille les visiteurs au Mouton Mauve : un gîte à la ferme pour deux ou trois personnes, une petite salle polyvalente qui sert aussi de local de répétition, et des animations à la ferme pour les enfants. On y élève des moutons, au bord d'un étang. La ferme fait partie des 25 sites de la route historique de Sainte-Ode.",
   "pratique": "Chemin des Trois Granges 2B · gîte « Au Mouton Mauve » : 2 à 3 personnes, ouvert toute l'année, vue sur l'étang et les moutons, terrasse, barbecue · 0487 42 73 74",
-  "source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/"
+  "source": "https://www.sainte-ode-tourisme.be/visiter/patrimoine/",
+  "plus": "Le gîte est un point de départ idéal au cœur de l'Ardenne, à une quinzaine de kilomètres de Bastogne et de Saint-Hubert, et non loin de La Roche-en-Ardenne. Les marcheurs ont 268 km d'itinéraires balisés sur le territoire de Sainte-Ode, au fil des sentiers champêtres.\n\nAux alentours, on peut visiter le War Museum de Bastogne, la basilique de Saint-Hubert, le château féodal de La Roche ou des parcs à gibier, et découvrir les restaurateurs et producteurs locaux. Sur place, on se pose dans un bel espace de verdure, pour un apéro ou un barbecue avec vue sur l'étang, seul, en couple ou en famille."
  },
  {
   "id": "lucbourguignon",
