@@ -1184,8 +1184,9 @@
   "type": "village",
   "x": 972,
   "y": 2897,
-  "texte": "Hameau de la section d'Amberloup, entre Sprimont et le domaine de Wachirock. Ses maisons et ses fermes s'alignent le long de la rue d'Orreux, qui relie Sprimont à la vallée de l'Ourthe occidentale.",
-  "zone": "Amberloup"
+  "texte": "Hameau de la section d'Amberloup, entre Sprimont et le domaine de Wachirock. Ses maisons et ses fermes s'alignent le long de la rue d'Orreux, qui relie Sprimont à la vallée de l'Ourthe occidentale. Son nom viendrait du latin horreum, le grenier : Orreux aurait été le grenier, le magasin à vivres du fief d'Amberloup.",
+  "zone": "Amberloup",
+  "source": "https://ekladata.com/nLB0ppa1X6kNBGU3lcAbK2zm4gY/tymologies-des-ections-et.pdf"
  },
  {
   "id": "moriville",
@@ -1193,7 +1194,7 @@
   "type": "village",
   "x": 557,
   "y": 6043,
-  "texte": "Hameau agricole au nord de la commune, le long de la grand-route N4, entre Sébastopol et la limite communale. Il se compose surtout de bâtiments de ferme entourés de prairies.",
+  "texte": "Petit hameau agricole au nord de la commune, le long de la grand-route N4, non loin de Prelle et d'Ortheuville. Il ne compte que quelques adresses, surtout des bâtiments de ferme entourés de prairies.",
   "zone": "Amberloup"
  },
  {
@@ -1202,8 +1203,9 @@
   "type": "village",
   "x": 4255,
   "y": -1986,
-  "texte": "Hameau de la section de Tillet, près de Houmont, traversé par le ruisseau de Brul. On y trouve la ferme de la Pie Noire et les gîtes du Cheval Blanc ; un peu plus bas, au Moulin de Brul, se dresse la chapelle Notre-Dame de Lourdes, liée aux combats de l'hiver 1944-1945.",
-  "zone": "Tillet"
+  "texte": "Hameau de la section de Tillet, près de Houmont, traversé par le ruisseau de Brul. Son nom désignerait des prairies basses et marécageuses asséchées par le feu, ou un enclos défriché anciennement. On y trouve la ferme de la Pie Noire et les gîtes du Cheval Blanc ; un peu plus bas, au Moulin de Brul, se dresse la chapelle Notre-Dame de Lourdes, liée aux combats de l'hiver 1944-1945.",
+  "zone": "Tillet",
+  "source": "https://ekladata.com/nLB0ppa1X6kNBGU3lcAbK2zm4gY/tymologies-des-ections-et.pdf"
  },
  {
   "id": "moulinbrul",
@@ -1220,8 +1222,9 @@
   "type": "village",
   "x": 3475,
   "y": -4467,
-  "texte": "Hameau de la section de Tillet, au sud de la commune, tout près de Magerotte. C'est à Copon que prend sa source le ruisseau du Laval, qui faisait autrefois tourner plusieurs moulins avant de rejoindre l'Ourthe occidentale. Depuis les hauteurs, la vue s'étend jusqu'aux éoliennes de la région.",
-  "zone": "Tillet"
+  "texte": "Hameau de la section de Tillet, au sud de la commune, tout près de Magerotte. Selon l'abbé Césaire Sulbout, son nom pourrait venir du latin caupona, l'auberge : un relais sur la chaussée romaine de Reims à Cologne, qui passait par là. C'est à Copon que prend sa source le ruisseau du Laval, qui faisait autrefois tourner plusieurs moulins avant de rejoindre l'Ourthe occidentale. Depuis les hauteurs, la vue s'étend jusqu'aux éoliennes de la région.",
+  "zone": "Tillet",
+  "source": "https://ekladata.com/nLB0ppa1X6kNBGU3lcAbK2zm4gY/tymologies-des-ections-et.pdf"
  },
  {
   "id": "macravivier",
@@ -1229,7 +1232,8 @@
   "type": "village",
   "x": 3516,
   "y": 3337,
-  "texte": "Petit hameau à l'est de la commune, près de Nabeumont et de la Barrière Hinck, au milieu des prairies et des bois du plateau.",
-  "zone": "Amberloup"
+  "texte": "Petit hameau à l'est de la commune, près de Nabeumont et de la Barrière Hinck, au milieu des prairies et des bois du plateau. Son nom intrigue : la mâcre est une châtaigne d'eau des terrains boueux et marécageux, mais en wallon la « macrâle » est la sorcière. Macrâvivier pourrait donc être « l'étang de la sorcière », peut-être le souvenir d'une légende locale.",
+  "zone": "Amberloup",
+  "source": "https://ekladata.com/nLB0ppa1X6kNBGU3lcAbK2zm4gY/tymologies-des-ections-et.pdf"
  }
 ]
