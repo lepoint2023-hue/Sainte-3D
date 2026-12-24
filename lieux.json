@@ -1177,5 +1177,59 @@
   "pratique": "À droite de l'entrée de l'église Saint-Martin, Amberloup",
   "zone": "Amberloup",
   "source": "https://pcdr-sainte-ode.eklablog.com/croix-paliseul-a87081015"
+ },
+ {
+  "id": "orreux",
+  "nom": "Orreux",
+  "type": "village",
+  "x": 972,
+  "y": 2897,
+  "texte": "Hameau de la section d'Amberloup, entre Sprimont et le domaine de Wachirock. Ses maisons et ses fermes s'alignent le long de la rue d'Orreux, qui relie Sprimont à la vallée de l'Ourthe occidentale.",
+  "zone": "Amberloup"
+ },
+ {
+  "id": "moriville",
+  "nom": "Moriville",
+  "type": "village",
+  "x": 557,
+  "y": 6043,
+  "texte": "Hameau agricole au nord de la commune, le long de la grand-route N4, entre Sébastopol et la limite communale. Il se compose surtout de bâtiments de ferme entourés de prairies.",
+  "zone": "Amberloup"
+ },
+ {
+  "id": "brul",
+  "nom": "Brul",
+  "type": "village",
+  "x": 4255,
+  "y": -1986,
+  "texte": "Hameau de la section de Tillet, près de Houmont, traversé par le ruisseau de Brul. On y trouve la ferme de la Pie Noire et les gîtes du Cheval Blanc ; un peu plus bas, au Moulin de Brul, se dresse la chapelle Notre-Dame de Lourdes, liée aux combats de l'hiver 1944-1945.",
+  "zone": "Tillet"
+ },
+ {
+  "id": "moulinbrul",
+  "nom": "Moulin de Brul",
+  "type": "village",
+  "x": 4252,
+  "y": -2379,
+  "texte": "Lieu-dit au fond de la vallée du ruisseau de Brul, en aval du hameau de Brul. Son nom rappelle un ancien moulin à eau. Tout près se trouve la chapelle Notre-Dame de Lourdes.",
+  "zone": "Tillet"
+ },
+ {
+  "id": "copon",
+  "nom": "Copon",
+  "type": "village",
+  "x": 3475,
+  "y": -4467,
+  "texte": "Hameau de la section de Tillet, au sud de la commune, tout près de Magerotte. C'est à Copon que prend sa source le ruisseau du Laval, qui faisait autrefois tourner plusieurs moulins avant de rejoindre l'Ourthe occidentale. Depuis les hauteurs, la vue s'étend jusqu'aux éoliennes de la région.",
+  "zone": "Tillet"
+ },
+ {
+  "id": "macravivier",
+  "nom": "Macrâvivier",
+  "type": "village",
+  "x": 3516,
+  "y": 3337,
+  "texte": "Petit hameau à l'est de la commune, près de Nabeumont et de la Barrière Hinck, au milieu des prairies et des bois du plateau.",
+  "zone": "Amberloup"
  }
 ]
