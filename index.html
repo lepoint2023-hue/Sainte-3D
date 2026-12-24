@@ -2441,12 +2441,13 @@ function vphAttach(id,nom){const b=$('#info');if(!b||!id)return;const d=document
   const inp=d.querySelector('input'),f=d.querySelector('.vphf');
   inp.onchange=async()=>{const file=inp.files&&inp.files[0];if(!file)return;f.innerHTML=`<p class="msg">${esc(t('Préparation de la photo…'))}</p>`;
     let big,th;try{big=await vphResize(file,1600,0.82);th=await vphResize(file,360,0.7);}catch(e){f.innerHTML=`<p class="msg">${esc(t('Cette image ne peut pas être lue.'))}</p>`;return;}
-    f.innerHTML=`<img class="vphp" src="${th.d}" alt=""><input class="vphnm" maxlength="60" placeholder="${esc(t('Votre prénom (facultatif)'))}"><input class="vphs" name="site" tabindex="-1" autocomplete="off" style="display:none"><div class="acts"><button class="btn go1" type="button" data-v="ok">📤 ${esc(t('Partager la photo'))}</button><button class="btn" type="button" data-v="no">${esc(t('Annuler'))}</button></div>`;
+    f.innerHTML=`<div class="acts"><button class="btn go1" type="button" data-v="ok">📤 ${esc(t('Partager la photo'))}</button><button class="btn" type="button" data-v="no">${esc(t('Annuler'))}</button></div><img class="vphp" src="${th.d}" alt=""><input class="vphnm" maxlength="60" placeholder="${esc(t('Votre prénom (facultatif)'))}"><input class="vphs" name="site" tabindex="-1" autocomplete="off" style="display:none">`;
+    try{f.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){f.scrollIntoView();}
     f.querySelector('[data-v=no]').onclick=()=>{f.innerHTML='';inp.value='';};
     f.querySelector('[data-v=ok]').onclick=async e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='⏳ '+t('Envoi…');
       try{const r=await fetch(GB+'/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({commune:VSITE,lieu:id,lieuNom:nom,nom:f.querySelector('.vphnm').value,site:f.querySelector('.vphs').value,img:big.d,th:th.d,w:big.w,h:big.h,lang:LANG,accord:true})});
         const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);
-        f.innerHTML=`<p class="msg">✅ ${esc(t('Merci ! Votre photo sera visible après validation.'))}</p>`;inp.value='';}
+        f.innerHTML=`<p class="msg">✅ ${esc(t('Merci ! Votre photo sera visible après validation.'))}</p>`;inp.value='';try{f.scrollIntoView({block:'nearest'});}catch(e){}}
       catch(err){f.innerHTML=`<p class="msg">${esc(String(err.message)==='trop'?t('Trop d’envois pour le moment, réessayez plus tard.'):t('L’envoi a échoué. Vérifiez votre connexion et réessayez.'))}</p>`;}};};
   vphAll().then(L=>{if(!d.isConnected)return;const l=L.filter(m=>m.lieu===id);if(!l.length)return;const g=d.querySelector('.vphg');g.hidden=false;
     g.querySelector('summary').textContent=`🖼️ ${t('Photos des visiteurs')} (${l.length})`;
