@@ -371,7 +371,7 @@
   "type": "commerce",
   "x": -1295,
   "y": 4821,
-  "texte": "Boucherie, charcuterie et traiteur.",
+  "texte": "La boucherie Ligot est une affaire de famille installée sur la place de l'Église de Lavacherie. Boucherie, charcuterie et traiteur, elle est connue pour ses salaisons : saucissons, jambon d'Ardenne et autres produits fumés.",
   "pratique": "Place de l'Église 18, Lavacherie · 061 68 80 19"
  },
  {
@@ -380,9 +380,10 @@
   "type": "ferme",
   "x": 744,
   "y": 4209,
-  "texte": "Céréales et boulangerie artisanale : farines et pains de la ferme.",
-  "pratique": "Rue des Tombelles 1, 6680 Sainte-Ode · 0472 45 08 12",
-  "zone": "Amberloup"
+  "texte": "À la Ferme du Gevray, à Aviscourt, Xavier Collignon cultive ses propres céréales et en fait des farines et des pains fermiers. Froment, épeautre et triticale sont moulus de façon artisanale, en respectant la structure du grain, au moulin d'Odeigne, puis transformés à la ferme.",
+  "pratique": "Rue des Tombelles 1, Aviscourt · 0493 08 23 41 ou 0472 45 08 12 · farines sur commande 24 h à l'avance · aussi au Smatch de Bertogne",
+  "zone": "Amberloup",
+  "plus": "La gamme va de la farine de pâtisserie double zéro à la farine intégrale. Les pains, au froment et à l'épeautre de la ferme, sont faits à la main, sans additif. Les farines se commandent 24 heures à l'avance, en sacs de 1, 5, 10 ou 25 kg."
  },
  {
   "id": "corti",
@@ -390,9 +391,10 @@
   "type": "ferme",
   "x": -1103,
   "y": 3451,
-  "texte": "Ferme bio diversifiée : vaches laitières et viandeuses, chèvres, lapins, basse-cour, céréales et fourrages. Fromages au lait cru de vache, lait et œufs en libre-service, 24 h sur 24.",
+  "texte": "À la ferme familiale du hameau de Le Jardin, Isabelle Desse fabrique les Fromages du Corti, au lait cru de vaches bio : tommes jeunes ou affinées, nature ou aromatisées, maquée et plateaux raclette. La ferme est aussi diversifiée : vaches laitières et viandeuses, chèvres, lapins, basse-cour, céréales et fourrages.",
   "pratique": "Rue Le Jardin 21, Lavacherie · fromagerie en self-service, 0497 81 28 66 · deux gîtes à la ferme : Le Jardin B (9 personnes) et Le Jardin C (4 personnes), 061 68 81 89",
-  "source": "https://www.facebook.com/les.fromages.du.corti"
+  "source": "https://www.facebook.com/les.fromages.du.corti",
+  "plus": "Les fromages, le lait et les œufs sont en vente en libre-service à la ferme, 24 heures sur 24, et aussi dans des points relais et sur les marchés du terroir des environs. Le hameau domine la vallée de l'Ourthe, sur un territoire voué à l'élevage depuis le Moyen Âge ; selon la tradition, Le Jardin fournissait les légumes du domaine d'Amberloup."
  },
  {
   "id": "tempsretrouve",
@@ -469,9 +471,10 @@
   "x": -78,
   "y": 2848,
   "zone": "Amberloup",
-  "texte": "Maraîchage et élevage : fruits et légumes de saison.",
+  "texte": "Le Marais d'Orti est le volet agricole du domaine d'Orti, aux côtés de l'hôtel et des restaurants du Relais d'Orti. Maraîchage et élevage y fournissent fruits, légumes et viande de saison, en partie servis à la table du Relais.",
   "pratique": "Rue des Trois Ponts 29, 6680 Sainte-Ode · 0478 06 85 54",
-  "source": "https://www.facebook.com/profile.php?id=100094732923569"
+  "source": "https://www.facebook.com/profile.php?id=100094732923569",
+  "plus": "Le domaine a été créé par un couple, Lisa Driegelinck et Séraphin Boon ; la partie cultures et élevage est menée au sein de la même famille. Sur la photo aérienne, on reconnaît les serres-tunnels et les planches du potager derrière le bâtiment principal."
  },
  {
   "id": "fermeorti",
@@ -630,10 +633,11 @@
   "type": "ferme",
   "x": 4101,
   "y": -1779,
-  "texte": "Ferme en agriculture biologique et biodynamique : produits laitiers, fromages, légumes, viande et charcuterie (BioBouchKeirse).",
+  "texte": "Ferme familiale de Houmont, pionnière de l'agriculture biodynamique en Ardenne depuis 1982. Elle associe vaches laitières, cochons, poules, céréales et maraîchage sur une quarantaine d'hectares, transforme son lait à la ferme et s'ouvre aux visiteurs par des visites et des ateliers.",
   "pratique": "Rue Arc-en-Ciel 59, Houmont · Philippe Keirse, 0499 33 52 11 · Ferme Ponts du Ciel : 061 26 65 53 · magasin le samedi de 11 h à 13 h ou sur rendez-vous",
   "zone": "Tillet",
-  "source": "https://www.facebook.com/profile.php?id=100082951071409"
+  "source": "https://www.facebook.com/profile.php?id=100082951071409",
+  "plus": "En 1982, Paul Keirse et Nicole Borguet reprennent cette ferme de la famille Clarenne pour y pratiquer la biodynamie. Dix-sept vaches Pie Rouge de Campine arrivent, et tout le lait est transformé : maquées, yaourts, crème, beurre, puis la Boulette et la Tomme de Houmont, d'abord vendues dans les épiceries bio de Liège. La ferme vise l'autonomie : fourrages, céréales et betteraves sont produits sur place, l'épeautre est moulu chez un meunier, et le petit-lait nourrit les cochons.\n\nLeur fille Murielle reprend la ferme le 1er avril 2018, avec son frère Vincent, actif depuis 1995 aux champs et à la mécanique. Elle veut une ferme plus ouverte et plus collective : ateliers, formations et accompagnement avec les animaux. Le 1er avril 2023, la Ferme Keirse devient la Ferme Ponts du Ciel : le pont relie la terre et le ciel, à l'image de la biodynamie, et les couleurs de l'arc-en-ciel du logo rappellent la rue Arc-en-Ciel."
  },
  {
   "id": "pienoire",
@@ -652,9 +656,10 @@
   "type": "ferme",
   "x": 2631,
   "y": -1413,
-  "texte": "Élevage de vaches Aubrac, viande en circuit court.",
+  "texte": "À Pinsamont, la Ferme Au Pied du Chêne élève des vaches Aubrac en agriculture biologique. Alain Jacques et Isabelle Georges ont eu un coup de cœur pour cette race du Massif central il y a une trentaine d'années ; ils vendent en circuit court des colis de viande et des charcuteries pur Aubrac.",
   "pratique": "Pinsamont 31 · sur réservation au 0491 89 23 57",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le hameau de Pinsamont, rattaché à l'ancienne commune de Tillet, s'étire sur plus d'un kilomètre et garde plusieurs fermes en pierre du pays. Les éleveurs sont aussi allés à la rencontre des éleveurs du plateau de l'Aubrac, berceau de la race, pour partager leur savoir-faire."
  },
  {
   "id": "renuamont",
