@@ -59,8 +59,9 @@
   "type": "patrimoine",
   "x": 206,
   "y": -157,
-  "texte": "Petite chapelle de village, le long de la rue des Forges.",
-  "source": "https://www.openstreetmap.org/"
+  "texte": "Petite chapelle ouverte, en briques, couverte d'une toiture à deux pans, le long de la rue des Forges à Tillet. On y voit un Christ en croix et une statue de la Vierge.",
+  "source": "https://www.openstreetmap.org/",
+  "plus": "Le nom « des Forges » évoque le travail du fer dans la région, mais il ne permet pas de dater la chapelle. Elle est distincte de la chapelle de la Bonne Dame, liée aux forges de Jehan Piret au XVIe siècle."
  },
  {
   "id": "beauplateau",
@@ -78,9 +79,10 @@
   "type": "village",
   "x": 1004,
   "y": -913,
-  "texte": "Gérimont fait partie des localités rurales du territoire de Tillet. Les exploitations agricoles, les prairies et les routes de liaison forment ici un décor typique de l'Ardenne rurale.",
+  "texte": "Hameau de l'ancienne commune de Tillet, sur la route de Magerotte, tout près de Beauplateau. Ses maisons et fermettes en moellons de grès s'égrènent sur environ 1,5 km le long d'une route sinueuse, au milieu des prairies ; une petite chapelle blanche couverte d'ardoises marque le centre du hameau.",
   "source": "https://www.openstreetmap.org/",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "En wallon, on dit Djèrimånt. Une explication fait venir le nom de Gericus, nom latinisé d'un seigneur, et de « mont », la hauteur, comme beaucoup de noms ardennais en -mont. C'est une hypothèse : rien ne prouve qu'un seigneur Gericus ait vécu ici."
  },
  {
   "id": "croix1",
@@ -127,7 +129,8 @@
   "y": 15,
   "texte": "Roulotte en bois pour 2 personnes, sans Wi-Fi ni télévision, avec toilette sèche et terrasse face aux chevaux et aux ânes. Accueil équestre et activités nature.",
   "pratique": "Rue des Blanches Pierres 3, Tillet · 0479 06 24 86 · natureetmouvement.be",
-  "source": "https://www.natureetmouvement.be"
+  "source": "https://www.natureetmouvement.be",
+  "plus": "Nature & Mouvement, à la Petite Écurie des Blanches Pierres, propose une équitation tournée vers le bien-être, la confiance et le respect des animaux : cours et stages, balades à dos d'âne, ferme pédagogique avec ânes, poneys et petits animaux, équithérapie. Les randonneurs à cheval y trouvent une étape avec paddock, abri et bivouac."
  },
  {
   "id": "amberloup",
@@ -199,8 +202,9 @@
   "type": "patrimoine",
   "x": -1284,
   "y": 4834,
-  "texte": "Monument aux victimes des guerres, près de l'église.",
-  "source": "https://www.openstreetmap.org/"
+  "texte": "Au cœur du village, près de l'église Saint-Aubin, le monument aux morts honore les habitants morts pour la patrie. Il porte la devise « Pro Patria » et l'inscription « La population reconnaissante ».",
+  "source": "https://www.openstreetmap.org/",
+  "plus": "C'est un mémorial des deux guerres : des plaques portent la mention « Prisonniers 40-45 décédés ». Elles ont été restaurées pour le centenaire de la Première Guerre mondiale."
  },
  {
   "id": "stroch",
@@ -413,7 +417,7 @@
   "type": "horeca",
   "x": 157,
   "y": -1460,
-  "texte": "Restaurant et traiteur au Domaine de Beauplateau.",
+  "texte": "Lieu de réception et de restauration avec service traiteur, au domaine de Beauplateau : repas assis, banquets, fêtes de famille et événements sur mesure.",
   "pratique": "Allée des Hêtres 16, Tillet · 061 68 90 75 · leprimordia.be"
  },
  {
@@ -439,8 +443,8 @@
   "type": "hebergement",
   "x": 1535,
   "y": 2802,
-  "texte": "Camping avec restaurant-brasserie.",
-  "pratique": "Wachirock 1 · 061 68 81 31 (coordonnées à confirmer)."
+  "texte": "Camping au lieu-dit Wachirock, à Sprimont, dans le cadre de la vallée du Laval, avec un restaurant-brasserie. Le site de l'ancien moulin à eau de Wachirock a été réaménagé pour l'accueil et la restauration.",
+  "pratique": "Wachirock 5, Sprimont · 0495 82 43 20 (coordonnées à confirmer)"
  },
  {
   "id": "menil",
@@ -645,10 +649,11 @@
   "type": "ferme",
   "x": 4243,
   "y": -1870,
-  "texte": "Ferme laitière avec transformation artisanale : glaces, yaourts, gâteaux glacés et autres produits laitiers de la ferme.",
+  "texte": "À Houmont, la Ferme de la Pie Noire élève des vaches laitières à la robe noire et blanche, celle qui donne son nom à la ferme. Aline Willeme transforme le lait sur place en crèmes glacées, bûches glacées, yaourts et fromage frais, vendus en circuit court.",
   "pratique": "Rue Arc-en-Ciel 50, Houmont · vendredi 18 h-20 h, samedi matin · 0496 06 03 86",
   "zone": "Tillet",
-  "source": "https://www.facebook.com/profile.php?id=100079321881620"
+  "source": "https://www.facebook.com/profile.php?id=100079321881620",
+  "plus": "On trouve aussi ses produits via les réseaux locaux TerroirLux et #jecuisinelocal. La ferme est voisine de la Ferme Ponts du Ciel, dans la même rue Arc-en-Ciel."
  },
  {
   "id": "piedduchene",
@@ -729,8 +734,9 @@
   "type": "horeca",
   "x": 3575,
   "y": 749,
-  "texte": "Restaurant et chambres d'hôtes près de Renuamont.",
-  "zone": "Tillet"
+  "texte": "Maison d'hôtes et table familiale à Rechimont, dans une ancienne bâtisse : accueil familial et cuisine traditionnelle belge.",
+  "zone": "Tillet",
+  "pratique": "Rechimont 2"
  },
  {
   "id": "memorial326",
@@ -791,7 +797,8 @@
   "x": 2145,
   "y": 2139,
   "texte": "Fosset est connu pour son pont, l'un des 25 sites de la route historique de Sainte-Ode. Il raconte les déplacements, les échanges et les contraintes du relief dans une commune de vallées et de cours d'eau. Le peintre Fernand Khnopff y passait ses vacances.",
-  "zone": "Amberloup"
+  "zone": "Amberloup",
+  "plus": "On appelle souvent le pont de Fosset le « pont romain », mais c'est un ouvrage rural du XIXe siècle. Vers 1775, la carte de Ferraris montre déjà la route de Fosset à Renuamont, mais on franchissait alors le Laval à gué. En 1844, un pont en bois en mauvais état est dessiné ; en 1889, le pont de pierre a ses trois arches de 2,50 m, 3 m et 2,50 m, soit environ 12 m.\n\nLe peintre symboliste Fernand Khnopff (1858-1921), dont la famille avait une maison à Fosset, a peint le pont à de nombreuses reprises. Devenu inutile après la construction d'un nouveau pont, l'ancien ouvrage a failli être démoli en 1986 : les habitants l'ont sauvé, il a été restauré en 1996 et classé monument le 14 août 2019. Il figure dans les armoiries de Sainte-Ode, symbole de l'union d'Amberloup, Tillet et Lavacherie.\n\nEntre l'ancienne et la nouvelle route, une chapelle dédiée à saint Roch, invoqué contre les épidémies, abrite le monument aux victimes de Fosset de la guerre 1940-1945."
  },
  {
   "id": "herbaimont",
@@ -818,7 +825,8 @@
   "x": 1303,
   "y": 3256,
   "texte": "Sprimont fait partie du réseau de villages et de hameaux de la commune. Selon le rapport de la 326th Airborne Medical Company, un pont près de Sprimont était détruit le 19 décembre 1944, ce qui compliqua l'évacuation des blessés vers l'arrière.",
-  "zone": "Amberloup"
+  "zone": "Amberloup",
+  "plus": "Le nom viendrait du latin Asper Mons, la « montagne sauvage » ou « inculte », devenu Sprimons puis Sprimont : une hypothèse à vérifier dans les archives. Ancien village d'Amberloup, Sprimont s'étire le long de la N826, qui rejoint la N4 près de la Barrière Hinck. Il n'a pas d'église, mais deux petites chapelles bordent la route ; près du Laval se trouvent l'école, des étangs et le domaine de Wachirock."
  },
  {
   "id": "vil_tonny",
@@ -836,7 +844,8 @@
   "x": -1040,
   "y": 3500,
   "texte": "Hameau de la section de Lavacherie, dans la vallée de l'Ourthe occidentale, entre Amberloup et Lavacherie. On y trouve l'ancien château de Le Jardin et la ferme bio des Fromages du Corti, qui fabrique des fromages au lait cru.",
-  "zone": "Lavacherie"
+  "zone": "Lavacherie",
+  "plus": "En wallon, on dit « à djârdin ». Selon la tradition, la cour féodale d'Amberloup aurait confié à chaque hameau une spécialité : les vaches à Lavacherie, la basse-cour à Aviscourt, les porcs à Porcheresse et les légumes au Jardin. C'est une belle explication, mais elle reste une tradition tant qu'aucun texte médiéval ne la confirme."
  },
  {
   "id": "acul",
@@ -845,7 +854,8 @@
   "x": 1726,
   "y": -1117,
   "texte": "Petit hameau de la section de Tillet, au milieu des prairies, au sud-est du village. Il accueille deux grands gîtes de groupe : La Suite de l'École et Un Coin de Paradis, une ancienne ferme posée sur un hectare de terrain.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le nom viendrait de « Au Col », une piste encore à confirmer. Acul est un tout petit noyau agricole à environ 455 mètres d'altitude, entre Tillet et Chisogne : une dizaine de constructions, dont plusieurs étables et hangars. Le 50e parallèle nord traverse le hameau."
  },
  {
   "id": "chisogne",
@@ -854,7 +864,8 @@
   "x": 1653,
   "y": -347,
   "texte": "Hameau de la section de Tillet, à l'est du village. Une croix de chemin se dresse au cœur du hameau, et le gîte Le Vieil Érable doit son nom à l'érable bicentenaire qui ombrage son jardin.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le ruisseau de Chisogne coupe le hameau en deux avant de rejoindre le Laval. Deux interprétations du nom circulent, « ferme bâtie en hauteur » ou « ferme du ruisseau » : à prendre comme des hypothèses. Le hameau garde d'anciennes fermettes en moellons de grès schisteux, dont deux fermes restaurées en habitations, une chapelle, une croix et un lieu de pique-nique."
  },
  {
   "id": "hubermont",
@@ -863,7 +874,8 @@
   "x": 3657,
   "y": 375,
   "texte": "Village de la section de Tillet, sur le plateau à l'est de la commune. Il possède une école communale et se trouve à deux pas de Rechrival, de Laval et de Rechimont.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "En wallon, on dit Houbièmont. L'église Saint-Martin, construite en 1952 sur les plans de l'architecte Victor Sarlet, est bâtie en grès schisteux. Sa tour, accolée au flanc nord du chœur, est percée à sa base d'un passage ; une niche abrite une statue de saint Martin et la flèche porte un coq girouette.\n\nEn face de l'église, l'école communale accueille les enfants de plusieurs hameaux voisins. À environ 450 mètres d'altitude, Hubermont fait le lien entre les hameaux du plateau, Milliomont, Renuamont et Rechimont, et ceux de la vallée, Laval et Rechrival."
  },
  {
   "id": "vil_laval",
@@ -872,7 +884,8 @@
   "x": 3023,
   "y": 194,
   "texte": "Hameau de la section de Tillet, à l'est de la commune, dans la vallée du Laval. Il s'est formé autour du château-ferme de Laval, siège d'une ancienne seigneurie. Le domaine, agricole et forestier, accueille aujourd'hui des hôtes.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Près du château-ferme, un petit cimetière est le dernier témoin de l'ancienne paroisse de Loupville, dont l'église a disparu ; une publication relie sa disparition à la grande peste de 1636. Le ruisseau du Laval, qui prend sa source à Copon, faisait tourner au moins huit moulins ; celui de Rechrival a fonctionné jusqu'en 1970."
  },
  {
   "id": "magerotte",
@@ -881,7 +894,8 @@
   "x": 3245,
   "y": -3863,
   "texte": "Magerotte réunit deux visages du patrimoine vivant : la chapelle Saint-Isidore, patron des agriculteurs, et la Brasserie Demanez, qui brasse la bière locale L'Odacieuse.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Magerotte possède l'un des biens classés de la commune : un frêne commun, à Magerotte 10, protégé comme site depuis le 20 août 1993. En 2010, il mesurait 24 mètres de haut et 4,94 mètres de tour. Son classement rappelle que le patrimoine d'un hameau ne se limite pas aux pierres : un arbre aussi peut être protégé."
  },
  {
   "id": "magery",
@@ -899,7 +913,8 @@
   "x": 4400,
   "y": 556,
   "texte": "Petit hameau agricole de la section de Tillet, à l'est de la commune : des fermes entourées de grands hangars, au milieu des prairies. Au sud du hameau se dressent trois des six éoliennes du parc éolien de Sainte-Ode, installées en 2003.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Le nom associerait « mont », la hauteur, à Millius, nom latinisé d'un seigneur : une hypothèse qui suggère une origine médiévale, encore à vérifier. Milliomont fait partie, avec Hubermont, Renuamont et Rechimont, du groupe de hameaux du plateau qui dominent la vallée du Laval, près de l'église de Hubermont et de l'ancien site de Loupville."
  },
  {
   "id": "pinsamont",
@@ -908,7 +923,8 @@
   "x": 2602,
   "y": -1479,
   "texte": "Hameau de la section de Tillet, au sud-est du village, au milieu des pâtures. On y élève des vaches Aubrac, une race rustique reconnaissable à ses yeux cernés de noir, dont la viande est vendue en circuit court.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "Une ancienne forme du nom est Pinsaumont ; elle associerait Pinso, nom latinisé d'un seigneur, à « mont », la hauteur : une hypothèse. Le hameau s'étire sur plus de 1,2 km le long d'une route qui franchit le Laval, face à Houmont, sur l'autre versant. Fermes et fermettes en moellons de grès schisteux le bordent, avec une petite chapelle blanche devant l'une d'elles.\n\nUn inventaire communal de 2013 signale aussi à Pinsamont le Grand Vivier et une ancienne mine de schiste, encore à documenter."
  },
  {
   "id": "rechimont",
@@ -935,7 +951,8 @@
   "x": 4230,
   "y": 974,
   "texte": "Renuamont s'inscrit dans un paysage rural de prairies, de bois et de petites routes. On y trouve une ferme avec un parc à daims et les gîtes de Renuamont.",
-  "zone": "Tillet"
+  "zone": "Tillet",
+  "plus": "En wallon, on dit « À R'nouwâmont ». Le nom associerait Renuardus, ou Renaud, à « mons », la hauteur : une hypothèse. Le hameau, assez groupé, suit une rue sinueuse en pente qui se termine en cul-de-sac, sur un plateau qui atteint environ 470 mètres et domine Rechimont, Hubermont, Milliomont et la vallée du Laval.\n\nLa route de Renuamont à Fosset figure déjà sur la carte de Ferraris vers 1775 : on franchissait alors le Laval à gué, bien avant le pont actuel."
  },
  {
   "id": "placeamberloup",
@@ -1104,7 +1121,8 @@
   "zone": "Amberloup",
   "texte": "Passerelle métallique sur l'Ourthe occidentale, sur le sentier d'Orti. Elle fait partie du parcours de la chasse au trésor Totemus « La réserve naturelle d'Orti et ses trésors ».",
   "pratique": "Chasse au trésor gratuite avec l'application Totemus · départ : réserve naturelle d'Orti, Fontenal 28 / rue de la Gare, Amberloup · parking gratuit",
-  "source": "https://totemus.com/en/the-hunts/18-luxembourg-sainte-ode-la-reserve-naturelle-dorti-et-ses-tresors/"
+  "source": "https://totemus.com/en/the-hunts/18-luxembourg-sainte-ode-la-reserve-naturelle-dorti-et-ses-tresors/",
+  "plus": "Une passerelle piétonne entre Lavacherie et Amberloup a été inaugurée en juillet 2024. Réalisée dans le cadre du développement rural communal, elle emprunte l'ancienne assise du chemin de fer vicinal et remplace un chemin forestier peu praticable, en tenant compte de la réserve naturelle toute proche."
  },
  {
   "id": "pontrechrival",
