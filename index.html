@@ -183,7 +183,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224o').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224p').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224o').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224p').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -2286,11 +2286,18 @@ function frame(dt){
   renderer.render(scene,camera);
   const w=innerWidth,h=innerHeight,cd=mode==='air'?camera.position.distanceTo(controls.target):0;
   const proj=(x,y,dz)=>{v3.set(x,Y(x,y)+dz,-y);const d=camera.position.distanceTo(v3);v3.project(camera);return [d,v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,(v3.x+1)/2*w,(1-v3.y)/2*h];};
-  for(const l of labels){const [d,ok,X,Yp]=proj(l.x,l.y,l.dz);const show=labelsOn&&ok&&(l.cls==='commune'?(mode==='air'&&cd>2200):mode==='air'?(l.cls==='place'||d<Math.min(700,Math.max(400,cd*0.5))):d<(mode==='balloon'?1200:180));
-    l.el.style.display=show?'block':'none';if(show){l.el.style.left=X+'px';l.el.style.top=Yp+'px';}}
+  const LB=[],ovl=(b)=>LB.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
+  for(const l of labels){const [d,ok,X,Yp]=proj(l.x,l.y,l.dz);let show=labelsOn&&ok&&(l.cls==='commune'?(mode==='air'&&cd>2200):mode==='air'?(l.cls==='place'||d<Math.min(700,Math.max(400,cd*0.5))):d<(mode==='balloon'?1200:180));
+    if(show){if(l.el.style.display!=='block'){l.el.style.display='block';}if(!l.bw){l.bw=l.el.offsetWidth;l.bh=l.el.offsetHeight;if(!l.bw)l.bw=0;}
+      /* évite que deux noms se chevauchent : on remonte d'un cran, sinon on cache le moins important */
+      let dy=0,b=null;for(const t of [0,1,-1]){const yy=Yp-t*(l.bh+2);const c=[X-l.bw/2-2,yy-l.bh,X+l.bw/2+2,yy];if(!ovl(c)){b=c;dy=yy;break;}}
+      if(!b&&l.cls!=='place')show=false;else{if(!b){b=[X-l.bw/2,Yp-l.bh,X+l.bw/2,Yp];dy=Yp;}LB.push(b);l.el.style.left=X+'px';l.el.style.top=dy+'px';}}
+    l.el.style.display=show?'block':'none';}
   if(mode==='air'&&routeOn.size){const want=Math.max(1.5,Math.min(22,cd*0.004));if(Math.abs(want-routeW)/routeW>0.3)buildRouteRibbons(want);}
-  for(const p of rpins){const [d,ok,X,Yp]=proj(p.x,p.y,mode==='air'?20:4);const show=ok&&(mode==='air'||d<600);p.el.style.display=show?'flex':'none';if(show){p.el.style.left=X+'px';p.el.style.top=Yp+'px';}}
-  const boxes=[];if(svcG&&labelsOn)for(const sp of svcG.children){if(!sp.visible)continue;v3.copy(sp.position);v3.project(camera);if(v3.z>=1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1)continue;const X=(v3.x+1)/2*w,Yp=(1-v3.y)/2*h,r=sp.scale.y*h/(4*Math.tan(camera.fov*Math.PI/360))+2;
+  for(const p of rpins){const [d,ok,X,Yp]=proj(p.x,p.y,mode==='air'?20:4);const show=ok&&(mode==='air'||d<600);p.el.style.display=show?'flex':'none';if(show){if(!p.bw){p.bw=p.el.offsetWidth;p.bh=p.el.offsetHeight;}
+    let yy=Yp,b=[X-p.bw/2,Yp-p.bh,X+p.bw/2,Yp];for(const t of [0,1,2,-1,3,-2]){const y2=Yp-t*(p.bh*0.9);const c=[X-p.bw/2,y2-p.bh,X+p.bw/2,y2];if(!ovl(c)){yy=y2;b=c;break;}}
+    LB.push(b);p.el.style.left=X+'px';p.el.style.top=yy+'px';}}
+  const boxes=LB.slice();if(svcG&&labelsOn)for(const sp of svcG.children){if(!sp.visible)continue;v3.copy(sp.position);v3.project(camera);if(v3.z>=1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1)continue;const X=(v3.x+1)/2*w,Yp=(1-v3.y)/2*h,r=sp.scale.y*h/(4*Math.tan(camera.fov*Math.PI/360))+2;
     /* écarte les ronds qui se chevauchent pour qu'ils restent cliquables */
     let s=null;for(const [ox,oy] of SVC_SLOTS){const b=[X-r+ox*2*r,Yp-2*r-oy*2*r,X+r+ox*2*r,Yp-oy*2*r];if(!boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])){s=[ox,oy,b];break;}}
     if(!s)s=[0,0,[X-r,Yp-2*r,X+r,Yp]];sp.center.set(0.5-s[0],-s[1]);boxes.push(s[2]);}
