@@ -124,9 +124,9 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
     <button class="btn" id="bRoutes" aria-pressed="false"><span class="mi">🥾</span>Balades<span class="ml">&nbsp;balisées</span></button>
     <button class="btn" id="bTour" aria-pressed="false"><span class="mi">✨</span>Découverte<span class="ml">&nbsp;guidée</span></button>
     <button class="btn" id="bLieux" aria-pressed="false"><span class="mi">📍</span>Lieux<span class="ml">&nbsp;à découvrir</span></button>
-    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Déplacement : vue aérienne ou à pied"><span id="modeIco">🌍</span> <span class="lbl">Déplacement</span></button>
+    <div class="pop"><button class="btn" id="bMode" aria-expanded="false" title="Déplacement : vue aérienne ou à pied"><span id="modeIco">🌍</span> <span class="lbl">Déplacement sur la carte</span></button>
       <div class="card menu" id="modeMenu"><div class="mh">Déplacement</div><button class="btn" id="mAir" aria-pressed="true">🗺️ Vue aérienne</button><button class="btn" id="mWalk" aria-pressed="false">🚶 À pied</button><button class="btn" id="mFunT" aria-expanded="false" style="font-size:12.5px;opacity:.8;justify-content:space-between">✨ Déplacement fun <span id="mFunA">▸</span></button><div id="mFunBox" style="display:none;flex-direction:column;gap:6px;padding-left:10px;border-left:2px solid #e3dccb"><button class="btn" id="mBal" aria-pressed="false">🎈 Montgolfière</button><button class="btn" id="mPier" aria-pressed="false">🦵 P.P</button><button class="btn fun" id="mPY" aria-pressed="false">🦸 Super-héros</button><button class="btn" id="mBike" aria-pressed="false">🚲 Vélo</button><button class="btn" id="mCar" aria-pressed="false">🛸 Bolide</button><button class="btn" id="mFly" aria-pressed="false">🛸 Soucoupe volante</button></div></div></div>
-    <button class="btn notr" id="bHunt" title="Chasse au trésor"><span class="mi">🗝️</span><span class="lbl" id="bHuntL">Chasses</span></button>
+    <button class="btn notr" id="bHunt" title="Chasse au trésor"><span class="mi">🗝️</span><span class="lbl" id="bHuntL">Chasses au trésor</span></button>
     <button class="btn" id="bPrat" aria-pressed="false"><span class="mi">ℹ️</span><span class="dl">Pratique</span><span class="ml">Infos pratiques</span></button>
     <div class="pop"><button class="btn ico" id="bAff" aria-expanded="false" aria-label="Affichage" title="Affichage"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ml">Affichage de la carte</span></button>
       <div class="card menu" id="affMenu">
@@ -183,8 +183,8 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224w').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
-function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261224x').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
 (function(){const W=document.createElement('div');W.innerHTML='<div id="langPick" class="notr"><div class="lp"><h3>🌍 Langue · Language · Taal · Sprache</h3><p>Choisissez votre langue — Choose your language — Kies uw taal — Wählen Sie Ihre Sprache</p><div class="g"><button data-lp="fr"><span>🇫🇷</span>Français</button><button data-lp="nl"><span>🇳🇱</span>Nederlands</button><button data-lp="en"><span>🇬🇧</span>English</button><button data-lp="de"><span>🇩🇪</span>Deutsch</button></div></div></div>';const P=W.firstElementChild;document.body.appendChild(P);const B=document.getElementById('bLangTop'),T=document.getElementById('bLangTxt');
@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224w').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261224x').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -1145,7 +1145,7 @@ function setMode(m,at){
   const ga=!at&&!tour&&m!==mode?goalAt(m):null;if(ga&&m!=='air')at=ga;
   const prev=mode;mode=m;
   for(const [id,k] of [['#mAir','air'],['#mBal','balloon'],['#mBike','bike'],['#mCar','car'],['#mFly','fly']])$(id).setAttribute('aria-pressed',m===k);for(const [id,s] of [['#mWalk','ode'],['#mPier','pierard'],['#mPY','py']])$(id).setAttribute('aria-pressed',m==='walk'&&SKIN===s);
-  $('#modeIco').textContent=m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'🦵':'🦸'):{air:'🌍',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?'Déplacement':m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'P.P':'Super-héros'):{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Bolide',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
+  $('#modeIco').textContent=m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'🦵':'🦸'):{air:'🌍',balloon:'🎈',walk:'🚶',bike:'🚲',car:'🛸',fly:'🛸'}[m];$('#bMode').querySelector('.lbl').textContent=m==='air'?t('Déplacement sur la carte'):m==='walk'&&SKIN!=='ode'?(SKIN==='pierard'?'P.P':'Super-héros'):{balloon:'Montgolfière',walk:'À pied',bike:'Vélo',car:'Bolide',fly:'Soucoupe volante'}[m];$('#near').style.display='none';
   const touch=matchMedia('(pointer:coarse)').matches;
   if((m==='bike'||m==='walk')&&exag>1.5&&prevExag==null){prevExag=exag;setExag(1.5);}
   if(m!=='bike'&&m!=='walk'&&prevExag!=null){const e=prevExag;prevExag=null;setExag(e);}
@@ -2573,7 +2573,7 @@ function setupUI(){
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pop'))closePops();});
   for(const id of ['#mAir','#mBal','#mWalk','#mPier','#mPY','#mBike','#mCar','#mFly'])$(id).addEventListener('click',()=>closePops());
   $('#bPres').onclick=e=>{if(e.target.closest('.px')){if(window.PRES)PRES.stopShare();return;}presOpen(true);};setTimeout(()=>presOpen(false),6000);
-  $('#bHuntL').textContent={fr:'Chasses',en:'Hunts',nl:'Jachten',de:'Schatzsuche'}[LANG]||'Chasse';$('#bHunt').onclick=()=>huntOpen(true);try{const s=JSON.parse(localStorage.getItem('so3d-chasse')||'null');if(s&&s.on)setTimeout(()=>huntOpen(false),5000);}catch(e){}
+  $('#bHuntL').textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[LANG]||'Chasse';$('#bHunt').onclick=()=>huntOpen(true);try{const s=JSON.parse(localStorage.getItem('so3d-chasse')||'null');if(s&&s.on)setTimeout(()=>huntOpen(false),5000);}catch(e){}
   $('#bMus').onclick=e=>{musOn=!musOn;e.currentTarget.setAttribute('aria-pressed',musOn);musOn?musStart():musStop();};
   $('#near').onclick=()=>{if(nearO)showPoi(nearO,false);$('#near').style.display='none';};
   $('#bSon').onclick=e=>{soundOn=!soundOn;e.target.setAttribute('aria-pressed',soundOn);if(!soundOn){voxStop();if('speechSynthesis' in window)speechSynthesis.cancel();}};
