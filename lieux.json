@@ -245,8 +245,9 @@
   "type": "patrimoine",
   "x": -1132,
   "y": 3296,
-  "texte": "Ancienne demeure au hameau de Le Jardin, entre Amberloup et Lavacherie.",
-  "source": "https://www.openstreetmap.org/"
+  "texte": "Ancienne demeure au hameau de Le Jardin, entre Amberloup et Lavacherie, dans la vallée de l'Ourthe occidentale. Le nom du hameau raconterait sa fonction d'autrefois : c'est là qu'auraient été cultivés les légumes du domaine seigneurial d'Amberloup.",
+  "source": "https://www.openstreetmap.org/",
+  "plus": "Selon la tradition, la cour féodale d'Amberloup avait confié à chaque hameau une spécialité agricole : les vaches à Lavacherie, la basse-cour à Aviscourt, les porcs à Porcheresse et les potagers au Jardin. Lavacherie est citée pour la première fois dans une charte de 1381. Cette belle explication des noms de lieux reste une tradition : le texte d'origine n'a pas été retrouvé.\n\nLe château est une propriété privée : on le découvre depuis la route. Tout près, la ferme Le Jardin produit les Fromages du Corti."
  },
  {
   "id": "footso",
@@ -331,8 +332,9 @@
   "type": "vue",
   "x": -1660,
   "y": 6579,
-  "texte": "Point de vue sur la vallée de l'Ourthe occidentale, au-dessus de la Bonne Dame. On y monte par une promenade au départ de Lavacherie.",
-  "source": "https://www.sainte-ode-tourisme.be/visiter/nature/"
+  "texte": "Le Rocher du Coucou domine un méandre de l'Ourthe occidentale, au nord de Lavacherie. De là-haut, le regard embrasse à 180 degrés la vallée, la zone rocheuse et les versants boisés de hêtres. C'est le point culminant de la promenade de la Bonne Dame, qui relie la chapelle, sa source et ce belvédère.",
+  "source": "https://www.sainte-ode-tourisme.be/visiter/nature/",
+  "plus": "La promenade de la Bonne Dame fait environ 4,6 km, balisée d'un rectangle jaune, au départ de la N829 à la sortie de Lavacherie. On peut aussi y monter par la grande boucle de 10 km du Parc naturel des Deux Ourthes, au départ de l'église de Lavacherie (rectangle bleu).\n\nArdenne belge Tourisme le classe parmi les dix panoramas à découvrir de la région. Certains textes l'associent au point de vue du Cheslin, tout proche. Aucune légende ancienne propre au rocher n'est connue : son nom vient sans doute simplement de l'oiseau."
  },
  {
   "id": "aireorti",
@@ -398,9 +400,10 @@
   "type": "loisir",
   "x": 1634,
   "y": 4440,
-  "texte": "Concerts de musique classique à Herbaimont.",
+  "texte": "« Le Temps Retrouvé » est une série de concerts de musique de chambre née en juillet 2012 à Herbaimont, à une dizaine de kilomètres au nord de Bastogne. Les concerts ont lieu dans un fenil rénové, « le Fenil aux mille divans », où le public s'installe dans des canapés, au plus près des musiciens.",
   "pratique": "Rue du Hadja 1 · 0498 83 65 19. Programme sur réservation.",
-  "zone": "Amberloup"
+  "zone": "Amberloup",
+  "plus": "Le directeur artistique est le violoncelliste Nicolas Deletaille. La salle possède plusieurs pianos historiques, dont un Blüthner d'environ 1865, un piano viennois d'environ 1883 et un Pleyel de 1903 ; les musiciens jouent sur instruments modernes ou anciens, parfois avec cordes en boyau. Le programme est annoncé sur la page Facebook de la série ; réservation conseillée."
  },
  {
   "id": "primordia",
@@ -764,7 +767,8 @@
   "x": -6716,
   "y": 3128,
   "zone": "Lavacherie",
-  "texte": "Zone humide de fagne au cœur de la forêt de Freyr : tourbières, sphaignes et linaigrettes. Milieu fragile : on l'observe depuis les chemins."
+  "texte": "Zone humide de fagne au cœur de la forêt de Freyr : tourbières, sphaignes et linaigrettes. Milieu fragile : on l'observe depuis les chemins.",
+  "plus": "La Hutte est aussi le nom d'un petit ruisseau qui, avec le Golet, le Ri des Chevaux et le Ri Bailet, creuse les micro-vallées du massif de Saint-Michel-Freyr. La forêt de Freyr couvre environ 3 100 hectares sur Sainte-Ode, Saint-Hubert, Libramont-Chevigny et Tenneville ; c'est un site Natura 2000, avec des landes humides, des landes sèches et des mares tourbeuses.\n\nLes deux tiers du territoire de Lavacherie appartiennent à la grande forêt de Freyr, qui culmine vers 570 mètres dans le Freyr royal. Les fagnes y sont fragiles : on reste sur les chemins balisés, comme la promenade L4 de la forêt de Freyr (9,3 km au départ de Lavacherie), et on respecte les périodes de chasse."
  },
  {
   "id": "aviscourt",
