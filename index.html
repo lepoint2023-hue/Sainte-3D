@@ -2490,7 +2490,7 @@ function gbAttach(id,nom){const b=$('#info');if(!b||!id)return;const d=document.
   d.innerHTML=`<div class="gbl"></div><button class="btn" type="button">✍️ Vous connaissez une histoire sur ce lieu ?</button>`;b.appendChild(d);
   d.querySelector('button').onclick=e=>{e.currentTarget.outerHTML=gbForm('histoire',id,nom);gbBind(d);};
   gbList({type:'histoire',lieu:id}).then(l=>{if(l.length&&d.isConnected)d.querySelector('.gbl').innerHTML=`<h3>${esc(t('Histoires des visiteurs'))}</h3>`+l.map(gbItem).join('');}).catch(()=>{});}
-function card(html){const b=$('#info');b.classList.remove('gbcard');b.innerHTML='<button class="btn x" aria-label="Fermer">✕</button>'+html;b.style.display='block';b.querySelector('.x').onclick=()=>{b.style.display='none';clearSel();if(window.poiStop)poiStop();};}
+function card(html){const b=$('#info');b.classList.remove('gbcard');b.innerHTML='<button class="btn x" aria-label="Fermer">✕</button>'+html;b.style.display='block';b.scrollTop=0;b.querySelector('.x').onclick=()=>{b.style.display='none';clearSel();if(window.poiStop)poiStop();};}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 
 /* ---------- interface ---------- */
