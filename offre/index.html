@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Votre commune en 3D – NDdigitalconnect</title><link rel="icon" href="logo.png">
-<meta name="description" content="Carte 3D interactive pour les communes : relief, patrimoine, balades guidées avec voix en 4 langues, hors connexion. Démo : Sainte-Ode et Saint-Hubert.">
+<title>Votre commune en 3D – NDdigitalconnect</title><link rel="icon" href="logo.png"><meta name="robots" content="index,follow">
+<meta name="description" content="Carte 3D interactive pour les communes : relief, patrimoine, balades guidées avec voix en 4 langues, hors connexion.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#f6f4ee}
-a{color:#1f4d36}a:hover{color:#123323}
+body{margin:0;background:#f5f7fb}
+a{color:#0e2a5c}a:hover{color:#081b3d}
 h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none}
 </style>
 </head><body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1c2a22; background: #f6f4ee; min-height: 100vh">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0f1b2e; background: #f5f7fb; min-height: 100vh">
 
 <header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
 <img src="logo.png" alt="ND Digital Connect" style="display: block; height: 60px; width: auto">
@@ -23,74 +23,75 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 999 1 520px; min-width: 0">
-<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2f7a52">Carte interactive pour les communes</p>
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1b4fa0">Carte interactive pour les communes</p>
 <h1 style="margin: 0; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.02em">Votre commune en 3D, dans la poche de chaque visiteur.</h1>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #3c4b42; max-width: 600px">Relief, villages, patrimoine et balades guidées sur une seule carte, avec la voix en quatre langues. Elle s'ouvre dans le navigateur, s'installe comme une application et fonctionne même sans réseau.</p>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #33415a; max-width: 600px">Relief, villages, patrimoine et balades guidées sur une seule carte, avec la voix en quatre langues. Elle s'ouvre dans le navigateur, s'installe comme une application et fonctionne même sans réseau.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
-<a class="btn" href="https://lepoint2023-hue.github.io/Sainte-3D/" style="background: #1f4d36; color: #fff">Essayer Sainte-Ode en 3D</a>
-<a class="btn" href="https://lepoint2023-hue.github.io/Saint-Hubert-3D/" style="background: #fff; color: #1f4d36; border: 1.5px solid #1f4d36">Voir Saint-Hubert en 3D</a>
+<a class="btn" href="#contact" style="background: #0e2a5c; color: #fff">Demander une démonstration</a>
+<a class="btn" href="#video" style="background: #fff; color: #0e2a5c; border: 1.5px solid #0e2a5c">Voir la carte en vidéo</a>
 </div>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 50px rgba(20,40,30,.18)">
-<img src="side.jpg" alt="Vue en 3D du relief boisé de Sainte-Ode, avec les points d'intérêt" style="display: block; width: 100%; height: 420px; object-fit: cover">
+<div style="flex: 1 1 300px; min-width: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 50px rgba(10,25,60,.22)">
+<img src="side2.jpg" alt="Le village de Tillet en 3D, avec ses maisons, son église et ses points d'intérêt" style="display: block; width: 100%; height: 420px; object-fit: cover">
 </div>
 </section>
 
-<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
-<img src="hero.jpg" alt="Panorama 3D des forêts et prairies de la commune" style="display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 22px">
-</div>
+<section id="video" style="max-width: 1180px; margin: 0 auto; padding: 8px 24px 0">
+<video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Vidéo : survol de la commune de Sainte-Ode en 3D, zoom sur le village de Tillet et ouverture d'une découverte guidée" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: 0 20px 50px rgba(10,25,60,.22); background: #0e2a5c"></video>
+<p style="margin: 12px 0 0; font-size: 14px; color: #56627a; text-align: center">Survol de Sainte-Ode, zoom sur Tillet et ouverture d'une balade guidée.</p>
+</section>
 
 <section id="offre" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 24px">
 <h2 style="margin: 0; font-size: 38px; letter-spacing: -0.01em">Ce que la carte offre</h2>
-<p style="margin: 12px 0 32px; font-size: 18px; color: #4a584f; max-width: 720px">Tout ce qui est en ligne à Sainte-Ode et Saint-Hubert, adapté au territoire de votre commune.</p>
+<p style="margin: 12px 0 32px; font-size: 18px; color: #46536b; max-width: 720px">Déjà en service à Sainte-Ode et à Saint-Hubert, et adaptée au territoire de chaque commune.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z M14 6a2 2 0 1 0 0.01 0"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z M14 6a2 2 0 1 0 0.01 0"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Carte 3D du territoire</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Relief, forêts, villages et bâtiments, à explorer du doigt comme un jeu.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Relief, forêts, villages et bâtiments, à explorer du doigt comme un jeu.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-6 8-6s4 6 8 6 M6 9a2 2 0 1 0 0.01 0 M18 7a2 2 0 1 0 0.01 0"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-6 8-6s4 6 8 6 M6 9a2 2 0 1 0 0.01 0 M18 7a2 2 0 1 0 0.01 0"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Balades guidées</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Des circuits commentés, étape par étape, avec guidage GPS sur le terrain.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Des circuits commentés, étape par étape, avec guidage GPS sur le terrain.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Voix en 4 langues</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Chaque fiche se lit à voix haute en français, néerlandais, anglais et allemand.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Chaque fiche se lit à voix haute en français, néerlandais, anglais et allemand.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 9a2 2 0 1 0 0.01 0"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 9a2 2 0 1 0 0.01 0"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Fiches de lieux</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Patrimoine, nature, horeca, hébergements et infos pratiques, avec « En savoir plus ».</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Patrimoine, nature, horeca, hébergements et infos pratiques, avec « En savoir plus ».</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0 M8 14a4 4 0 0 1 8 0 M12 18v.01 M3 3l18 18"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0 M8 14a4 4 0 0 1 8 0 M12 18v.01 M3 3l18 18"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Sans réseau</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">La carte se télécharge une fois et marche ensuite au fond des bois.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">La carte se télécharge une fois et marche ensuite au fond des bois.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M11 18h2"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M11 18h2"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">S’installe comme une app</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Une icône sur l’écran d’accueil, sans passer par un magasin d’applications.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Une icône sur l’écran d’accueil, sans passer par un magasin d’applications.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 16a3 3 0 1 0 0.01 0"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 16a3 3 0 1 0 0.01 0"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Photos des visiteurs</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Les visiteurs partagent leurs photos ; la commune les valide avant publication.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Les visiteurs partagent leurs photos ; la commune les valide avant publication.</p>
 </div>
 
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f7a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14"></path></svg>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b4fa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14"></path></svg>
 <h3 style="margin: 12px 0 6px; font-size: 19px">Carte ancienne</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">La carte de Ferraris de 1777 en fond de carte, avec un curseur pour comparer.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">La carte de Ferraris de 1777 en fond de carte, avec un curseur pour comparer.</p>
 </div>
 
 </div>
@@ -99,55 +100,55 @@ h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
 <section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px">
 <h2 style="margin: 0 0 20px; font-size: 38px">Pour qui ?</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<span style="padding: 12px 18px; border-radius: 999px; background: #e4efe7; font-weight: 500">Communes</span>
-<span style="padding: 12px 18px; border-radius: 999px; background: #e4efe7; font-weight: 500">Offices du Tourisme</span>
-<span style="padding: 12px 18px; border-radius: 999px; background: #e4efe7; font-weight: 500">Maisons du Tourisme</span>
-<span style="padding: 12px 18px; border-radius: 999px; background: #e4efe7; font-weight: 500">GAL et parcs naturels</span>
-<span style="padding: 12px 18px; border-radius: 999px; background: #e4efe7; font-weight: 500">Syndicats d'initiative</span>
+<span style="padding: 12px 18px; border-radius: 999px; background: #e6ecf7; font-weight: 500">Communes</span>
+<span style="padding: 12px 18px; border-radius: 999px; background: #e6ecf7; font-weight: 500">Offices du Tourisme</span>
+<span style="padding: 12px 18px; border-radius: 999px; background: #e6ecf7; font-weight: 500">Maisons du Tourisme</span>
+<span style="padding: 12px 18px; border-radius: 999px; background: #e6ecf7; font-weight: 500">GAL et parcs naturels</span>
+<span style="padding: 12px 18px; border-radius: 999px; background: #e6ecf7; font-weight: 500">Syndicats d'initiative</span>
 </div>
 </section>
 
 <section id="tarifs" style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px">
 <h2 style="margin: 0 0 8px; font-size: 38px">Un tarif adapté à votre territoire</h2>
-<p style="margin: 0 0 28px; font-size: 18px; color: #4a584f; max-width: 760px">Chaque commune est différente. Le prix dépend de la taille du territoire, du nombre de villages et de lieux à décrire, des balades souhaitées et des langues. Vous recevez un devis gratuit et détaillé après un premier échange.</p>
+<p style="margin: 0 0 28px; font-size: 18px; color: #46536b; max-width: 760px">Chaque commune est différente. Le prix dépend de la taille du territoire, du nombre de villages et de lieux à décrire, des balades souhaitées et des langues. Vous recevez un devis gratuit et détaillé après un premier échange.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
-<div style="background: #1f4d36; color: #fff; border-radius: 22px; padding: 30px">
+<div style="background: #0e2a5c; color: #fff; border-radius: 22px; padding: 30px">
 <p style="margin: 0; font-size: 15px; opacity: .85">1. Création de la carte</p>
 <p style="margin: 6px 0 16px; font: 700 30px 'Space Grotesk', sans-serif">Un montant unique</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; opacity: .92">Carte 3D du territoire, fiches de lieux, balades guidées, voix et traductions en 4 langues, photos des visiteurs et livre d'or.</p>
 </div>
-<div style="background: #fff; border-radius: 22px; padding: 30px; border: 1px solid #e3e0d6">
-<p style="margin: 0; font-size: 15px; color: #4a584f">2. Maintenance et mises à jour</p>
+<div style="background: #fff; border-radius: 22px; padding: 30px; border: 1px solid #dde3ee">
+<p style="margin: 0; font-size: 15px; color: #46536b">2. Maintenance et mises à jour</p>
 <p style="margin: 6px 0 16px; font: 700 30px 'Space Grotesk', sans-serif">Un forfait annuel</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a584f">Hébergement, corrections, compatibilité avec les nouveaux téléphones et un volume d'heures chaque année pour ajouter, modifier ou retirer des fiches, avec traductions et voix.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #46536b">Hébergement, corrections, compatibilité avec les nouveaux téléphones et un volume d'heures chaque année pour ajouter, modifier ou retirer des fiches, avec traductions et voix.</p>
 </div>
 </div>
-<p style="margin: 20px 0 0; font-size: 16px; color: #4a584f">Pour la plupart des communes, le projet peut être commandé selon la procédure simplifiée des marchés publics de faible montant.</p>
+<p style="margin: 20px 0 0; font-size: 16px; color: #46536b">Pour la plupart des communes, le projet peut être commandé selon la procédure simplifiée des marchés publics de faible montant.</p>
 </section>
 
 <section id="aides" style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px">
 <h2 style="margin: 0 0 8px; font-size: 38px">Des aides peuvent réduire la facture</h2>
-<p style="margin: 0 0 28px; font-size: 18px; color: #4a584f; max-width: 760px">Le projet peut s'inscrire dans plusieurs financements wallons. Les conditions changent : vérifiez l'appel en cours.</p>
+<p style="margin: 0 0 28px; font-size: 18px; color: #46536b; max-width: 760px">Le projet peut s'inscrire dans plusieurs financements wallons. Les conditions changent : vérifiez l'appel en cours.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6"><h3 style="margin: 0 0 8px; font-size: 19px">GAL – programme LEADER</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Tourisme durable et accès au numérique, avec un taux de subvention élevé, porté par le GAL de votre territoire.</p></div>
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6"><h3 style="margin: 0 0 8px; font-size: 19px">Smart Région</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Les appels « Territoire intelligent » de Digital Wallonia sont ouverts aux communes rurales.</p></div>
-<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #e3e0d6"><h3 style="margin: 0 0 8px; font-size: 19px">Promotion touristique</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a584f">Les Offices et Maisons du Tourisme reçoivent des subventions de Tourisme Wallonie pour leurs actions de promotion.</p></div>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee"><h3 style="margin: 0 0 8px; font-size: 19px">GAL – programme LEADER</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Tourisme durable et accès au numérique, avec un taux de subvention élevé, porté par le GAL de votre territoire.</p></div>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee"><h3 style="margin: 0 0 8px; font-size: 19px">Smart Région</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Les appels « Territoire intelligent » de Digital Wallonia sont ouverts aux communes rurales.</p></div>
+<div style="background: #fff; border-radius: 18px; padding: 22px; border: 1px solid #dde3ee"><h3 style="margin: 0 0 8px; font-size: 19px">Promotion touristique</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #46536b">Les Offices et Maisons du Tourisme reçoivent des subventions de Tourisme Wallonie pour leurs actions de promotion.</p></div>
 </div>
 </section>
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px">
-<div style="background: #e4efe7; border-radius: 22px; padding: 30px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1f4d36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
-<div style="flex: 1 1 400px; min-width: 0"><h3 style="margin: 0 0 6px; font-size: 22px">Simple côté données personnelles</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #33443a">Pas de compte, pas de publicité, pas de suivi des visiteurs. La position GPS reste sur le téléphone. Seuls le prénom facultatif, les messages du livre d'or et les photos envoyées sont gardés, après validation par la commune.</p></div>
+<div style="background: #e6ecf7; border-radius: 22px; padding: 30px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0e2a5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+<div style="flex: 1 1 400px; min-width: 0"><h3 style="margin: 0 0 6px; font-size: 22px">Simple côté données personnelles</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2e3b52">Pas de compte, pas de publicité, pas de suivi des visiteurs. La position GPS reste sur le téléphone. Seuls le prénom facultatif, les messages du livre d'or et les photos envoyées sont gardés, après validation par la commune.</p></div>
 </div>
 </section>
 
 <section id="contact" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 80px; text-align: center">
 <img src="loup.png" alt="Le loup de ND Digital Connect" style="display: block; width: 280px; max-width: 70%; height: auto; margin: 0 auto 24px">
 <h2 style="margin: 0; font-size: 40px">Envie de voir votre commune en 3D ?</h2>
-<p style="margin: 14px auto 28px; font-size: 18px; color: #4a584f; max-width: 620px">Une démonstration sur place ou en ligne, avec les premiers lieux de votre territoire.</p>
-<a class="btn" href="mailto:nddigitalconnect@gmail.com?subject=D%C3%A9monstration%20carte%203D" style="background: #1f4d36; color: #fff">Demander une démonstration</a>
-<p style="margin: 28px 0 0; font-size: 15px; color: #5b675f">Nicolas Dermine · NDdigitalconnect · <a href="mailto:nddigitalconnect@gmail.com">nddigitalconnect@gmail.com</a> · <a href="tel:+32471615012">0471 61 50 12</a></p>
+<p style="margin: 14px auto 28px; font-size: 18px; color: #46536b; max-width: 620px">Une démonstration sur place ou en ligne, avec les premiers lieux de votre territoire.</p>
+<a class="btn" href="mailto:nddigitalconnect@gmail.com?subject=D%C3%A9monstration%20carte%203D" style="background: #0e2a5c; color: #fff">Demander une démonstration</a>
+<p style="margin: 28px 0 0; font-size: 15px; color: #56627a">Nicolas Dermine · NDdigitalconnect · <a href="mailto:nddigitalconnect@gmail.com">nddigitalconnect@gmail.com</a> · <a href="tel:+32471615012">0471 61 50 12</a></p>
 </section>
 
 </div>
