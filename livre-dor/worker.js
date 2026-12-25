@@ -100,7 +100,7 @@ async function notifyPhoto(req, env, m) {
   const th = `${base}/thumb/${m.id}.jpg?s=${await hmac(env, 'p' + m.id + ':voir')}`;
   const hdr = { 'Content-Type': 'application/json' }; if (env.NTFY_TOKEN) hdr.Authorization = 'Bearer ' + env.NTFY_TOKEN;
   const payload = JSON.stringify({ topic: env.NTFY_TOPIC, title: (m.commune === 'sh' ? '[Saint-Hubert] ' : '') + `📷 Photo · ${m.lieuNom || m.lieu}`,
-    message: `Envoyée par ${m.nom}`, attach: th, filename: 'photo.jpg', tags: [m.commune === 'sh' ? 'saint-hubert' : 'sainte-ode'], click: env.ADMIN_URL || ADMIN_URL_DEF,
+    message: `Envoyée par ${m.nom} · touchez pour voir la photo`, attach: th, filename: 'photo.jpg', tags: [m.commune === 'sh' ? 'saint-hubert' : 'sainte-ode'], click: th.replace('/thumb/', '/photo/'),
     actions: [{ action: 'view', label: '✅ Publier', url: await q('approve'), clear: true }, { action: 'view', label: '❌ Refuser', url: await q('reject'), clear: true }, { action: 'view', label: 'Ouvrir', url: env.ADMIN_URL || ADMIN_URL_DEF }] });
   let st = 0, info = '';
   for (let i = 0; i < 3; i++) {
@@ -219,7 +219,7 @@ export default {
 
     // État de l'alerte téléphone (diagnostic, sans donnée privée)
     if (req.method === 'GET' && p === '/sante')
-      return json(req, { version: 6, alerte: !!env.NTFY_TOPIC, jeton: !!env.NTFY_TOKEN, dernierEnvoi: JSON.parse((await env.SO3D.get('ntfy:last')) || 'null') });
+      return json(req, { version: 7, alerte: !!env.NTFY_TOPIC, jeton: !!env.NTFY_TOKEN, dernierEnvoi: JSON.parse((await env.SO3D.get('ntfy:last')) || 'null') });
 
     // Publier / refuser depuis la notification du téléphone (lien signé, valable pour ce seul message)
     if (p === '/quick') return quick(req, env, url);
