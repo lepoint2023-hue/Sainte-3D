@@ -183,7 +183,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261225d').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261225e').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261225d').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261223j').then(r=>r.json()),fetch('lieux.json?v=20261225e').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -2471,7 +2471,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gb
 const VSITE=(typeof SITE!=='undefined'?SITE:'so');let VPH=null;function vphAll(){if(!VPH)VPH=fetch(GB+'/photos?commune='+VSITE).then(r=>r.ok?r.json():[]).catch(()=>{VPH=null;return [];});return VPH;}
 function vphResize(file,max,q){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok({d:c.toDataURL('image/jpeg',q),w,h});};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('img'));};im.src=u;});}
 function vphAttach(id,nom){const b=$('#info');if(!b||!id)return;const d=document.createElement('div');d.className='gbx vph';
-  d.innerHTML=`<label class="btn vphb">📷 ${esc(t('Faites une photo du lieu et partagez-la'))}<input type="file" accept="image/*" capture="environment" hidden></label><small class="vphn">${esc(t('En partageant, vous acceptez que la photo soit publiée sur la carte.'))}</small><div class="vphf"></div><details class="vphg" hidden><summary></summary><div class="vphl"></div></details>`;b.appendChild(d);
+  d.innerHTML=`<label class="btn vphb">📷 ${esc(t('Faites une photo du lieu et partagez-la'))}<input type="file" accept="image/*" capture="environment" hidden></label><small class="vphn">${esc(t('En partageant, vous acceptez que la photo soit publiée sur la carte après vérification. Évitez de photographier des personnes sans leur accord. Pour faire retirer une photo, il suffit de le demander via le livre d’or.'))}</small><div class="vphf"></div><details class="vphg" hidden><summary></summary><div class="vphl"></div></details>`;b.appendChild(d);
   const inp=d.querySelector('input'),f=d.querySelector('.vphf');
   inp.onchange=async()=>{const file=inp.files&&inp.files[0];if(!file)return;f.innerHTML=`<p class="msg">${esc(t('Préparation de la photo…'))}</p>`;
     let big,th;try{big=await vphResize(file,1600,0.82);th=await vphResize(file,360,0.7);}catch(e){f.innerHTML=`<p class="msg">${esc(t('Cette image ne peut pas être lue.'))}</p>`;return;}
