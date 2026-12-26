@@ -115,6 +115,9 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 #warDate .tp{display:block;font:500 14px system-ui;margin-top:2px;opacity:.95}#warLeg{position:fixed;left:50%;transform:translateX(-50%);top:222px;z-index:7;background:rgba(20,24,32,.7);color:#fff;padding:5px 12px;border-radius:10px;font:12px system-ui;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;pointer-events:none;max-width:92vw}#warLeg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}#warLeg small{opacity:.75;width:100%;text-align:center}
 #cineBar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:18px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c 40%);color:#fff;display:flex;align-items:flex-end;gap:14px}#cineS{flex:1;font:500 18px/1.4 Georgia,serif;text-shadow:0 1px 4px #000;max-width:900px;margin:0 auto}#cineX{border:0;border-radius:10px;background:#fff3;color:#fff;padding:8px 12px;font:14px system-ui}
 body.cineOn header,body.cineOn #bMe,body.cineOn #bPres,body.cineOn #bAR,body.cineOn #tourBar,body.cineOn #warDate,body.cineOn #warLeg,body.cineOn #compass,body.cineOn #mm,body.cineOn #mmx,body.cineOn #instBar,body.cineOn #info,body.cineOn .lab,body.cineOn #lidM{display:none!important}
+#fmTop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;text-align:center;color:#fff;pointer-events:none}#fmDate{display:inline-block;background:rgba(20,24,32,.8);padding:8px 22px;border-radius:12px;font:600 26px Georgia,serif;box-shadow:0 4px 16px rgba(0,0,0,.35)}#fmTop .lg{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font:13px system-ui;background:rgba(20,24,32,.65);padding:5px 12px;border-radius:10px}#fmTop .lg i{display:inline-block;width:16px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+body.fmOn header,body.fmOn #bMe,body.fmOn #bPres,body.fmOn #bAR,body.fmOn #tourBar,body.fmOn #warDate,body.fmOn #warLeg,body.fmOn #mm,body.fmOn #mmx,body.fmOn #instBar,body.fmOn #info,body.fmOn .pin,body.fmOn #lidM,body.fmOn #compass{display:none!important}
+#info .mn{position:absolute;top:8px;right:48px;min-height:34px;width:34px;padding:0}body.touring #info{max-height:36%}#info.mini{max-height:58px!important;overflow:hidden}@media(max-width:700px){body.touring #info{max-height:30%}}
 </style>
 <style>#langPick{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(20,28,24,.45)}#langPick.on{display:flex}#langPick .lp{color:#1f2a24;color-scheme:light;background:#fffdf8;border-radius:18px;padding:22px 20px;max-width:340px;width:88%;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;font-family:inherit}#langPick h3{margin:0 0 4px;font-size:17px;color:#1f2a24}#langPick p{margin:0 0 14px;font-size:12.5px;color:#666;line-height:1.5}#langPick .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#langPick button{color:#1f2a24;border:1.5px solid #d8d2c4;background:#fff;border-radius:12px;padding:12px 6px;font-size:15px;cursor:pointer}#langPick button[aria-pressed=true]{border-color:#2f6b4f;background:#eaf4ee;font-weight:600}#langPick button span{display:block;font-size:22px;margin-bottom:2px}</style>
 </head>
@@ -190,7 +193,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226f').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226g').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -1535,7 +1538,7 @@ function wfStep(dt){if(!WF.g||!WF.g.visible)return;if(WF.line.visible){if(WF.t<1
   const sc=Math.max(1,camera.position.distanceTo(controls.target)/700);for(const a of WF.arr){a.u=(a.u+dt*0.12)%1;const n=a.R.length-1,f=a.u*n,i=Math.min(n-1,f|0),p=a.R[i],q=a.R[i+1],x=p[0]+(q[0]-p[0])*(f-i),y=p[1]+(q[1]-p[1])*(f-i);
     a.g.position.set(x,Y(x,y)+10,-y);a.g.rotation.y=-Math.atan2(q[0]-p[0],q[1]-p[1]);a.g.scale.setScalar(sc*0.7);a.g.children[0].material.opacity=Math.min(1,Math.sin(a.u*Math.PI)*2);}}
 function warDate(o){const el=$('#warDate');if(!el)return;const d=tour&&tour.c.id==='guerre'&&o?WARD[o.id]:null;
-  el.innerHTML=d?`${esc(t(d[0]))}${d[1]?`<span class="tp">🌡️ ${esc(t(d[1]))}</span>`:''}`:'';el.style.display=d?'':'none';wfSet(d?o:null);}
+  el.innerHTML=d?`${esc(t(d[0]))}${d[1]?`<span class="tp">🌡️ ${esc(t(d[1]))}</span>`:''}`:'';el.style.display=d?'':'none';wpShow(d?o:null);}
 let WINTER=false;function winterOn(on){WINTER=on;snowSet(on||(typeof LIVE!=='undefined'&&LIVE.on&&LIVE.snow));}
 function skyApply(){if(!scene||!scene.fog)return;if(!skyBase)skyBase={fog:scene.fog.color.clone()};const L=typeof LIVE!=='undefined'?LIVE:null;let fg=skyBase.fog.clone(),alt=false;
   if(SNOW){fg.set(0xc5ced8);alt=true;}else if(L&&L.cloud>0.6){fg.lerp(new THREE.Color(0xb7c0c9),Math.min(1,(L.cloud-0.6)*2.5));alt=true;}
@@ -1613,6 +1616,75 @@ function cineStep(dt){if(!CINE.on)return;CINE.t+=dt;const tt=CINE.t,u=Math.min(1
   let ax=0,ay=0;for(const g of CINE.us){ax+=g.position.x;ay-=g.position.z;}ax/=CINE.us.length;ay/=CINE.us.length;const cx=ax*0.85+400*0.15,cy=ay*0.85+600*0.15,ang=0.6+tt*0.035,dist=750-u*300,el=0.38-u*0.1,z=Y(cx,cy);controls.target.set(cx,z,-cy);camera.position.set(cx+Math.sin(ang)*dist*Math.cos(el),z+dist*Math.sin(el),-cy+Math.cos(ang)*dist*Math.cos(el));camera.lookAt(controls.target);
   if(CINE.sub>=CINE_TXT.length-1&&!CINE.busy&&tt>48)CINE.endT=CINE.endT||tt;if(CINE.endT&&tt>CINE.endT+2.5)cineStop();}
 function cineStop(){if(!CINE.on)return;CINE.on=false;CINE.endT=0;voxStop();try{speechSynthesis.cancel();}catch(e){}scene.remove(CINE.g);CINE.g.traverse(o=>{if(o.geometry)o.geometry.dispose();});controls.enabled=CINE.ctl;if(tour&&CINE.tp!==null)tour.pause=CINE.tp;if(!CINE.wasSnow&&!WINTER)snowSet(false);const b=$('#cineBar');if(b)b.remove();document.body.classList.remove('cineOn');if(WF.g&&CINE.wf)WF.g.visible=true;controls.update();}
+/* ---------- carte animée « La bataille des Ardennes à Sainte-Ode » : zones allemande / américaine qui évoluent, vues de haut ---------- */
+const FM={on:false};
+/* lignes de front : du « côté gauche » de la ligne (en marchant du premier au dernier point) se trouvent les troupes allemandes */
+const FMK=[
+ {t:0,d:'18 décembre 1944',L:[[3000,16000],[16000,3000]]},
+ {t:7,d:'19 décembre 1944',L:[[1500,9500],[9000,1500]]},
+ {t:15,d:'21 décembre 1944',L:[[-5000,9000],[9000,-4000]]},
+ {t:23,d:'24 décembre 1944',L:[[-14000,0],[-2000,-12000]]},
+ {t:33,d:'1er janvier 1945',L:[[-8000,-2900],[-3500,-2500],[-1000,-1900],[176,-1750],[1004,-1350],[2602,-1950],[3600,-1300],[4300,-900],[7500,-400]]},
+ {t:43,d:'5 janvier 1945',L:[[-8000,-1800],[-3500,-1400],[-800,-800],[500,-550],[1700,-750],[3000,-350],[3800,-800],[4700,-1200],[7500,-900]]},
+ {t:51,d:'10 janvier 1945',L:[[-8000,1400],[-3500,1100],[-500,900],[1000,700],[2500,800],[3700,1500],[5000,1700],[7500,1500]]},
+ {t:60,d:'13 janvier 1945',L:[[-6000,16000],[16000,4000]]}];
+const FMA=[[7,15,'de',[[9500,4500],[2835,4116],[-6000,4800]]],[13,21,'de',[[6000,3500],[2330,2330],[1486,1602]]],[15,23,'de',[[9000,-1500],[3500,-240],[-16,33],[-7000,300]]],
+ [33,43,'us',[[4600,-7000],[4320,800]]],[33,43,'us',[[-2500,-7500],[1004,-1300]]],[43,51,'us',[[4000,-7000],[4043,-1495]]],[43,51,'us',[[-3000,-7000],[-1000,-1800]]],
+ [51,60,'us',[[-1600,-3200],[-16,33]]],[51,60,'us',[[1500,-2800],[500,300]]],[60,68,'de',[[1500,2500],[5500,9000]]],[60,68,'us',[[-300,1200],[-1790,6560]]]];
+const FMT=[[0,'Décembre 1944. Les Américains tiennent l’Ardenne, qu’ils croient calme. Le 16, l’offensive allemande commence plus à l’est.'],
+ [7,'Le 19 décembre, des colonnes allemandes contournent Bastogne par le nord. À Herbaimont, l’hôpital de campagne américain est pris dans la nuit.'],
+ [15,'Les blindés allemands filent vers l’ouest, vers la Meuse. Ils traversent les villages de Sainte-Ode.'],
+ [23,'À Noël, toute la commune est derrière les lignes allemandes. Bastogne, encerclée, est dégagée par Patton le 26 décembre.'],
+ [33,'Fin décembre, les Américains contre-attaquent depuis le sud. Le 1er janvier, la Führer-Begleit-Brigade tient la ligne de Gérimont à Pinsamont.'],
+ [43,'Début janvier, la 17th Airborne attaque vers Houmont et Flamierge. Les combats sont terribles, dans la neige et le froid.'],
+ [51,'Du 7 au 10 janvier, la 87th Infantry Division et le 761st Tank Battalion prennent Tillet.'],
+ [60,'Les 12 et 13 janvier, les Allemands se retirent vers le nord-est. Les Américains rejoignent les Britanniques sur l’Ourthe. Sainte-Ode est libérée.'],
+ [68,'Carte schématique : les positions sont approximatives.']];
+function fmLine(t){let i=0;while(i<FMK.length-2&&t>=FMK[i+1].t)i++;const a=FMK[i],b=FMK[i+1],u=Math.max(0,Math.min(1,(t-a.t-1)/Math.max(1,b.t-a.t-2)));const e=u*u*(3-2*u),A=rsmp(a.L,60),B=rsmp(b.L,60);return {P:A.map((p,k)=>[p[0]+(B[k][0]-p[0])*e,p[1]+(B[k][1]-p[1])*e]),d:(u>0.5?b:a).d};}
+function fmDraw(T){const c=FM.c,cw=FM.cv.width,ch=FM.cv.height,{x0,y0,W,H}=FM.b,X=x=>(x-x0)/W*cw,Yp=y=>(y0+H-y)/H*ch;c.clearRect(0,0,cw,ch);
+  const {P,d}=fmLine(T);const n=P.length,dx=P[n-1][0]-P[0][0],dy=P[n-1][1]-P[0][1],l=Math.hypot(dx,dy)||1,nx=-dy/l*40000,ny=dx/l*40000;
+  /* zone américaine = tout ; zone allemande par-dessus */
+  c.fillStyle='rgba(47,111,219,.22)';c.fillRect(0,0,cw,ch);
+  c.beginPath();c.moveTo(X(P[0][0]),Yp(P[0][1]));for(const p of P)c.lineTo(X(p[0]),Yp(p[1]));c.lineTo(X(P[n-1][0]+nx),Yp(P[n-1][1]+ny));c.lineTo(X(P[0][0]+nx),Yp(P[0][1]+ny));c.closePath();c.fillStyle='rgba(150,30,30,.38)';c.fill();
+  c.beginPath();c.moveTo(X(P[0][0]),Yp(P[0][1]));for(const p of P)c.lineTo(X(p[0]),Yp(p[1]));c.lineWidth=7;c.strokeStyle='rgba(255,255,255,.9)';c.stroke();c.lineWidth=3.5;c.strokeStyle='#c1121f';c.setLineDash([14,8]);c.lineDashOffset=-T*20;c.stroke();c.setLineDash([]);
+  for(const [t0,t1,k,Q] of FMA){if(T<t0||T>t1+1.5)continue;const u=Math.min(1,(T-t0)/((t1-t0)*0.75)),R=rsmp(Q,50),m=Math.max(2,Math.round(u*49)),al=T>t1?Math.max(0,1-(T-t1)/1.5):1;
+    c.globalAlpha=al;c.beginPath();c.moveTo(X(R[0][0]),Yp(R[0][1]));for(let j=1;j<=m;j++)c.lineTo(X(R[j][0]),Yp(R[j][1]));c.lineCap='round';c.lineWidth=16;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();c.lineWidth=11;c.strokeStyle=k==='us'?'#2f6fdb':'#3a3a3a';c.stroke();
+    const a=R[m],b=R[m-1],an=Math.atan2(-(a[1]-b[1]),a[0]-b[0]),hx=X(a[0]),hy=Yp(a[1]);c.save();c.translate(hx,hy);c.rotate(an);c.beginPath();c.moveTo(22,0);c.lineTo(-12,-17);c.lineTo(-12,17);c.closePath();c.fillStyle=k==='us'?'#2f6fdb':'#3a3a3a';c.lineWidth=3;c.strokeStyle='#fff';c.stroke();c.fill();c.restore();c.globalAlpha=1;}
+  FM.tex.needsUpdate=true;if(FM.dl!==d){FM.dl=d;$('#fmDate').textContent=t(d);}}
+function fmStart(){if(FM.on)return;if(tour)tourStop(false);FM.on=true;FM.t=0;FM.sub=-1;FM.busy=false;FM.endT=0;const g=G();FM.b={x0:g.x0-2000,y0:g.y0-2000,W:g.nx*g.step+4000,H:g.ny*g.step+4000};
+  FM.cv=document.createElement('canvas');FM.cv.width=1024;FM.cv.height=Math.round(1024*FM.b.H/FM.b.W);FM.c=FM.cv.getContext('2d');FM.tex=new THREE.CanvasTexture(FM.cv);
+  const NX=90,NY=Math.round(90*FM.b.H/FM.b.W),geo=new THREE.PlaneGeometry(FM.b.W,FM.b.H,NX,NY),P=geo.attributes.position;for(let i=0;i<P.count;i++){const x=FM.b.x0+FM.b.W/2+P.getX(i),y=FM.b.y0+FM.b.H/2+P.getY(i),inG=x>g.x0&&x<g.x0+g.nx*g.step&&y>g.y0&&y<g.y0+g.ny*g.step;P.setXYZ(i,x,(inG?Y(x,y):zmin)+25,-y);}
+  FM.m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:FM.tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));FM.m.renderOrder=30;FM.m.frustumCulled=false;scene.add(FM.m);
+  FM.ctl=controls.enabled;controls.enabled=false;FM.wasSnow=SNOW;snowSet(true);document.body.classList.add('fmOn');FM.sv=svcG?svcG.visible:true;if(svcG)svcG.visible=false;FM.md=controls.maxDistance;controls.maxDistance=60000;FM.fog=[scene.fog.near,scene.fog.far];scene.fog.near=30000;scene.fog.far=60000;$('#info').style.display='none';voxStop();try{speechSynthesis.cancel();}catch(e){}
+  const el=document.createElement('div');el.id='cineBar';el.innerHTML='<div id="cineS"></div><button id="cineX">✕ '+esc(t('Quitter'))+'</button>';document.body.appendChild(el);$('#cineX').onclick=fmStop;
+  const top=document.createElement('div');top.id='fmTop';top.innerHTML=`<div id="fmDate"></div><div class="lg"><span><i style="background:rgba(150,30,30,.75)"></i>${esc(t('Zone allemande'))}</span><span><i style="background:rgba(47,111,219,.6)"></i>${esc(t('Zone américaine'))}</span><span><i style="background:#c1121f;height:4px"></i>${esc(t('Ligne de front'))}</span></div>`;document.body.appendChild(top);}
+function fmStep(dt){if(!FM.on)return;FM.t+=dt;const tt=FM.t;
+  const nx=FM.sub+1;if(nx<FMT.length&&!FM.busy&&tt>=FMT[nx][0]){FM.sub=nx;const x=t(FMT[nx][1]);$('#cineS').textContent=x;FM.busy=true;const done=()=>{FM.busy=false;};if(!voxPlay(x,done))ttsSay(x,done);setTimeout(done,16000);}
+  /* la carte n'avance pas plus vite que la voix */
+  if(FM.busy&&nx<FMT.length&&tt>FMT[nx][0]-0.05)FM.t=FMT[nx][0]-0.05;
+  fmDraw(Math.min(FM.t,68));
+  const ang=-0.2+FM.t*0.004,dist=17000*Math.max(1,innerHeight/innerWidth*1.4),el=1.1,cx=-400,cy=700,z=Y(cx,cy);controls.target.set(cx,z,-cy);camera.position.set(cx+Math.sin(ang)*dist*Math.cos(el),z+dist*Math.sin(el),-cy+Math.cos(ang)*dist*Math.cos(el));camera.lookAt(controls.target);
+  if(FM.sub>=FMT.length-1&&!FM.busy){FM.endT=FM.endT||tt;if(tt>FM.endT+3)fmStop();}}
+function fmStop(){if(!FM.on)return;FM.on=false;voxStop();try{speechSynthesis.cancel();}catch(e){}scene.remove(FM.m);FM.m.geometry.dispose();FM.tex.dispose();controls.enabled=FM.ctl;if(!FM.wasSnow&&!WINTER)snowSet(false);
+  for(const id of ['cineBar','fmTop']){const b=$('#'+id);if(b)b.remove();}document.body.classList.remove('fmOn');if(svcG)svcG.visible=FM.sv;controls.maxDistance=FM.md;scene.fog.near=FM.fog[0];scene.fog.far=FM.fog[1];camera.position.sub(controls.target).setLength(Math.min(FM.md*0.8,camera.position.distanceTo(controls.target))).add(controls.target);controls.update();}
+/* ---------- décors des haltes du circuit de guerre : ce dont parle la fiche est visible sur la carte ---------- */
+const WPROP={g:null,id:null};
+function wpTent(){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:0x7a7f5a}),k=2.2;const b=new THREE.Mesh(new THREE.BoxGeometry(5*k,1.6*k,8*k),m);b.position.y=0.8*k;g.add(b);
+  const r=new THREE.Mesh(new THREE.CylinderGeometry(0.01,3.6*k,2*k,4,1),m);r.rotation.y=Math.PI/4;r.scale.z=1.6;r.position.y=2.6*k;g.add(r);
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(32,32,30,0,7);x.fill();x.fillStyle='#d00';x.fillRect(26,10,12,44);x.fillRect(10,26,44,12);
+  const c=new THREE.Mesh(new THREE.PlaneGeometry(4*k,4*k),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));c.rotation.x=-Math.PI/2;c.position.y=3.8*k;g.add(c);return g;}
+function wpAmb(){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:0x5b6340}),k=2.2;const b=new THREE.Mesh(new THREE.BoxGeometry(2.2*k,2.2*k,5*k),m);b.position.y=1.4*k;g.add(b);const cab=new THREE.Mesh(new THREE.BoxGeometry(2.1*k,1.4*k,1.6*k),m);cab.position.set(0,1*k,-3.2*k);g.add(cab);
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#d00';x.fillRect(26,8,12,48);x.fillRect(8,26,48,12);const c=new THREE.Mesh(new THREE.PlaneGeometry(1.8*k,1.8*k),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));c.rotation.x=-Math.PI/2;c.position.y=2.55*k;g.add(c);return g;}
+function wpSign(txt){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const x=cv.getContext('2d');x.fillStyle='rgba(20,24,32,.85)';x.beginPath();x.roundRect?x.roundRect(0,0,512,96,24):x.rect(0,0,512,96);x.fill();x.fillStyle='#fff';x.font='600 44px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,50);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.scale.set(64,12,1);sp.renderOrder=40;return sp;}
+function wpPlace(o,x,y,ry,tilt,sink){o.position.set(x,Y(x,y)-(sink||0),-y);o.rotation.set(tilt||0,ry||0,(tilt||0)*0.6);WPROP.g.add(o);return o;}
+const WPB={
+ memorial326:()=>{for(let i=0;i<6;i++)wpPlace(wpTent(),2835-70+(i%3)*28,4116+40+Math.floor(i/3)*30,0.3);wpPlace(wpSign(t('Hôpital de campagne, 19 décembre 1944')),2805,4170).position.y+=40;},
+ v_herbaimont_m:()=>{for(let i=0;i<3;i++)wpPlace(wpAmb(),1649-40+i*22,4383-30+i*6,1.2);wpPlace(wpSign(t('Station de triage')),1649,4383).position.y+=36;},
+ w_fosset:()=>{wpPlace(cineTank(0x5a5f63),2330,2330,2.2);wpPlace(cineTank(0x5a5f63),2370,2300,2.0);wpPlace(wpSign(t('Chars allemands, 22 décembre 1944')),2350,2315).position.y+=40;},
+ w_barracuda:()=>{const tk=wpPlace(cineTank(0x4b5320),4320,800,0.9,0.18,2.6);for(let i=0;i<2;i++)wpPlace(cineTank(0x4b5320),4180-i*60,560-i*80,0.7);wpPlace(wpSign('Barracuda'),4320,800).position.y+=34;WPROP.smoke=tk;},
+ w_tillet:()=>{for(let i=0;i<4;i++)wpPlace(cineTank(0x4b5320),-260+i*40,-260+i*25,0.6);}};
+function wpShow(o){if(WPROP.g){scene.remove(WPROP.g);WPROP.g=null;}WPROP.smoke=null;if(!o||!(tour&&tour.c.id==='guerre')||!WPB[o.id])return;WPROP.g=new THREE.Group();scene.add(WPROP.g);WPB[o.id]();}
 /*LIVE*//* ---------- carte vivante : heure, soleil et météo réelles (Open-Meteo) ---------- */
 const LIVE={on:false,cloud:0,night:0,snow:false,tm:null,txt:''};let liveLights=null,winPts=null;
 function sunElev(d){const la=50.02*Math.PI/180,lo=5.52,J=d/864e5+2440587.5-2451545,g=(357.529+0.98560028*J)*Math.PI/180,q=280.459+0.98564736*J,L=(q+1.915*Math.sin(g)+0.02*Math.sin(2*g))*Math.PI/180,e=23.439*Math.PI/180,dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gm=(18.697374558+24.06570982441908*J)%24,ha=(gm*15+lo)*Math.PI/180-ra;
@@ -2298,7 +2370,7 @@ function tourStart(id,v){const c=TOURS.find(c=>c.id===id);if(!c)return;if(ride||
   {const o=stops[0];if(v!=='air'){const d=Math.hypot(o.x-x,o.y-y)||1,k=Math.min(1,(GROUND.includes(v)?45:140)/d);let px=o.x+(x-o.x)*k,py=o.y+(y-o.y)*k;if(GROUND.includes(v))[px,py]=snapRoad(px,py,120);{const rv=(v==='balloon'||v==='fly'||v==='car')?-1:1;setMode(v,[px,py,Math.atan2(-(o.x-px)*rv,(o.y-py)*rv)]);}if(v==='balloon')veh.h=Y(veh.x,veh.y)+140;}
    else{if(mode!=='air')setMode('air');if(c.intro){const O=overview();controls.target.copy(O.tgt);camera.position.copy(O.pos);controls.update();}else{const t0=controls.target,dv=camera.position.clone().sub(t0),z=Y(o.x,o.y);controls.target.set(o.x,z,-o.y);if(dv.length()>900)dv.setLength(900);camera.position.set(o.x+dv.x,z+Math.max(dv.y,250),-o.y+dv.z);controls.update();}}}
   tour={c,stops,i:0,v,ph:'go',t:0,pause:false,voice:tour?tour.voice:true,spoken:false};if(c.id==='guerre'){tour.winter=true;winterOn(true);}document.body.classList.add('touring');
-  $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico;$('#tourBar').title=t(c.nom);tourStep();if(c.intro){const T=tour;T.introBusy=true;card(`<span class="tag">${c.ico}</span><h2>${esc(t(c.nom))}</h2><p>${esc(t(c.intro))}</p>`);tourSay(t(c.intro),()=>{if(tour!==T)return;T.introBusy=false;if(T.waitIntro){T.waitIntro=false;tourArrive();}});}}
+  $('#tourBar').style.display='flex';$('#tourT').textContent=c.ico;$('#tourBar').title=t(c.nom);tourStep();if(c.intro){const T=tour;T.introBusy=true;card(`<span class="tag">${c.ico}</span><h2>${esc(t(c.nom))}</h2><p>${esc(t(c.intro))}</p>`+(c.id==='guerre'?`<div class="acts"><button class="btn go1" onclick="fmStart()">🎬 ${esc(t('Voir la bataille en carte animée'))}</button></div>`:''));tourSay(t(c.intro),()=>{if(tour!==T)return;T.introBusy=false;if(T.waitIntro){T.waitIntro=false;tourArrive();}});}}
 const FRU=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'],FRD={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante',7:'septante',8:'quatre-vingt',9:'nonante'};
 function frNum(n){if(n<20)return FRU[n];if(n<100){const d=Math.floor(n/10),u=n%10;let w=FRD[d];if(d===8&&u===0)return 'quatre-vingts';if(u===0)return w;return w+(u===1&&d!==8?' et un':'-'+FRU[u]);}
   if(n<1000){const c=Math.floor(n/100),r=n%100;let w=c===1?'cent':FRU[c]+' cent';if(r===0)return c>1?w+'s':w;return w+' '+frNum(r);}
@@ -2318,7 +2390,7 @@ function tourStep(){const o=tour.stops[tour.i];focHide();tour.ph='go';tour.t=0;t
   if(tour.v==='air'){controls.autoRotate=false;const t0=controls.target.clone(),c0=camera.position.clone(),t1=new THREE.Vector3(o.x,Y(o.x,o.y),-o.y),dir=c0.clone().sub(t0);const l0=dir.length();dir.normalize();if(dir.y<0.5){dir.y=0.5;dir.normalize();}
     tour.air={t0,t1,dir,l0,s:0,dur:t0.distanceTo(t1)<60?1.2:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
 const FOCUS_ID={memorial326:'small',gayet:'small',g_gayet:'small',monument:'small',fontaine:'small',pontfosset:'mid',t_pont:'mid',v_fnapg:'mid'};
-const FOC={small:{air:55,st:[40,60],h:[22,38],g:10,ring:6},mid:{air:170,st:[80,110],h:[45,65],g:18,ring:14},wide:{air:420,st:[130,170],h:[70,95],g:28,ring:0}};
+const FOC={small:{air:150,st:[55,80],h:[30,50],g:10,ring:6},mid:{air:340,st:[110,150],h:[60,85],g:18,ring:14},wide:{air:720,st:[170,220],h:[90,120],g:28,ring:0}};
 function tourFoc(o){if(o._foc)return FOC[o._foc];let k=FOCUS_ID[o.id];if(!k){const ty=o.type||o.tag||'';if(/patrimoine|mémoire|monument/i.test(ty)){let bd=1e9;for(const b of D.b){const a=b[0];if(Math.abs(a[0]-o.x)>80||Math.abs(a[1]-o.y)>80)continue;let cx=0,cy=0,n=a.length/2;for(let q=0;q<a.length;q+=2){cx+=a[q];cy+=a[q+1];}const d=Math.hypot(cx/n-o.x,cy/n-o.y);if(d<bd)bd=d;}k=bd>12?'small':'mid';}else k='wide';}o._foc=k;return FOC[k];}
 let focRing=null;function focShow(o){const F=tourFoc(o);if(!F.ring){if(focRing)focRing.visible=false;return;}if(!focRing){focRing=new THREE.Mesh(new THREE.RingGeometry(0.82,1,48),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide}));focRing.rotation.x=-Math.PI/2;focRing.renderOrder=25;scene.add(focRing);}focRing.scale.set(F.ring,F.ring,1);focRing.position.set(o.x,Y(o.x,o.y)+0.4,-o.y);focRing.visible=true;}
 function focHide(){if(focRing)focRing.visible=false;}
@@ -2331,8 +2403,8 @@ function tourArrive(){if(tour.introBusy){tour.ph='wait';tour.waitIntro=true;retu
   tour.spoken=!(tour.voice&&'speechSynthesis' in window);const T=tour,I=tour.i;tourSay(txt,()=>{if(tour===T&&T.i===I)T.spoken=true;});}
 function tourPrev(){if(!tour||tour.i<=0)return;tour.introBusy=false;tour.waitIntro=false;try{voxStop();speechSynthesis&&speechSynthesis.cancel();}catch(e){}tour.i--;tourStep();}
 function tourNext(){if(!tour)return;if(tour.i+1>=tour.stops.length){tourStop(true);return;}tour.i++;tourStep();}
-function tourStop(done){if(!tour)return;if(tour.winter)winterOn(false);warDate(null);if(tour._fog){scene.fog.near=tour._fog[0];scene.fog.far=tour._fog[1];}tour=null;focHide();controls.autoRotate=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());document.body.classList.remove('touring');$('#tourBar').style.display='none';
-  if(done){card(`<span class="tag">✨</span><h2>Fin du circuit</h2><p>Merci d'avoir suivi la découverte ! Tu peux reprendre la main ou choisir un autre circuit.</p><div class="acts"><button class="btn" id="gbEnd">📖 Laisser un mot dans le livre d'or</button></div>`);$('#gbEnd').onclick=gbOpen;}}
+let lastTourId='';function tourStop(done){if(!tour)return;lastTourId=tour.c.id;if(tour.winter)winterOn(false);warDate(null);if(tour._fog){scene.fog.near=tour._fog[0];scene.fog.far=tour._fog[1];}tour=null;focHide();controls.autoRotate=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());document.body.classList.remove('touring');$('#tourBar').style.display='none';
+  if(done){const wasG=lastTourId==='guerre';card(`<span class="tag">✨</span><h2>Fin du circuit</h2><p>Merci d'avoir suivi la découverte ! Tu peux reprendre la main ou choisir un autre circuit.</p><div class="acts">${wasG?`<button class="btn go1" onclick="fmStart()">🎬 ${esc(t('Voir la bataille en carte animée'))}</button>`:''}<button class="btn" id="gbEnd">📖 Laisser un mot dans le livre d'or</button></div>`);$('#gbEnd').onclick=gbOpen;}}
 /* pilote automatique pour la montgolfière et la soucoupe */
 function tourGround(dt){const o=tour.stops[tour.i],rev=mode==='car'?-1:1;tour.t+=dt;
   if(tour.ph==='go'){if(!tour.path){const r=shortest(veh.x,veh.y,o.x,o.y,mode==='car');tour.path=r?r.pts.map(p=>[p[0],p[1]]):[[o.x,o.y]];tour.path.push([o.x,o.y]);tour.pi=0;tour.lp=[veh.x,veh.y];tour.stuck=0;}
@@ -2420,7 +2492,7 @@ function stepAttractions(dt){if((ATT_T+=dt)>0.5){ATT_T=0;const c=camera.position
   if(ATT_V.park)stepPark(dt);if(ATT_V.wolf)stepWolves(dt);if(ATT_V.lake)stepLake(dt);if(ATT_V.sport)stepSport(dt);else if(sportAudio.g)sportAudio(1e9);}
 const GAME_HOOKS=[];
 function frame(dt){
-  for(const f of GAME_HOOKS)f(dt);snowStep(dt);lidMarks();wfStep(dt);lhVis();cineStep(dt);
+  for(const f of GAME_HOOKS)f(dt);snowStep(dt);lidMarks();wfStep(dt);lhVis();cineStep(dt);fmStep(dt);
   updCompass();if(TREES&&((TLOD.t=(TLOD.t||0)+dt)>0.5)){TLOD.t=0;placeTrees(false);}tourAirTick(dt);stepAttractions(dt);if(ride){renderer.render(scene,camera);return;}if(BENCH.on){if(mode!=='walk'){benchToggle();}else{benchStep(dt);stepCreatures(dt);stepSky(dt);renderer.render(scene,camera);return;}}if(chute){stepChute(dt);renderer.render(scene,camera);return;}
   if((rideT+=dt)>0.4){rideT=0;const rn=rideNear(),b=$('#ride');b.style.display=rn?'block':'none';if(rn&&b.dataset.r!==rn){b.dataset.r=rn;b.textContent=t(rn==='coaster'?(mode==='air'?'🎢 Faire un tour de montagnes russes':'🎢 Monter dans le train'):rn==='swing'?'🎠 Monter dans les chaises volantes':'🗼 Monter dans la tour');}}
   updHD();updStreets(dt||0.016);
@@ -2490,7 +2562,7 @@ let huntLoad=null;function huntOpen(show=true){if(window.HUNT){if(show)HUNT.open
 function nearHere(o){try{if(mode!=='air'&&typeof veh!=='undefined'&&veh&&Math.hypot(veh.x-o.x,veh.y-o.y)<80)return true;if(PRES_ME&&Date.now()-PRES_ME.t<180000&&Math.hypot(PRES_ME.x-o.x,PRES_ME.y-o.y)<80)return true;}catch(e){}return false;}
 /* ---------- écouter une fiche (voix enregistrées, sinon voix du téléphone) ---------- */
 let poiTok=0;
-function ttsSay(txt,end){if(!('speechSynthesis' in window)){end&&end();return;}try{speechSynthesis.cancel();}catch(e){}txt=String(txt).replace(/\s*&\s*/g,' '+({fr:'et',en:'and',nl:'en',de:'und'}[LANG]||'et')+' ');if(LANG==='fr')txt=txt.replace(/Klels/g,'Klèlss').replace(/\bEPN\b/g,'eu pé ène').replace(/\bGPS\b/g,'gé pé esse').replace(/Saints-Aubin-et-Antoine/g,'Saint Aubin et Saint Antoine').replace(/kilomètres heure/g,'kilomètres à l\'heure').replace(/\bCPAS\b/g,'cé pé a èsse').replace(/\bADL\b/g,'a dé èl').replace(/\bFNAPG\b/g,'èf ène a pé gé').replace(/\bASBL\b/g,'a èsse bé èl').replace(/\bSNCB\b/g,'èsse ène cé bé').replace(/\bULM\b/g,'u èl ème').replace(/\bGTA\b/g,'gé té a').replace(/\bbpost\b/gi,'bi-poste').replace(/\bIer\b/g,'premier').replace(/\bIère/g,'première').replace(/\bReims\b/g,'Rince').replace(/\bMertens\b/g,'Mèrtènss').replace(/\b([oO])bus\b/g,'$1bu').replace(/«\s*Curia Arduenn(a|…)\s*»/g,'Kouria Ardouénna').replace(/\b([Ww])allon/g,(m,a)=>a==='W'?'Ouallon':'ouallon');const u=new SpeechSynthesisUtterance(LANG==='fr'?frSpeak(txt):txt);u.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE'}[LANG];const v=frVoice();if(v)u.voice=v;u.onend=u.onerror=()=>end&&end();speechSynthesis.speak(u);}
+function ttsSay(txt,end){if(!('speechSynthesis' in window)){end&&end();return;}try{speechSynthesis.cancel();}catch(e){}txt=String(txt).replace(/\s*&\s*/g,' '+({fr:'et',en:'and',nl:'en',de:'und'}[LANG]||'et')+' ');if(LANG==='fr')txt=txt.replace(/Klels/g,'Klèlss').replace(/\bEPN\b/g,'eu pé ène').replace(/\bGPS\b/g,'gé pé esse').replace(/Saints-Aubin-et-Antoine/g,'Saint Aubin et Saint Antoine').replace(/\bLibin\b/g,'Libain').replace(/Barracuda/g,'Barakouda').replace(/\bPatton\b/g,'Patone').replace(/\bGlider\b/g,'Glaïdeur').replace(/kilomètres heure/g,'kilomètres à l\'heure').replace(/\bCPAS\b/g,'cé pé a èsse').replace(/\bADL\b/g,'a dé èl').replace(/\bFNAPG\b/g,'èf ène a pé gé').replace(/\bASBL\b/g,'a èsse bé èl').replace(/\bSNCB\b/g,'èsse ène cé bé').replace(/\bULM\b/g,'u èl ème').replace(/\bGTA\b/g,'gé té a').replace(/\bbpost\b/gi,'bi-poste').replace(/\bIer\b/g,'premier').replace(/\bIère/g,'première').replace(/\bReims\b/g,'Rince').replace(/\bMertens\b/g,'Mèrtènss').replace(/\b([oO])bus\b/g,'$1bu').replace(/«\s*Curia Arduenn(a|…)\s*»/g,'Kouria Ardouénna').replace(/\b([Ww])allon/g,(m,a)=>a==='W'?'Ouallon':'ouallon');const u=new SpeechSynthesisUtterance(LANG==='fr'?frSpeak(txt):txt);u.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE'}[LANG];const v=frVoice();if(v)u.voice=v;u.onend=u.onerror=()=>end&&end();speechSynthesis.speak(u);}
 function poiStop(){poiTok++;voxStop();try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('#info .say').forEach(b=>{b.classList.remove('on');b.textContent=b.dataset.l;});}
 function poiSay(o,btn,suite){const on=btn.classList.contains('on');poiStop();if(on)return;
   const tok=++poiTok,box=$('#info'),det=box.querySelector('details.plus'),P=o.plus?String(o.plus).split(/\n\s*\n/).map(x=>t(x)):[];
@@ -2618,7 +2690,7 @@ function gbAttach(id,nom){const b=$('#info');if(!b||!id)return;const d=document.
   d.innerHTML=`<div class="gbl"></div><button class="btn" type="button">✍️ Vous connaissez une histoire sur ce lieu ?</button>`;b.appendChild(d);
   d.querySelector('button').onclick=e=>{e.currentTarget.outerHTML=gbForm('histoire',id,nom);gbBind(d);};
   gbList({type:'histoire',lieu:id}).then(l=>{if(l.length&&d.isConnected)d.querySelector('.gbl').innerHTML=`<h3>${esc(t('Histoires des visiteurs'))}</h3>`+l.map(gbItem).join('');}).catch(()=>{});}
-function card(html){const b=$('#info');b.classList.remove('gbcard');b.innerHTML='<button class="btn x" aria-label="Fermer">✕</button>'+html;b.style.display='block';b.scrollTop=0;b.querySelector('.x').onclick=()=>{b.style.display='none';clearSel();if(window.poiStop)poiStop();};}
+function card(html){const b=$('#info');b.classList.remove('gbcard');b.innerHTML='<button class="btn x" aria-label="Fermer">✕</button>'+html;b.style.display='block';b.scrollTop=0;b.querySelector('.x').onclick=()=>{b.style.display='none';clearSel();if(window.poiStop)poiStop();};b.classList.remove('mini');if(document.body.classList.contains('touring')){const m=document.createElement('button');m.className='btn mn';m.setAttribute('aria-label',t('Réduire'));m.textContent='▾';m.onclick=e=>{e.stopPropagation();b.classList.toggle('mini');m.textContent=b.classList.contains('mini')?'▴':'▾';};b.insertBefore(m,b.firstChild);}}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 
 /* ---------- interface ---------- */
