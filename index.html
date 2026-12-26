@@ -141,7 +141,7 @@ body.fmOn header,body.fmOn #bMe,body.fmOn #bPres,body.fmOn #bAR,body.fmOn #tourB
         <div class="seg" role="group" aria-label="Langue" id="langSeg"><button class="btn" data-l="fr" aria-pressed="true">FR</button><button class="btn" data-l="en" aria-pressed="false">EN</button><button class="btn" data-l="nl" aria-pressed="false">NL</button><button class="btn" data-l="de" aria-pressed="false">DE</button></div>
         <div class="seg" id="bgSeg" role="group" aria-label="Fond de carte"><button class="btn" id="fMap" aria-pressed="true">Plan</button><button class="btn" id="fPhoto" aria-pressed="false">Photo<small class="fsub">plus fluide</small></button><button class="btn" id="fHD" aria-pressed="false" title="Photo aérienne détaillée (chargée autour de vous)">Photo HD<small class="fsub">plus détaillée</small></button><button class="btn" id="fFer" aria-pressed="false" title="Carte de Ferraris, 1770-1778 (Service public de Wallonie)">1777<small class="fsub">carte ancienne</small></button><button class="btn" id="fLid" aria-pressed="false" title="Relief LiDAR : les traces cachées sous la forêt (Service public de Wallonie)">LiDAR<small class="fsub">traces cachées</small></button></div><div id="ferBox" style="display:none;margin:6px 0 2px;font-size:12px"><div class="seg" id="eraSeg" role="group" aria-label="Époque" style="margin:0 0 6px"><button class="btn" data-e="fer" aria-pressed="true">1777</button><button class="btn" data-e="vdm" aria-pressed="false">1850</button><button class="btn" data-e="o71" aria-pressed="false">1971</button></div><button class="btn" id="bLH" onclick="lhStart()" style="margin:6px 0 2px;display:none">🔎 Chasse aux formes cachées</button><button class="btn" id="bCmp" aria-pressed="false" style="margin:6px 0 2px">⇆ Comparer avec aujourd’hui</button><small id="ferSt" style="opacity:.7;display:block"></small></div>
         <label class="relief" for="ex">Relief <input id="ex" type="range" min="1" max="4" step="0.5" value="2.5"><output id="exo">×2,5</output></label>
-        <button class="btn" id="bTree" aria-pressed="true">Arbres</button><button class="btn" id="bLab" aria-pressed="true">Noms des lieux</button><button class="btn" id="bStreet" aria-pressed="true">Noms des rues</button><button class="btn" id="bHist" aria-pressed="true">Ancien tram et voie romaine</button><button class="btn" id="bWater" aria-pressed="false">Cours d'eau</button><button class="btn" id="bSon" aria-pressed="true">Voix des habitants</button><button class="btn" id="bLive" aria-pressed="false" title="La carte suit l’heure et la météo réelles de Sainte-Ode">🌦 Météo et heure réelles</button><small id="liveSt" style="opacity:.75;display:block"></small>
+        <button class="btn" id="bTree" aria-pressed="true">Arbres</button><button class="btn" id="bLab" aria-pressed="true">Noms des lieux</button><button class="btn" id="bStreet" aria-pressed="true">Noms des rues</button><button class="btn" id="bHist" aria-pressed="true">Ancien tram et voie romaine</button><button class="btn" id="bWater" aria-pressed="false">Cours d'eau</button><button class="btn" id="bSon" aria-pressed="true">Voix des habitants</button><button class="btn" id="bLive" aria-pressed="false" title="La carte suit l’heure et la météo réelles de Sainte-Ode">🌦 Météo et heure réelles</button><button class="btn" id="bNight" aria-pressed="false">🌙 Voir la carte de nuit</button><small id="liveSt" style="opacity:.75;display:block"></small>
       <button class="btn" id="bOff">📥 Hors connexion</button><button class="btn" id="bInst" onclick="instGo()">📲 Installer sur mon téléphone</button></div></div>
     <button class="btn ico" id="bMus" aria-pressed="false" aria-label="Musique" title="Musique d'ambiance"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M9 17.5a3 3 0 1 1-2-2.83V5l12-2v11.5a3 3 0 1 1-2-2.83V6.3L9 7.6z"/></svg><span class="ml">Musique</span></button>
     <button class="btn ico notr" id="bLangTop" aria-label="Langue / Language" title="Langue / Language / Taal / Sprache"><b id="bLangTxt" style="font-size:12px;letter-spacing:.5px">FR</b></button>
@@ -193,7 +193,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226i').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226j').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -249,17 +249,19 @@ function wallTex(kind,win,v=0){ // tuile 3,2 m × 3 m ; v = style de fenêtre
   else if(kind==='larch'){x.fillStyle='#a87a49';x.fillRect(0,0,256,240);for(let X=0;X<256;X+=12){const t=150+rnd()*40|0;x.fillStyle=`rgb(${t+20},${t-12},${t-58})`;x.fillRect(X+1,0,10,240);}noise(x,256,240,['#5a3a1a','#e0b98a'],1200,0.15);}
   else if(kind==='wood'){x.fillStyle='#5b4632';x.fillRect(0,0,256,240);for(let X=0;X<256;X+=16){const t=70+rnd()*30|0;x.fillStyle=`rgb(${t+20},${t},${t-18})`;x.fillRect(X+1,0,14,240);}noise(x,256,240,['#000','#2a1e12'],900,0.2);}
   else{x.fillStyle=RENDER[kind]||'#c9c3b8';x.fillRect(0,0,256,240);noise(x,256,240,['#000','#fff','#8a7a60'],2500,0.12);}
+  let em=null;const emc=win&&kind!=='wood'?cvs(256,240):null;if(emc){emc[1].fillStyle='#000';emc[1].fillRect(0,0,256,240);em=emc[1];}
   if(win&&kind!=='wood'&&v===4){// fenêtre cintrée (églises, ferme blanche)
     const wx=96,ww=56,wy=60,wh=130;x.fillStyle=kind==='white'?'#d9d6cf':'#cfc6b6';x.beginPath();x.moveTo(wx-7,wy+wh+6);x.lineTo(wx-7,wy+28);x.arc(wx+ww/2,wy+28,ww/2+7,Math.PI,0);x.lineTo(wx+ww+7,wy+wh+6);x.fill();
-    x.fillStyle='#3b4756';x.beginPath();x.moveTo(wx,wy+wh);x.lineTo(wx,wy+28);x.arc(wx+ww/2,wy+28,ww/2,Math.PI,0);x.lineTo(wx+ww,wy+wh);x.fill();x.fillStyle='rgba(255,255,255,.25)';x.fillRect(wx+ww/2-1,wy+4,2,wh-4);}
+    x.fillStyle='#3b4756';x.beginPath();x.moveTo(wx,wy+wh);x.lineTo(wx,wy+28);x.arc(wx+ww/2,wy+28,ww/2,Math.PI,0);x.lineTo(wx+ww,wy+wh);x.fill();x.fillStyle='rgba(255,255,255,.25)';x.fillRect(wx+ww/2-1,wy+4,2,wh-4);if(em){em.fillStyle='#ffc46a';em.beginPath();em.moveTo(wx,wy+wh);em.lineTo(wx,wy+28);em.arc(wx+ww/2,wy+28,ww/2,Math.PI,0);em.lineTo(wx+ww,wy+wh);em.fill();}}
   else if(win&&kind!=='wood'){const big=v===2,wx=big?66:82,ww=big?110:78,wy=big?70:80,wh=big?126:112;
     const frame=v===5?'#9c2f24':v===2?'#3a3d41':v===1?'#7a5531':'#f4f2ec';
     x.fillStyle=kind==='stone'||kind==='schist'||kind==='sandstone'?'#cfc6b6':'#b9b2a5';x.fillRect(wx-8,wy+wh,ww+16,8);
     if(v===1||v===3){x.fillStyle=v===1?'#4f6b3a':'#5d7387';x.fillRect(wx-30,wy-4,24,wh+8);x.fillRect(wx+ww+6,wy-4,24,wh+8);x.fillStyle='rgba(0,0,0,.22)';for(let k=0;k<wh;k+=9){x.fillRect(wx-30,wy+k,24,2);x.fillRect(wx+ww+6,wy+k,24,2);}}
     x.fillStyle=frame;x.fillRect(wx-5,wy-5,ww+10,wh+10);
     const g=x.createLinearGradient(wx,wy,wx+ww,wy+wh);g.addColorStop(0,'#5d7189');g.addColorStop(0.5,'#2f3b49');g.addColorStop(1,'#46566a');x.fillStyle=g;x.fillRect(wx,wy,ww,wh);
-    x.fillStyle=frame;if(!big){x.fillRect(wx+ww/2-3,wy,6,wh);x.fillRect(wx,wy+wh*0.38,ww,5);}else x.fillRect(wx+ww*0.62,wy,5,wh);}
-  return texOf(c,1/3.2,1/3);}
+    x.fillStyle=frame;if(!big){x.fillRect(wx+ww/2-3,wy,6,wh);x.fillRect(wx,wy+wh*0.38,ww,5);}else x.fillRect(wx+ww*0.62,wy,5,wh);
+    if(em){const eg=em.createRadialGradient(wx+ww/2,wy+wh/2,4,wx+ww/2,wy+wh/2,ww*0.8);eg.addColorStop(0,'#ffd892');eg.addColorStop(1,'#d9862e');em.fillStyle=eg;em.fillRect(wx,wy,ww,wh);em.fillStyle='#000';if(!big){em.fillRect(wx+ww/2-3,wy,6,wh);em.fillRect(wx,wy+wh*0.38,ww,5);}else em.fillRect(wx+ww*0.62,wy,5,wh);}}
+  const T=texOf(c,1/3.2,1/3);if(emc)T._em=texOf(emc[0],1/3.2,1/3);return T;}
 function plankTex(col){const [c,x]=cvs(128,128);x.fillStyle=col;x.fillRect(0,0,128,128);for(let i=0;i<128;i+=11){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(i,0,2,128);x.fillStyle='rgba(255,255,255,.06)';x.fillRect(i+3,0,3,128);}noise(x,128,128,['#000','#fff'],500,0.1);return texOf(c,1/2.4,1/2.4);}
 function slateTex(){const [c,x]=cvs(256,256);x.fillStyle='#3d434b';x.fillRect(0,0,256,256);
   for(let r=0;r<16;r++){const off=(r%2)*16;for(let k=-1;k<9;k++){const v=58+rnd()*22|0;x.fillStyle=`rgb(${v-4},${v},${v+8})`;x.fillRect(k*32+off+1,r*16+1,30,14);}}
@@ -273,7 +275,7 @@ function roadTex(lines){const [c,x]=cvs(64,256);x.fillStyle='#5e6064';x.fillRect
 function flatTex(base,cols,n){const [c,x]=cvs(64,64);x.fillStyle=base;x.fillRect(0,0,64,64);noise(x,64,64,cols,n,0.6);return texOf(c,1,1);}
 let M={};
 function makeMaterials(){
-  const lam=(map,extra={})=>new THREE.MeshLambertMaterial(Object.assign({map},extra));
+  const lam=(map,extra={})=>{const m=new THREE.MeshLambertMaterial(Object.assign({map},extra));if(map&&map._em)nightMat(m,map._em);return m;};
   M.wall={stone:lam(wallTex('stone',true)),crepi:lam(wallTex('crepi',true)),beige:lam(wallTex('beige',true))};
   M.plain={stone:lam(wallTex('stone',false)),crepi:lam(wallTex('crepi',false)),beige:lam(wallTex('beige',false))};
   M.lam=lam;M.wallC={};M.plainC={};M.roofC={};M.roofT=[roofTex(false),roofTex(true)];
@@ -294,7 +296,8 @@ function init(){
   renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   $('#map').appendChild(renderer.domElement);splitHook();
-$('#bLive').onclick=()=>liveSet(!LIVE.on);
+$('#bLive').onclick=()=>{LIVE.force=false;$('#bNight').setAttribute('aria-pressed',false);liveSet(!LIVE.on);};
+$('#bNight').onclick=()=>{const on=!LIVE.force;LIVE.force=on;$('#bNight').setAttribute('aria-pressed',on);if(on){LIVE.on=true;LIVE.night=1;liveApply();}else{LIVE.night=0;const was=localStorage.getItem('so3d_live')==='1';LIVE.on=was;liveApply();if(was)liveTick();}};
 try{if(localStorage.getItem('so3d_live')==='1')setTimeout(()=>liveSet(true),1500);}catch(e){}
 if(matchMedia('(pointer:coarse)').matches&&navigator.mediaDevices){$('#bAR').style.display='';}
 $('#bAR').onclick=arOpen;$('#arX').onclick=arClose;
@@ -1704,6 +1707,13 @@ function addDetail(mat){mat.onBeforeCompile=sh=>{sh.uniforms.detMap={value:detTe
   sh.vertexShader='varying vec3 vWp;varying float vDd;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.0)).xyz;vDd=-(modelViewMatrix*vec4(transformed,1.0)).z;');
   sh.fragmentShader='uniform sampler2D detMap;uniform float detK;varying vec3 vWp;varying float vDd;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{float dd=vDd;float k=(1.0-smoothstep(25.0,320.0,dd))*detK;vec3 d1=texture2D(detMap,vWp.xz/9.0).rgb;vec3 d2=texture2D(detMap,vWp.xz/41.0+0.37).rgb;diffuseColor.rgb*=mix(vec3(1.0),(d1*0.55+d2*0.45)*2.0,k*0.5);float k0=(1.0-smoothstep(3.0,45.0,dd))*detK;vec3 d0=texture2D(detMap,vWp.xz/1.3+0.71).rgb;diffuseColor.rgb*=mix(1.0,d0.r*2.0,k0*0.28);}');};
   mat.needsUpdate=true;return mat;}
+/* ---------- fenêtres éclairées la nuit ---------- */
+const NIGHT={k:{value:0},mats:[]};
+function nightMat(m,em){m.emissiveMap=em;m.emissive=new THREE.Color(0xffffff);m.emissiveIntensity=1;NIGHT.mats.push(m);
+  m.onBeforeCompile=sh=>{sh.uniforms.nightK=NIGHT.k;
+    sh.vertexShader='varying vec3 vWq;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWq=(modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader='uniform float nightK;varying vec3 vWq;\nfloat nh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{vec3 cell=floor(vec3(vWq.x/3.2,vWq.y/3.0,vWq.z/3.2));float on=step(0.5,nh(cell));totalEmissiveRadiance*=nightK*on*(0.75+0.5*nh(cell+7.0));}');};
+  m.needsUpdate=true;}
 /*LIVE*//* ---------- carte vivante : heure, soleil et météo réelles (Open-Meteo) ---------- */
 const LIVE={on:false,cloud:0,night:0,snow:false,tm:null,txt:''};let liveLights=null,winPts=null;
 function sunElev(d){const la=50.02*Math.PI/180,lo=5.52,J=d/864e5+2440587.5-2451545,g=(357.529+0.98560028*J)*Math.PI/180,q=280.459+0.98564736*J,L=(q+1.915*Math.sin(g)+0.02*Math.sin(2*g))*Math.PI/180,e=23.439*Math.PI/180,dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gm=(18.697374558+24.06570982441908*J)%24,ha=(gm*15+lo)*Math.PI/180-ra;
@@ -1714,8 +1724,8 @@ function liveWin(on){if(on&&!winPts){const P=[];let k=0;for(const b of D.b){cons
   if(winPts){winPts.visible=on;winPts.material.opacity=Math.min(1,LIVE.night*1.4);}}
 function liveApply(){if(!liveLights){liveLights=[];scene.traverse(o=>{if(o.isHemisphereLight||o.isDirectionalLight)liveLights.push([o,o.intensity,o.color.clone()]);});}
   const n=LIVE.on?LIVE.night:0,c=LIVE.on?LIVE.cloud:0;for(const [o,i0,c0] of liveLights){let k=1-n*0.8;if(o.isDirectionalLight)k*=1-c*0.55;o.intensity=i0*k;o.color.copy(c0);if(n>0)o.color.lerp(new THREE.Color(o.isDirectionalLight?0xff9a5a:0x8fa3d9),Math.min(1,n*1.3)*(o.isDirectionalLight?0.6:0.8));}
-  liveWin(LIVE.on&&n>0.15);snowSet(WINTER||(LIVE.on&&LIVE.snow));skyApply();}
-function liveTick(){if(!LIVE.on)return;const e=sunElev(Date.now());LIVE.night=Math.max(0,Math.min(1,(4-e)/12));liveApply();
+  NIGHT.k.value=Math.max(0,Math.min(1,(n-0.1)*1.6));liveWin(false);snowSet(WINTER||(LIVE.on&&LIVE.snow));skyApply();}
+function liveTick(){if(!LIVE.on)return;const e=sunElev(Date.now());LIVE.night=LIVE.force?1:Math.max(0,Math.min(1,(4-e)/12));liveApply();
   const hh=new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'});$('#liveSt').textContent=(LIVE.txt?LIVE.txt+' · ':'')+hh;}
 const WMO=c=>c===0?['☀️','Ciel dégagé']:c<=2?['🌤','Peu nuageux']:c===3?['☁️','Couvert']:c<=48?['🌫','Brouillard']:c<=67||(c>=80&&c<=82)?['🌧','Pluie']:c<=77||c===85||c===86?['🌨','Neige']:['⛈','Orage'];
 async function liveFetch(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.02&longitude=5.52&current=temperature_2m,weather_code,cloud_cover,snow_depth&timezone=Europe%2FBrussels');const j=await r.json(),c=j.current;
@@ -1736,10 +1746,10 @@ function arDraw(){if(!AR.on)return;requestAnimationFrame(arDraw);const el=$('#ar
     const km=p.d<1000?Math.round(p.d/10)*10+' m':(p.d/1000).toFixed(1).replace('.',',')+' km';
     out.push(`<div data-k="${AR.P.indexOf(p.src)}" class="${p.c===1||p.c===4?'c':''}" style="left:${x|0}px;top:${yy|0}px;font-size:${Math.max(12,18-p.d/1500)|0}px">${ico[p.c]}${esc(t(p.n))}<small>${km}</small></div>`);}
   const hs=out.join('');if(hs!==AR.last){AR.last=hs;el.innerHTML=hs;el.querySelectorAll('[data-k]').forEach(n=>n.onclick=()=>arCard(AR.P[+n.dataset.k]));}$('#arH').textContent=Math.round(AR.h)+'°';$('#arMsg').textContent=P.length?'':t('Tourne-toi lentement : les noms apparaissent dans la direction des villages.');}
-function arCard(p){if(!p)return;const c=$('#arC'),o=p.o;c.innerHTML=`<button class="x" aria-label="Fermer">✕</button><h3>${esc(t(p.n))}</h3>${o&&o.texte?`<p>${esc(t(o.texte))}</p>`:''}<div class="acts">${o?`<button class="btn go1" id="arMap">🗺️ ${esc(t('Voir la fiche sur la carte'))}</button>`:''}</div>`;c.style.display='block';c.querySelector('.x').onclick=()=>c.style.display='none';
-  const m=$('#arMap');if(m)m.onclick=()=>{arClose();if(mode!=='air')setMode('air');flyTo(o.x,o.y,260);showPoi(o,false);};}
+function arCard(p){if(!p)return;const c=$('#arC'),o=p.o;c.innerHTML=`<button class="x" aria-label="Fermer">✕</button><h3>${esc(t(p.n))}</h3>${o&&o.texte?`<p>${esc(t(o.texte))}</p>`:''}<div class="acts">${o&&o.texte?`<button class="btn" id="arSay">🔊 ${esc(t('Écouter'))}</button>`:''}${o?`<button class="btn go1" id="arMap">🗺️ ${esc(t('Voir la fiche sur la carte'))}</button>`:''}</div>`;c.style.display='block';c.querySelector('.x').onclick=()=>{c.style.display='none';voxStop();try{speechSynthesis.cancel();}catch(e){}};const sy=$('#arSay');if(sy)sy.onclick=()=>{const x=t(o.nom)+'. '+t(o.texte);voxStop();if(!voxPlay(x))ttsSay(x);};
+  const m=$('#arMap');if(m)m.onclick=()=>{voxStop();arClose();if(mode!=='air')setMode('air');flyTo(o.x,o.y,260);showPoi(o,false);};}
 function arOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
-  const so=(screen.orientation&&screen.orientation.angle)||0;h=(h+so+360)%360;AR.h=AR.h==null?h:AR.h+(((h-AR.h+540)%360)-180)*0.25;AR.h=(AR.h+360)%360;}
+  const so=(screen.orientation&&screen.orientation.angle)||0;h=(h+so+360)%360;const dh=((h-(AR.h==null?h:AR.h)+540)%360)-180;AR.h=AR.h==null?h:AR.h+dh*(Math.abs(dh)>20?0.3:0.08);AR.h=(AR.h+360)%360;}
 async function arOpen(){const v=$('#arV');AR.P=AR.P||arPts();AR.on=true;AR.h=null;AR.pos=false;v.style.display='block';$('#arMsg').textContent=t('Recherche de ta position et de la boussole…');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();}catch(e){}
   addEventListener('deviceorientationabsolute',arOri);addEventListener('deviceorientation',arOri);
@@ -1747,7 +1757,7 @@ async function arOpen(){const v=$('#arV');AR.P=AR.P||arPts();AR.on=true;AR.h=nul
   if(navigator.geolocation)AR.w=navigator.geolocation.watchPosition(pos=>{const kx=111320*Math.cos(D.origin[0]*Math.PI/180);AR.x=(pos.coords.longitude-D.origin[1])*kx;AR.y=(pos.coords.latitude-D.origin[0])*110574;
     if(Math.hypot(AR.x,AR.y)>25000){AR.pos=false;$('#arMsg').textContent=t('Tu es trop loin de Sainte-Ode pour voir ses villages.');return;}AR.pos=true;},()=>{$('#arMsg').textContent=t('Position indisponible : autorise la localisation.');},{enableHighAccuracy:true,maximumAge:5000});
   arDraw();}
-function arClose(){AR.on=false;AR.last='';$('#arC').style.display='none';$('#arV').style.display='none';removeEventListener('deviceorientationabsolute',arOri);removeEventListener('deviceorientation',arOri);
+function arClose(){AR.on=false;AR.last='';voxStop();try{speechSynthesis.cancel();}catch(e){}$('#arC').style.display='none';$('#arV').style.display='none';removeEventListener('deviceorientationabsolute',arOri);removeEventListener('deviceorientation',arOri);
   if(AR.st){AR.st.getTracks().forEach(k=>k.stop());AR.st=null;}if(AR.w!=null){navigator.geolocation.clearWatch(AR.w);AR.w=null;}}
 const OLDL={fer:{u:'CARTES_ANCIENNES/FERRARIS',y:'1777',n:'Carte de Ferraris (1770-1778)'},vdm:{u:'CARTES_ANCIENNES/VDML',y:'1850',n:'Carte de Vandermaelen (1846-1854)'},o71:{u:'IMAGERIE/ORTHO_1971',y:'1971',n:'Photos aériennes de 1971'},lid:{u:'RELIEF/WALLONIE_MNT_2021_2022_HILLSHADE',y:'LiDAR',n:'Relief LiDAR 2021-2022'}};
 const OLD_URL=k=>'https://geoservices.wallonie.be/arcgis/rest/services/'+OLDL[k].u+'/MapServer/export';
