@@ -208,7 +208,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261226a').then(r=>r.json()),fetch('lieux.json?v=20261226a').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261226b').then(r=>r.json()),fetch('lieux.json?v=20261226a').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#load').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -1855,9 +1855,14 @@ function buildLake(){if(lakeG){scene.remove(lakeG);lakeG.traverse(m=>{if(m.geome
     const bk=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.05,0.1),M(male?0xe8c33a:0xd08a2a));bk.position.set(0.6,0.31,0);d.add(bk);
     const tl=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.3,6),M(male?0x2a2a2a:0x6a4a2a));tl.rotation.z=Math.PI/2+0.5;tl.position.set(-0.55,0.12,0);d.add(tl);
     d.scale.setScalar(2.2);lakeG.add(d);ducks.push({d,k:0.5+((k*37)%40)/100,w:(0.05+((k*13)%9)/100)*(k%4===1?-1:1),t0:k*0.71,ph:k*1.3});}
+  /* poissons, requin et crocodile qui nagent dans le lac */{const sw=[];const mk=(k,n)=>{for(let i=0;i<n;i++){const g=mkCritter(k);if(k==='shark'){const b=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,8),new THREE.MeshLambertMaterial({color:0x6a7680}));b.scale.set(2.6,0.55,0.7);b.position.set(-0.3,-0.42,0);g.add(b);const tl=new THREE.Mesh(new THREE.ConeGeometry(0.32,0.7,3),new THREE.MeshLambertMaterial({color:0x5e6a74}));tl.rotation.z=Math.PI/2;tl.scale.set(1,1,0.25);tl.position.set(-1.75,-0.35,0);g.add(tl);}
+      if(k==='fish')g.scale.setScalar(2.4);lakeG.add(g);sw.push({k,g,ph:i*1.9+(k==='shark'?1:k==='croc'?3:0),w:(k==='fish'?0.22:k==='shark'?0.09:0.045)*(i%2?-1:1)*(0.85+((i*37)%30)/100),kk:k==='fish'?0.55+((i*23)%35)/100:k==='shark'?0.8:0.68,dz:k==='fish'?-0.55-((i*17)%5)/10:k==='shark'?-0.05:-0.12});}};
+    mk('fish',8);mk('shark',1);mk('croc',1);lakeG.userData.sw=sw;}
   lakeG.userData.ducks=ducks;}
 function stepLake(dt){if(!lakeG||!lakeG.userData.ducks)return;const t=(stepLake.t=(stepLake.t||0)+dt);
   if(camera.position.distanceTo(new THREE.Vector3(LAKE.x,LAKE.lv,-LAKE.y))<3000){const ca=Math.cos(LAKE.ang),sa=Math.sin(LAKE.ang);
+  for(const o of (lakeG.userData.sw||[])){const pos=th2=>{const u=6+(LAKE.A-7)*o.kk*Math.cos(th2),v=-2+(LAKE.B-5)*o.kk*Math.sin(th2);return [LAKE.x+u*ca-v*sa,LAKE.y+u*sa+v*ca];};const th=o.ph+t*o.w,p=pos(th),p2=pos(th+0.05*Math.sign(o.w));
+    o.g.position.set(p[0],LAKE.lv+o.dz+(o.k==='fish'?Math.sin(t*1.3+o.ph)*0.12:0),-p[1]);o.g.rotation.y=Math.atan2(p2[1]-p[1],p2[0]-p[0]);if(o.k==='fish')o.g.rotation.z=Math.sin(t*6+o.ph)*0.12;}
   for(const q of lakeG.userData.ducks){const th=q.t0+t*q.w,kk=q.k+0.06*Math.sin(t*0.3+q.ph);const pos=th2=>{const u=6+(LAKE.A-10)*kk*Math.cos(th2),v=-2+(LAKE.B-8)*kk*Math.sin(th2);return [LAKE.x+u*ca-v*sa,LAKE.y+u*sa+v*ca];};
     const p=pos(th),p2=pos(th+0.01*Math.sign(q.w));q.d.position.set(p[0],LAKE.lv+0.08+Math.sin(t*2.2+q.ph)*0.05,-p[1]);q.d.rotation.order='YXZ';q.d.rotation.set(Math.sin(t*1.7+q.ph)*0.04,Math.atan2(p2[1]-p[1],p2[0]-p[0]),Math.sin(t*1.3+q.ph)*0.03);}}
   /* bulles : Ode marche au fond du lac, la tête sous l'eau */
