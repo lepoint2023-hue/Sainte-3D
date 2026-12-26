@@ -1148,11 +1148,21 @@
   "pratique": "Allée des Hêtres, 6680 Beauplateau (Sainte-Ode) · site de la route historique de Sainte-Ode"
  },
  {
+  "id": "foot",
+  "nom": "Terrain de football",
+  "type": "sport",
+  "x": -300,
+  "y": 257,
+  "zone": "Tillet",
+  "texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
+  "source": "https://www.openstreetmap.org/"
+ },
+ {
   "id": "lactranquillite",
   "nom": "Lac de la Tranquillité",
   "type": "nature",
-  "x": -293,
-  "y": 265,
+  "x": -345,
+  "y": 307,
   "zone": "Tillet",
   "texte": "Projet de petit lac à Tillet, avec une île au milieu et des canards. Ce projet est à l'étude : le lac n'existe pas encore.",
   "pratique": "Rue de la Pierre du Gayet, 6680 Tillet"
