@@ -190,7 +190,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226e').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261226f').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -1574,18 +1574,18 @@ function lhDecal(o){const S=512,cv=document.createElement('canvas');cv.width=cv.
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,fog:false}));m.renderOrder=6;scene.add(m);return m;}
 function lhThumb(o){return oldBox(o.x-160,o.y-160,o.x+160,o.y+160,300,300,'lid');}
 function lhAsk(){const o=LH.S[LH.i];LH.miss=0;card(`<span class="tag" style="background:#5b6470">🔎 ${esc(t('Formes cachées'))} · ${LH.i+1}/${LH.S.length}</span><h2>${o.ico} ${esc(t('Énigme'))} ${LH.i+1}</h2><p>${esc(t(o.q))}</p><p><img src="${lhThumb(o)}" alt="" style="width:150px;height:150px;border-radius:10px;display:block;filter:contrast(1.25)"><small>${esc(t('Voici à quoi ressemble la forme au relief laser.'))}</small></p><p class="sub">${esc(t('Zone'))} : ${esc(t(o.z))}. ${esc(t('Place la forme au centre de l’écran, puis touche « C’est ici ! ».'))}</p><div class="acts"><button class="btn go1" id="lhGo">🎯 ${esc(t('C’est ici !'))}</button><button class="btn" id="lhHint">💡 ${esc(t('Un indice'))}</button><button class="btn" id="lhStop">${esc(t('Arrêter'))}</button></div><p id="lhR" class="sub"></p>`);
-  $('#lhGo').onclick=lhCheck;$('#lhHint').onclick=()=>{LH.miss=3;const d=LH.miss;flyTo(o.x+(Math.random()-0.5)*500,o.y+(Math.random()-0.5)*500,900);$('#lhR').textContent=t('La forme se trouve quelque part dans cette vue.');};$('#lhStop').onclick=lhStop;}
+  $('#lhGo').onclick=lhCheck;if(soundOn){const x=t(o.q);if(!voxPlay(x))ttsSay(x);}$('#lhHint').onclick=()=>{LH.miss=3;const d=LH.miss;flyTo(o.x+(Math.random()-0.5)*500,o.y+(Math.random()-0.5)*500,900);$('#lhR').textContent=t('La forme se trouve quelque part dans cette vue.');};$('#lhStop').onclick=lhStop;}
 function lhCheck(){const o=LH.S[LH.i],tg=controls.target,x=tg.x,y=-tg.z,d=Math.hypot(x-o.x,y-o.y),near=d<Math.max(120,camera.position.distanceTo(tg)/6);
   if(!near){LH.miss++;$('#lhR').textContent=d<600?t('Tout près ! Encore un petit effort.'):d<2000?t('Tiède… la forme est à moins de 2 km.'):t('Froid… regarde ailleurs.');return;}
   if(o.fake&&!LH.dec[LH.i])LH.dec[LH.i]=1;try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}
   const last=LH.i+1>=LH.S.length;card(`<span class="tag" style="background:#2f6b4f">✅ ${esc(t('Trouvé !'))}</span><h2>${o.ico} ${esc(t('Énigme'))} ${LH.i+1}</h2><p>${esc(t(o.a))}</p>${o.fake?`<p class="sub">${esc(t('Forme inventée pour le jeu.'))}</p>`:`<p class="sub">${esc(t('Forme réelle, visible sur le relief LiDAR 2021-2022 du Service public de Wallonie.'))}</p>`}<div class="acts"><button class="btn go1" id="lhN">${esc(t(last?'Terminer':'Énigme suivante'))}</button></div>`);
-  $('#lhN').onclick=()=>{if(last){lhStop();card(`<span class="tag">🏆</span><h2>${esc(t('Toutes les formes retrouvées !'))}</h2><p>${esc(t('Bravo ! Six formes réelles et deux inventées : sauras-tu dire lesquelles à tes amis ?'))}</p>`);return;}LH.i++;lhAsk();};}
+  if(soundOn){const x=t(o.a);if(!voxPlay(x))ttsSay(x);}$('#lhN').onclick=()=>{if(last){lhStop();card(`<span class="tag">🏆</span><h2>${esc(t('Toutes les formes retrouvées !'))}</h2><p>${esc(t('Bravo ! Six formes réelles et deux inventées : sauras-tu dire lesquelles à tes amis ?'))}</p>`);return;}LH.i++;lhAsk();};}
 function lhStart(){if(typeof LIDM==='undefined'||!LIDM){const b=$('#fLid');b&&b.click();}LH.on=true;LH.i=0;if(!LH.m)LH.m=LH.S.filter(o=>o.fake).map(lhDecal);LH.m.forEach(m=>m.visible=true);flyTo(1500,300,5200);lhAsk();}
 function lhStop(){LH.on=false;$('#info').style.display='none';}
 function lhVis(){if(LH.m)LH.m.forEach(m=>m.visible=typeof LIDM!=='undefined'&&LIDM&&useFer);}
 /* ---------- cinématique « 9 janvier 1945, Tillet » : reconstitution schématique en temps réel ---------- */
 const CINE={on:false};
-const CINE_TXT=[[0,'9 janvier 1945, au matin. Il fait environ −10 °C, le sol est gelé.'],[6,'Le capitaine Charles Gates lance dix chars Sherman de la compagnie C du 761st Tank Battalion vers une hauteur près de Tillet.'],
+const CINE_TXT=[[0,'9 janvier 1945, au matin. Il fait environ moins dix degrés et le sol est gelé.'],[6,'Le capitaine Charles Gates lance dix chars Sherman de la compagnie C du 761st Tank Battalion vers une hauteur près de Tillet.'],
  [14,'Sur la crête, la Führer-Begleit-Brigade attend avec des chars, des canons antichars et de l’infanterie.'],[22,'Plusieurs Sherman sont touchés. Les équipages repartent à pied dans la neige, d’autres continuent le combat.'],
  [32,'L’infanterie de la 87th Infantry Division avance avec les chars, mètre par mètre.'],[40,'Le soir, Tillet est pris. Les combats ont coûté très cher aux deux camps.'],[48,'Reconstitution schématique : positions et mouvements approximatifs.']];
 function cineTank(col){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:col}),k=5;
@@ -1600,7 +1600,7 @@ function cineStart(){if(CINE.on)return;const T={smoke:cineSprite('rgba(70,70,70,
   const el=document.createElement('div');el.id='cineBar';el.innerHTML='<div id="cineS"></div><button id="cineX">✕ '+esc(t('Quitter'))+'</button>';document.body.appendChild(el);$('#cineX').onclick=cineStop;}
 function cineFx(x,y,z,kind){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:kind==='fire'?CINE.T.fire:CINE.T.smoke,transparent:true,depthWrite:false,blending:kind==='fire'?THREE.AdditiveBlending:THREE.NormalBlending,fog:false}));m.position.set(x,z,-y);m.scale.setScalar(kind==='fire'?14:10);CINE.g.add(m);CINE.fx.push({m,kind,t:0,life:kind==='fire'?0.35:kind==='col'?9:3.5});}
 function cineStep(dt){if(!CINE.on)return;CINE.t+=dt;const tt=CINE.t,u=Math.min(1,tt/42);
-  let si=-1;for(let i=0;i<CINE_TXT.length;i++)if(tt>=CINE_TXT[i][0])si=i;if(si!==CINE.sub){CINE.sub=si;$('#cineS').textContent=t(CINE_TXT[si][1]);}
+  const nx=CINE.sub+1;if(nx<CINE_TXT.length&&!CINE.busy&&tt>=CINE_TXT[nx][0]){CINE.sub=nx;const x=t(CINE_TXT[nx][1]);$('#cineS').textContent=x;CINE.busy=true;const done=()=>{CINE.busy=false;};if(!voxPlay(x,done))ttsSay(x,done);setTimeout(done,15000);}
   for(const g of CINE.us){const d=g.userData;let k=Math.min(u,d.hit<1e9?(d.hit/42):1);if(tt>d.hit&&!d.dead){d.dead=1;const z=Y(g.position.x,-g.position.z);cineFx(g.position.x,-g.position.z,z+6,'fire');d.col=tt;}
     const x=d.p0[0]+(d.p1[0]-d.p0[0])*k,y=d.p0[1]+(d.p1[1]-d.p0[1])*k;g.position.set(x,Y(x,y),-y);g.rotation.y=Math.atan2(-(d.p1[0]-d.p0[0]),-(d.p1[1]-d.p0[1]));
     if(d.dead&&Math.random()<dt*3)cineFx(x+(Math.random()-0.5)*6,y,Y(x,y)+8,'col');
@@ -1611,8 +1611,8 @@ function cineStep(dt){if(!CINE.on)return;CINE.t+=dt;const tt=CINE.t,u=Math.min(1
     if(f.kind==='fire'){f.m.material.opacity=1-a;f.m.scale.setScalar(14+a*20);}else{f.m.position.y+=dt*(f.kind==='col'?9:4);f.m.scale.setScalar(10+a*(f.kind==='col'?60:35));f.m.material.opacity=(1-a)*0.75;}}
   /* caméra scénarisée */
   let ax=0,ay=0;for(const g of CINE.us){ax+=g.position.x;ay-=g.position.z;}ax/=CINE.us.length;ay/=CINE.us.length;const cx=ax*0.7+300*0.3,cy=ay*0.7+500*0.3,ang=0.6+tt*0.035,dist=750-u*300,el=0.38-u*0.1,z=Y(cx,cy);controls.target.set(cx,z,-cy);camera.position.set(cx+Math.sin(ang)*dist*Math.cos(el),z+dist*Math.sin(el),-cy+Math.cos(ang)*dist*Math.cos(el));camera.lookAt(controls.target);
-  if(tt>52)cineStop();}
-function cineStop(){if(!CINE.on)return;CINE.on=false;scene.remove(CINE.g);CINE.g.traverse(o=>{if(o.geometry)o.geometry.dispose();});controls.enabled=CINE.ctl;if(tour&&CINE.tp!==null)tour.pause=CINE.tp;if(!CINE.wasSnow&&!WINTER)snowSet(false);const b=$('#cineBar');if(b)b.remove();document.body.classList.remove('cineOn');controls.update();}
+  if(CINE.sub>=CINE_TXT.length-1&&!CINE.busy&&tt>48)CINE.endT=CINE.endT||tt;if(CINE.endT&&tt>CINE.endT+2.5)cineStop();}
+function cineStop(){if(!CINE.on)return;CINE.on=false;CINE.endT=0;voxStop();try{speechSynthesis.cancel();}catch(e){}scene.remove(CINE.g);CINE.g.traverse(o=>{if(o.geometry)o.geometry.dispose();});controls.enabled=CINE.ctl;if(tour&&CINE.tp!==null)tour.pause=CINE.tp;if(!CINE.wasSnow&&!WINTER)snowSet(false);const b=$('#cineBar');if(b)b.remove();document.body.classList.remove('cineOn');controls.update();}
 /*LIVE*//* ---------- carte vivante : heure, soleil et météo réelles (Open-Meteo) ---------- */
 const LIVE={on:false,cloud:0,night:0,snow:false,tm:null,txt:''};let liveLights=null,winPts=null;
 function sunElev(d){const la=50.02*Math.PI/180,lo=5.52,J=d/864e5+2440587.5-2451545,g=(357.529+0.98560028*J)*Math.PI/180,q=280.459+0.98564736*J,L=(q+1.915*Math.sin(g)+0.02*Math.sin(2*g))*Math.PI/180,e=23.439*Math.PI/180,dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),gm=(18.697374558+24.06570982441908*J)%24,ha=(gm*15+lo)*Math.PI/180-ra;
