@@ -1149,13 +1149,15 @@
  },
  {
   "id": "foot",
-  "nom": "Terrain de football",
+  "nom": "Terrain de football de Tillet (R.U.S. Sainte-Ode)",
   "type": "sport",
   "x": -300,
   "y": 257,
   "zone": "Tillet",
-  "texte": "Le terrain de football du R.U.S. Sainte-Ode, à l'ouest du village.",
-  "source": "https://www.openstreetmap.org/"
+  "texte": "C'est ici que joue l'équipe première de la R.U.S. Sainte-Ode, le club de football de la commune. Le terrain était celui du SC Tillet, l'ancien club du village : quand celui-ci a disparu en 1997, la R.U.S. Sainte-Ode s'y est installée.",
+  "source": "https://extremefootballtourism.blogspot.com/2013/05/amberloup.html",
+  "plus": "Le club est né à Amberloup en 1938, sous le nom d'US Amberloup. Après la fusion des communes, il devient l'US Sainte-Ode en 1978, alors que Tillet a encore son propre club, le SC Tillet. Il reçoit le titre royal en 1992 : c'est le « R » de R.U.S.\n\nEn 1996, les deux clubs voisins tentent de fusionner, mais la fédération annule la fusion pour une erreur de procédure. Le SC Tillet arrête l'année suivante, et son terrain devient le stade de l'équipe première.\n\nLe stade communal du Fontenal, à Amberloup, sert toujours aux équipes de jeunes, aux réserves et aux entraînements. En 2020, le club s'est aussi associé à un projet d'équipe de football féminin pour les jeunes filles de la région.",
+  "pratique": "À l'ouest de Tillet, 6680 Sainte-Ode. Les dates des matchs sont publiées par le club et par l'ACFF."
  },
  {
   "id": "lactranquillite",
