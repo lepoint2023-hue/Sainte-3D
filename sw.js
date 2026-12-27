@@ -26,8 +26,9 @@ self.addEventListener('fetch', e => {
       catch (err) { return (await c.match(u.pathname)) || (await c.match(r, { ignoreSearch: true })) || Response.error(); }
     }
     const hit = await c.match(r, { ignoreSearch: true });  // images, voix, tuiles : cache d'abord
-    if (hit && !r.headers.get('range')) {  // on sert le cache et on le rafraîchit discrètement (voix refaites, photos mises à jour)
-      if (own) e.waitUntil(fetch(r).then(n => { if (n.ok && n.status === 200) return c.put(new Request(r.url.split('?')[0]), n); }).catch(() => {}));
+    if (hit && !r.headers.get('range')) {  // on sert le cache ; au plus une fois par jour, on demande au serveur si le fichier a changé (sinon rien n'est retéléchargé)
+      const age = Date.now() - Date.parse(hit.headers.get('date') || 0);
+      if (own && !(age < 864e5)) e.waitUntil(fetch(r.url, { cache: 'no-cache' }).then(n => { if (n.ok && n.status === 200) return c.put(new Request(r.url.split('?')[0]), n); }).catch(() => {}));
       return hit;
     }
     if (hit) { // lecture audio par morceaux : on renvoie le fichier entier en 206

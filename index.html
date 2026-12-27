@@ -123,7 +123,7 @@ body.fmOn header,body.fmOn #bMe,body.fmOn #bPres,body.fmOn #bAR,body.fmOn #tourB
 <style>#langPick{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(20,28,24,.45)}#langPick.on{display:flex}#langPick .lp{color:#1f2a24;color-scheme:light;background:#fffdf8;border-radius:18px;padding:22px 20px;max-width:340px;width:88%;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;font-family:inherit}#langPick h3{margin:0 0 4px;font-size:17px;color:#1f2a24}#langPick p{margin:0 0 14px;font-size:12.5px;color:#666;line-height:1.5}#langPick .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#langPick button{color:#1f2a24;border:1.5px solid #d8d2c4;background:#fff;border-radius:12px;padding:12px 6px;font-size:15px;cursor:pointer}#langPick button[aria-pressed=true]{border-color:#2f6b4f;background:#eaf4ee;font-weight:600}#langPick button span{display:block;font-size:22px;margin-bottom:2px}</style>
 </head>
 <body>
-<div id="load"><div class="lw"><img src="icon-512.png?v=4" alt="" width="200" height="200"><span id="loadT">Chargement de Sainte-Ode en 3D…</span><i></i></div></div>
+<div id="load"><div class="lw"><img src="img/chargement.webp" alt="" width="200" height="200"><span id="loadT">Chargement de Sainte-Ode en 3D…</span><i></i></div></div>
 <div id="splitBar" style="display:none;position:fixed;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.55);z-index:6;cursor:ew-resize;touch-action:none"><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#0e2a5c;display:flex;align-items:center;justify-content:center;font:700 20px Inter,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.45)">⇆</span><b style="position:absolute;bottom:90px;right:12px;white-space:nowrap;background:rgba(14,42,92,.85);color:#fff;padding:5px 10px;border-radius:10px;font:600 13px Inter,sans-serif" data-i>Aujourd’hui</b><b id="splitR" style="position:absolute;bottom:90px;left:12px;white-space:nowrap;background:rgba(14,42,92,.85);color:#fff;padding:5px 10px;border-radius:10px;font:600 13px Inter,sans-serif">1777</b></div><div id="warLeg" style="display:none"><span class="lf"><i style="background:#d62828"></i>Ligne de front (schéma)</span><span><b style="color:#2f6fdb">▲</b> Américains</span><span><b style="color:#4a4a4a">▲</b> Allemands</span><small>Positions et températures approximatives</small></div><div id="warDate" style="display:none;position:fixed;top:150px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(20,24,32,.78);color:#fff;padding:8px 18px;border-radius:12px;font:600 20px Georgia,serif;letter-spacing:.3px;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none"></div><div id="map"></div>
 <header>
   <div class="brand" title="Toute la commune de Sainte-Ode — visite virtuelle">Sainte-Ode 3D</div>
@@ -165,7 +165,7 @@ body.fmOn header,body.fmOn #bMe,body.fmOn #bPres,body.fmOn #bAR,body.fmOn #tourB
 <button class="btn go1" id="bench" style="position:fixed;left:50%;transform:translateX(-50%);bottom:84px;display:none;z-index:11;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)" onclick="benchToggle()">🪑 S’asseoir sur le banc</button><button class="btn go1" id="ride">🎢 Faire un tour de montagnes russes</button><div id="tourBar"><b id="tourT"></b><span id="tourS"></span><button class="btn" id="tPrev" aria-label="Étape précédente">⏮</button><button class="btn" id="tPause" aria-label="Pause">⏸</button><button class="btn" id="tNext" aria-label="Étape suivante">⏭</button><button class="btn" id="tVoice" aria-label="Voix">🔊</button><button class="btn" id="tStop" aria-label="Arrêter la découverte">✕</button></div>
 <div id="chuteBar"><b>🪂 Parachute</b><span id="chuteSp"></span><small>← → pour se diriger</small></div><div id="rideBar"><b>🎢 Ode Land</b><span id="rideSp"></span><button class="btn" id="rideX">✕ Descendre</button></div>
 <button id="run" class="btn" aria-pressed="false">Rapide</button><div id="alt"><button class="btn" id="aUp" aria-label="Monter">▲</button><button class="btn" id="aDn" aria-label="Descendre">▼</button></div>
-<div id="attr" title="Sources des données"><span class="short">i</span><span class="full">Relief et photo : <a href="https://geoportail.wallonie.be">SPW</a> (LiDAR 2021-22, ortho 2025) · Carte : © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a></span></div><div id="ndc" aria-label="© 2026 NDdigitalconnect"><img src="img/nd-logo.png" alt="ND">© 2026 NDdigitalconnect</div>
+<div id="attr" title="Sources des données"><span class="short">i</span><span class="full">Relief et photo : <a href="https://geoportail.wallonie.be">SPW</a> (LiDAR 2021-22, ortho 2025) · Carte : © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a></span></div><div id="ndc" aria-label="© 2026 NDdigitalconnect"><img src="img/nd-logo.webp" alt="ND">© 2026 NDdigitalconnect</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -290,6 +290,8 @@ function makeMaterials(){
   M.tower=lam(wallTex('stone',false));M.plinth=lam(wallTex('stone',false),{color:0xb8b0a4});const dt=wallTex('stone',false);dt.repeat.set(12,3.5);M.drum=lam(dt);
 }
 
+/* photo aérienne (3,8 Mo) : seulement quand on s'en sert ; la carte se redessine dès qu'elle arrive */
+let ORTHOP=null;function orthoGet(){return ORTHOP||(ORTHOP=fetch('ortho.jpg?v=20261215b').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;if(todayTex){todayTex.dispose();todayTex=null;}if(useOrtho)drawRoutes();}).catch(()=>{ORTHOP=null;if(useOrtho&&!useFer)$('#fMap').click();}));}
 /* ---------- init ---------- */
 function init(){
   const g=G();let zlo=1e9;for(const v of g.z)if(v!=null&&v<zlo)zlo=v;zmin=zlo-2;
@@ -335,7 +337,7 @@ window.grabStep=function(dt){if(GRAB.on||mode!=='air'||GRAB.vel.lengthSq()<0.5)r
   applyExag();resetView();
   addEventListener('resize',resize);resize();
   makeVehicles();makeWalker();makeFun();makeSky();makeCreatures();makeDaffodils();setupUI();setTimeout(()=>{const l=$('#load');if(!l)return;l.classList.add('out');setTimeout(()=>l.remove(),700);},Math.max(0,1600-performance.now()));setMode('air');
-  fetch('ortho.jpg?v=20261215b').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b)).then(im=>{orthoImg=im;}).catch(()=>{$('#fPhoto').disabled=$('#fHD').disabled=true;$('#fPhoto').title='Photo aérienne indisponible';});
+  $('#bAff').addEventListener('pointerdown',orthoGet);$('#bMode').addEventListener('pointerdown',()=>['walk','bike','car','balloon'].forEach(wakeSet));
   let t0=performance.now();
   let skipN=0;renderer.setAnimationLoop(()=>{if(document.activeElement&&document.activeElement.id==='q'&&(++skipN%3))return;const t=performance.now(),dt=Math.min(0.1,(t-t0)/1000);t0=t;frame(dt);adaptRes(dt);});
 }
@@ -1127,31 +1129,34 @@ function flyTo(x,y,dist=260){const z=Y(x,y),t0=controls.target.clone(),p0=camera
 function signTex(lines,w,h,bg,fg){const [c,x]=cvs(w,h);x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
   const fs=h/(lines.length+0.9);lines.forEach((t,i)=>{let f=fs*(i?0.78:1);x.font=`700 ${f}px Inter,Arial,sans-serif`;while(x.measureText(t).width>w*0.9&&f>8){f-=2;x.font=`700 ${f}px Inter,Arial,sans-serif`;}x.fillText(t,w/2,h*(i+1)/(lines.length+1));});const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;}
 const TL=new THREE.TextureLoader();
-function spr(url,h,faceRight){const t=TL.load(url,tx=>{const a=tx.image.width/tx.image.height;s.scale.set(h*a,h,1);s.userData.a=a;});
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:0.08}));s.center.set(0.5,0);s.scale.set(h,h,1);s.userData={h,a:1,faceRight};return s;}
+/* image chargée seulement quand elle doit s'afficher (t.go()), pour un démarrage plus léger */
+function lazyTex(url,cb){const t=new THREE.Texture();t.go=()=>{if(t.ask)return;t.ask=true;new THREE.ImageLoader().load(url,im=>{t.image=im;t.needsUpdate=true;if(cb)cb(t);},undefined,()=>{t.ask=false;});};return t;}
+function spr(url,h,faceRight){const t=lazyTex(url,tx=>{const a=tx.image.width/tx.image.height;s.scale.set(h*a,h,1);s.userData.a=a;});
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:0.08}));s.center.set(0.5,0);s.scale.set(h,h,1);s.userData={h,a:1,faceRight};s.onBeforeRender=()=>{const m=s.material.map;if(m&&m.go)m.go();};return s;}
 function blob(r){const [c,x]=cvs(128,128);const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(2*r,2*r),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12}));m.rotation.x=-Math.PI/2;return m;}
 let bike,balloon,car,bubble;const VEH={};
 const SETS={
- balloon:[{a:0,u:'img/balloon.png',h:30,s:0},{a:45,u:'img/bal_34.png',h:30,s:1},{a:100,u:'img/bal_cote.png',h:30.7,s:1},{a:180,u:'img/bal_dos.png',h:29.7,s:0}],
- car:[{a:0,u:'img/ufo_face.png',h:2.7,s:0},{a:45,u:'img/ufo_34.png',h:3.0,s:-1},{a:90,u:'img/ufo_cote.png',h:3.1,s:-1},{a:140,u:'img/ufo_dos34.png',h:3.4,s:1},{a:180,u:'img/ufo_dos.png',h:2.4,s:0}],
- walk:[{a:0,u:'img/ode_f0.png',h:1.75,s:0},{a:45,u:'img/ode_f45.png',h:1.75,s:-1},{a:90,u:'img/ode_f90.png',h:1.75,s:-1},{a:135,u:'img/ode_b135l.png',h:1.75,s:1},{a:180,u:'img/ode_b180.png',h:1.75,s:0}],
- py:[{a:0,u:'img/py/front.png',h:1.85,s:0},{a:50,u:'img/py/side34.png',h:1.85,s:-1},{a:95,u:'img/py/walk.png',h:1.8,s:-1},{a:135,u:'img/py/back34.png',h:1.86,s:1},{a:180,u:'img/py/back.png',h:1.85,s:0}],
- pyIdle:[{a:0,u:'img/py/front.png',h:1.85,s:0},{a:50,u:'img/py/crossed34.png',h:1.85,s:-1},{a:95,u:'img/py/side34.png',h:1.85,s:-1},{a:135,u:'img/py/back34.png',h:1.86,s:1},{a:180,u:'img/py/back.png',h:1.85,s:0}],
- pyFly:[{a:0,u:'img/py/fly2.png',h:1.45,s:0},{a:60,u:'img/py/fly1.png',h:1.2,s:0},{a:120,u:'img/py/backcape.png',h:1.8,s:1},{a:180,u:'img/py/backcape.png',h:1.8,s:1}],
- pyFun:[{a:0,u:'img/py/thumb.png',h:1.85,s:0},{a:1,u:'img/py/point.png',h:1.85,s:0},{a:2,u:'img/py/shirt.png',h:1.9,s:0},{a:3,u:'img/py/crouch.png',h:1.25,s:0}],
- bike:[{a:0,u:'img/cas_face.png',h:2.26,s:0},{a:45,u:'img/cas_34.png',h:2.3,s:-1},{a:90,u:'img/castor.png',h:2.3,s:-1},{a:180,u:'img/cas_dos.png',h:2.1,s:0}]};
-function loadSet(k){for(const e of SETS[k]){e.ar=1;e.t=TL.load(e.u,tx=>{e.ar=tx.image.width/tx.image.height;});}}
-function pickView(k,deg){let best=SETS[k][0];for(const e of SETS[k])if(Math.abs(Math.abs(deg)-e.a)<Math.abs(Math.abs(deg)-best.a))best=e;return best;}
+ balloon:[{a:0,u:'img/balloon.webp',h:30,s:0},{a:45,u:'img/bal_34.webp',h:30,s:1},{a:100,u:'img/bal_cote.webp',h:30.7,s:1},{a:180,u:'img/bal_dos.webp',h:29.7,s:0}],
+ car:[{a:0,u:'img/ufo_face.webp',h:2.7,s:0},{a:45,u:'img/ufo_34.webp',h:3.0,s:-1},{a:90,u:'img/ufo_cote.webp',h:3.1,s:-1},{a:140,u:'img/ufo_dos34.webp',h:3.4,s:1},{a:180,u:'img/ufo_dos.webp',h:2.4,s:0}],
+ walk:[{a:0,u:'img/ode_f0.webp',h:1.75,s:0},{a:45,u:'img/ode_f45.webp',h:1.75,s:-1},{a:90,u:'img/ode_f90.webp',h:1.75,s:-1},{a:135,u:'img/ode_b135l.webp',h:1.75,s:1},{a:180,u:'img/ode_b180.webp',h:1.75,s:0}],
+ py:[{a:0,u:'img/py/front.webp',h:1.85,s:0},{a:50,u:'img/py/side34.webp',h:1.85,s:-1},{a:95,u:'img/py/walk.webp',h:1.8,s:-1},{a:135,u:'img/py/back34.webp',h:1.86,s:1},{a:180,u:'img/py/back.webp',h:1.85,s:0}],
+ pyIdle:[{a:0,u:'img/py/front.webp',h:1.85,s:0},{a:50,u:'img/py/crossed34.webp',h:1.85,s:-1},{a:95,u:'img/py/side34.webp',h:1.85,s:-1},{a:135,u:'img/py/back34.webp',h:1.86,s:1},{a:180,u:'img/py/back.webp',h:1.85,s:0}],
+ pyFly:[{a:0,u:'img/py/fly2.webp',h:1.45,s:0},{a:60,u:'img/py/fly1.webp',h:1.2,s:0},{a:120,u:'img/py/backcape.webp',h:1.8,s:1},{a:180,u:'img/py/backcape.webp',h:1.8,s:1}],
+ pyFun:[{a:0,u:'img/py/thumb.webp',h:1.85,s:0},{a:1,u:'img/py/point.webp',h:1.85,s:0},{a:2,u:'img/py/shirt.webp',h:1.9,s:0},{a:3,u:'img/py/crouch.webp',h:1.25,s:0}],
+ bike:[{a:0,u:'img/cas_face.webp',h:2.26,s:0},{a:45,u:'img/cas_34.webp',h:2.3,s:-1},{a:90,u:'img/castor.webp',h:2.3,s:-1},{a:180,u:'img/cas_dos.webp',h:2.1,s:0}]};
+function loadSet(k){for(const e of SETS[k]){e.ar=1;e.t=lazyTex(e.u,tx=>{e.ar=tx.image.width/tx.image.height;});}}
+function wakeSet(k){if(SETS[k]&&!SETS[k].on){SETS[k].on=true;for(const e of SETS[k])e.t.go();if(k==='bike')bike.userData.wink.go();}}
+function pickView(k,deg){wakeSet(k);let best=SETS[k][0];for(const e of SETS[k])if(Math.abs(Math.abs(deg)-e.a)<Math.abs(Math.abs(deg)-best.a))best=e;return best;}
 function showView(sp,e,mirror){if(sp.material.map!==e.t){sp.material.map=e.t;sp.material.needsUpdate=true;}sp.scale.set(e.h*e.ar*(mirror?-1:1),e.h,1);}
 function makeVehicles(){
   for(const k in SETS)loadSet(k);
-  bike=new THREE.Group();const bs=spr('img/castor.png',2.3,true);bike.add(bs);bike.userData.s=bs;bike.userData.wink=TL.load('img/castor_clin.png');
+  bike=new THREE.Group();const bs=spr('img/castor.webp',2.3,true);bike.add(bs);bike.userData.s=bs;bike.userData.wink=lazyTex('img/castor_clin.webp');
   bike.userData.sh=blob(1.1);scene.add(bike.userData.sh);
-  balloon=new THREE.Group();const ls=spr('img/balloon.png',30,true);balloon.add(ls);balloon.userData.s=ls;
+  balloon=new THREE.Group();const ls=spr('img/balloon.webp',30,true);balloon.add(ls);balloon.userData.s=ls;
   const ban=new THREE.Sprite(new THREE.SpriteMaterial({map:signTex(['Office du Tourisme','de Sainte-Ode'],1024,300,'#1f3f8f','#ffd23f')}));ban.center.set(0.5,1);ban.scale.set(17,5,1);ban.position.y=-0.5;balloon.add(ban);balloon.userData.ban=ban;
   balloon.userData.sh=blob(9);scene.add(balloon.userData.sh);
-  car=new THREE.Group();const cs=spr('img/ufo_face.png',2.7,false);car.add(cs);car.userData.s=cs;car.userData.sh=blob(2.8);scene.add(car.userData.sh);
+  car=new THREE.Group();const cs=spr('img/ufo_face.webp',2.7,false);car.add(cs);car.userData.s=cs;car.userData.sh=blob(2.8);scene.add(car.userData.sh);
   const [bc,bx]=cvs(512,160);bx.fillStyle='#ffffff';bx.beginPath();bx.roundRect?bx.roundRect(6,6,500,120,40):bx.rect(6,6,500,120);bx.fill();bx.beginPath();bx.moveTo(220,124);bx.lineTo(256,158);bx.lineTo(290,124);bx.fill();
   bx.fillStyle='#1f3f8f';bx.font='700 64px Inter,Arial,sans-serif';bx.textAlign='center';bx.textBaseline='middle';bx.fillText('On repart !',256,68);
   bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(bc),transparent:true,depthTest:false}));bubble.center.set(0.5,0);bubble.scale.set(1.9,0.6,1);bubble.position.y=2.45;bubble.visible=false;bike.add(bubble);
@@ -1171,6 +1176,7 @@ const HELP={walk:'Z / ↑ marcher · S / ↓ reculer · Q D / ← → tourner ·
   balloon:'Z / ↑ avancer · Q D / ← → tourner · Espace : monter · C : descendre · Maj : turbo · glisser : tourner autour · molette : distance'};
 const SPEC={walk:{v:2.2,f:22,acc:4,turn:2.6,back:4.8,up:1.9,cam:0.16},bike:{v:7,f:28,acc:2.4,turn:1.9,back:6,up:2.2,cam:0.12},car:{v:80,f:280,acc:1.2,turn:1.6,back:11,up:3.2,cam:0.15},balloon:{v:45,f:140,acc:0.9,turn:0.9,back:62,up:14,cam:0.28},fly:{v:80,f:280,acc:1.2,turn:1.4,back:16,up:4,cam:0.3}};
 function setMode(m,at){
+  if(m!=='walk'||SKIN==='ode')wakeSet(m);
   if(typeof stopGuide==='function'&&guide)stopGuide();const keepTour=tour&&!at&&m!==mode;
   const ga=!at&&!tour&&m!==mode?goalAt(m):null;if(ga&&m!=='air')at=ga;
   const prev=mode;mode=m;
@@ -1338,7 +1344,7 @@ function stepCreatures(dt){
 let walker;
 function makeWalker(){
   // Sainte Ode : personnage en images (8 vues de la planche fournie par l'Office du Tourisme)
-  walker=new THREE.Group();const ws=spr('img/ode_b180.png',1.75,false);walker.add(ws);walker.userData.s=ws;
+  walker=new THREE.Group();const ws=spr('img/ode_b180.webp',1.75,false);walker.add(ws);walker.userData.s=ws;
   walker.userData.sh=blob(0.55);scene.add(walker.userData.sh);walker.visible=false;walker.userData.sh.visible=false;scene.add(walker);VEH.walk=walker;walker.userData.ph=0;
 }
 
@@ -1397,10 +1403,10 @@ function legVideoTry(){legVid=false;return;/* remplacé par l'atlas walk_atlas.w
     legPlane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);legPlane.renderOrder=999;legPlane.visible=false;camera.add(legPlane);if(!camera.parent)scene.add(camera);});next();}
 let legS=null;const LEGT={};
 function makeFun(){legG=makeLegs();pyG=makePY();walker.add(legG);walker.add(pyG);
-  LEGT.atlas=TL.load('img/pier/walk_atlas.webp',tx=>{tx.repeat.set(1/6,1/7);LEGT.atlas.ok=true;});LEGT.atlas.fr=0;
-  for(const k of ['back','step'])LEGT[k]=TL.load('img/pier/'+k+'.png',tx=>{LEGT[k].ar=tx.image.width/tx.image.height;LEGT[k].px=tx.image.height;});
+  LEGT.atlas=lazyTex('img/pier/walk_atlas.webp',tx=>{tx.repeat.set(1/6,1/7);LEGT.atlas.ok=true;});LEGT.atlas.fr=0;
+  for(const k of ['back','step'])LEGT[k]=lazyTex('img/pier/'+k+'.webp',tx=>{LEGT[k].ar=tx.image.width/tx.image.height;LEGT[k].px=tx.image.height;});
   legS=new THREE.Sprite(new THREE.SpriteMaterial({map:LEGT.back,transparent:true,alphaTest:0.1}));legS.center.set(0.5,0);legS.visible=false;walker.add(legS);}
-function setSkin(s){SKIN=s;if(mode==='walk'){scene.fog.near=400;scene.fog.far=4000;veh.cd=Math.min(veh.cd,4);}if(!SKINSPEC.ode)SKINSPEC.ode=Object.assign({},SPEC.walk);SPEC.walk=Object.assign({},SKINSPEC[s]);if(s==='pierard')legVideoTry();}
+function setSkin(s){SKIN=s;if(mode==='walk'){scene.fog.near=400;scene.fog.far=4000;veh.cd=Math.min(veh.cd,4);}if(!SKINSPEC.ode)SKINSPEC.ode=Object.assign({},SPEC.walk);SPEC.walk=Object.assign({},SKINSPEC[s]);if(s==='pierard'){legVideoTry();for(const k of ['atlas','back','step'])LEGT[k].go();}}
 /* arbres renversés ou écrasés par les chaussures */
 let TFX=null;const TFXA=[];
 function tfxIndex(){TFX=new Map();for(const m of TSP)m.userData.list.forEach((t,i)=>{const k=Math.floor(t[0]/20)+','+Math.floor(t[1]/20);if(!TFX.has(k))TFX.set(k,[]);TFX.get(k).push({m,i,t,st:0});});}
@@ -2456,7 +2462,7 @@ function chuteStart(p,yaw){$('#rideBar').style.display='none';document.body.clas
   can.position.y=7.5;can.scale.set(0.05,0.05,0.05);g.add(can);
   for(const [a,b] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const v=new THREE.Vector3(a*3.6,7.6,b*3.6),l=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,v.length(),4),new THREE.MeshBasicMaterial({color:0x444444}));
     l.position.copy(v).multiplyScalar(0.5);l.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());l.visible=false;g.add(l);}
-  const tex=new THREE.TextureLoader().load('img/ode_b180.png'),spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));spr.scale.set(1.6,2.2,1);spr.position.y=-0.6;g.add(spr);
+  const tex=new THREE.TextureLoader().load('img/ode_b180.webp'),spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));spr.scale.set(1.6,2.2,1);spr.position.y=-0.6;g.add(spr);
   if(matchMedia('(pointer:coarse)').matches)$('#joy').style.display='block';g.position.copy(p);scene.add(g);chute={g,can,yaw,vy:0,t:0,x:p.x-Math.sin(yaw)*30,y:-p.z+Math.cos(yaw)*30,h:p.y-4};$('#chuteBar').style.display='flex';}
 function stepChute(dt){const c=chute;c.t+=dt;const open=c.t>1.2;
   if(!open)c.vy=Math.min(28,c.vy+9.81*dt);else{c.vy+=(9-c.vy)*Math.min(1,dt*1.8);const k=Math.min(1,(c.t-1.2)/0.8);c.can.scale.setScalar(0.05+0.95*k*(2-k));c.g.children.forEach(o=>{if(o.geometry&&o.geometry.type==='CylinderGeometry')o.visible=k>0.6;});}
@@ -2624,7 +2630,9 @@ function stepAttractions(dt){if((ATT_T+=dt)>0.5){ATT_T=0;const c=camera.position
     if(park)park.visible=ATT_V.park;if(wolfG)wolfG.visible=ATT_V.wolf;if(lakeG)lakeG.visible=ATT_V.lake;if(csG)csG.visible=ATT_V.sport;}
   if(ATT_V.park)stepPark(dt);if(ATT_V.wolf)stepWolves(dt);if(ATT_V.lake)stepLake(dt);if(ATT_V.sport)stepSport(dt);else if(sportAudio.g)sportAudio(1e9);}
 const GAME_HOOKS=[];
-function frame(dt){
+/* ombres : le soleil est fixe, on les recalcule 5 fois par seconde et non à chaque image */
+let SHT=9;function shadowStep(dt){const m=renderer.shadowMap;m.autoUpdate=false;if((SHT+=dt)>0.2){SHT=0;m.needsUpdate=true;}}
+function frame(dt){shadowStep(dt);
   for(const f of GAME_HOOKS)f(dt);snowStep(dt);lidMarks();wfStep(dt);lhVis();cineStep(dt);fmStep(dt);
   updCompass();if(TREES&&((TLOD.t=(TLOD.t||0)+dt)>0.5)){TLOD.t=0;placeTrees(false);}tourAirTick(dt);stepAttractions(dt);if(ride){renderer.render(scene,camera);return;}if(BENCH.on){if(mode!=='walk'){benchToggle();}else{benchStep(dt);stepCreatures(dt);stepSky(dt);renderer.render(scene,camera);return;}}if(chute){stepChute(dt);renderer.render(scene,camera);return;}
   if((rideT+=dt)>0.4){rideT=0;const rn=rideNear(),b=$('#ride');b.style.display=rn?'block':'none';if(rn&&b.dataset.r!==rn){b.dataset.r=rn;b.textContent=t(rn==='coaster'?(mode==='air'?'🎢 Faire un tour de montagnes russes':'🎢 Monter dans le train'):rn==='swing'?'🎠 Monter dans les chaises volantes':'🗼 Monter dans la tour');}}
@@ -2927,8 +2935,8 @@ function setupUI(){
   $('#bTree').onclick=e=>{const on=!treeC.visible;treeC.visible=treeB.visible=on;e.target.setAttribute('aria-pressed',on);};
   const ferVis=()=>{document.body.classList.toggle('fer1777',useFer&&!LIDM);fer3d();DET.u.value=useFer?0:1;};
   const eraUI=()=>{const es=$('#eraSeg');if(es){es.style.display=LIDM?'none':'';const lb=$('#bLH');if(lb)lb.style.display=LIDM?'':'none';es.querySelectorAll('[data-e]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===FERA));}const ft=$('#ferThen');if(ft)ft.textContent=LIDM?'LiDAR':OLDL[FERA].y;};
-  const setBg=b=>{if(b==='fer'||b==='lid'){const wasL=LIDM;LIDM=b==='lid';if(LIDM)FERA='lid';else if(FERA==='lid')FERA='fer';if(!useFer){treePrev=treeC.visible;treeC.visible=treeB.visible=false;}useFer=true;ferMix=1;useOrtho=!!orthoImg;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();if(LIDM)lidInfo();$('#ferBox').style.display='';[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v||(v==='hd'&&b==='photo')));if(!ferImg)ferLoad();else oldSt();ferVis();splitSet(SPLIT);drawRoutes();return;}
-    if(b!=='plan'&&!orthoImg)return;const wF=useFer;if(useFer){treeC.visible=treeB.visible=treePrev;}LIDM=false;useFer=false;splitSet(false);ferVis();$('#ferBox').style.display='none';useOrtho=b!=='plan';if(wF)hdSet(false);hdSet(b==='hd');[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v||(v==='hd'&&b==='photo')));drawRoutes();};
+  const setBg=b=>{if(b!=='plan')orthoGet();if(b==='fer'||b==='lid'){const wasL=LIDM;LIDM=b==='lid';if(LIDM)FERA='lid';else if(FERA==='lid')FERA='fer';if(!useFer){treePrev=treeC.visible;treeC.visible=treeB.visible=false;}useFer=true;ferMix=1;useOrtho=true;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();if(LIDM)lidInfo();$('#ferBox').style.display='';[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v||(v==='hd'&&b==='photo')));if(!ferImg)ferLoad();else oldSt();ferVis();splitSet(SPLIT);drawRoutes();return;}
+    const wF=useFer;if(useFer){treeC.visible=treeB.visible=treePrev;}LIDM=false;useFer=false;splitSet(false);ferVis();$('#ferBox').style.display='none';useOrtho=b!=='plan';if(wF)hdSet(false);hdSet(b==='hd');[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v||(v==='hd'&&b==='photo')));drawRoutes();};
   $('#fFer').onclick=()=>setBg('fer');$('#fLid').onclick=()=>setBg('lid');
   $('#eraSeg').querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{if(FERA===x.dataset.e)return;FERA=x.dataset.e;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();splitSet(SPLIT);if(!ferImg){drawRoutes();ferLoad();}else{oldSt();drawRoutes();}});
   $('#bCmp').onclick=()=>splitSet(!SPLIT);
@@ -3095,7 +3103,8 @@ let bgmWT=0,BGM_AT=null,bgmSp=null,bgmTex=null,bgmBub=null,bgmT=0;
 let bgmSaid=-1e9;try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}catch(e){}
 function bgmSay(){const txt='Hey, bienvenue dans ma commune !';{const L0=LANG;LANG='fr';const ok=voxPlay(txt);LANG=L0;if(ok)return true;}if(!('speechSynthesis' in window))return false;try{const u=new SpeechSynthesisUtterance(txt);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/fr[-_]BE/i.test(v.lang)&&/male|homme|Bernard|Antoine|Paul|Henri/i.test(v.name))||vs.find(v=>/fr[-_]BE/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang)&&/Paul|Henri|Thomas|Antoine|Male|Homme/i.test(v.name))||vs.find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'fr-BE';u.rate=1;u.pitch=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}catch(e){return false;}}
 function bgmStep(dt){if(!BGM_AT)return;if((bgmT+=dt)<0.05)return;bgmT=0;
-  if(!bgmTex){bgmTex={};const ld=new THREE.TextureLoader();for(const n of ['front','side34','side','back']){bgmTex[n]=ld.load('img/bgm/'+n+'.png?v=1');}bgmTex.wave=ld.load('img/bgm/wave_atlas.webp?v=1');bgmTex.wave.repeat.set(1/8,1/6);
+  if(!bgmTex&&Math.hypot(camera.position.x-BGM_AT.x,camera.position.y,-camera.position.z-BGM_AT.y)>1600)return;/* invisible de si loin */
+  if(!bgmTex){bgmTex={};const ld=new THREE.TextureLoader();for(const n of ['front','side34','side','back']){bgmTex[n]=ld.load('img/bgm/'+n+'.webp?v=1');}bgmTex.wave=ld.load('img/bgm/wave_atlas.webp?v=1');bgmTex.wave.repeat.set(1/8,1/6);
     bgmSp=new THREE.Sprite(new THREE.SpriteMaterial({map:bgmTex.front,transparent:true,alphaTest:0.3}));bgmSp.center.set(0.5,0);scene.add(bgmSp);
     bgmBub=document.createElement('div');bgmBub.className='bgmbub';bgmBub.innerHTML='<b>Hey, bienvenue dans ma commune !</b>';document.body.appendChild(bgmBub);}
   const {x,y,ang}=BGM_AT,z=E(hAt(x,y));const H=4.24;
