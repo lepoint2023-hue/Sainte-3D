@@ -25,23 +25,27 @@ self.addEventListener('fetch', e => {
       try { const n = await fetch(r); if (n.ok) c.put(u.pathname, n.clone()); return n; }
       catch (err) { return (await c.match(u.pathname)) || (await c.match(r, { ignoreSearch: true })) || Response.error(); }
     }
-    const hit = await c.match(r, { ignoreSearch: true });  // images, voix, tuiles : cache d'abord
+    /* images, voix, vidéos : cache d'abord. Un fichier demandé avec « ?v= » doit être exactement cette version ;
+       sinon on va le chercher, et l'ancienne version ne sert plus que hors connexion */
+    const ver = own && u.searchParams.has('v'), old = await c.match(r.url, { ignoreSearch: true }), hit = ver ? await c.match(r.url) : old;
+    const keep = async n => { if (ver) for (const k of await c.keys(r.url, { ignoreSearch: true })) await c.delete(k); await c.put(ver ? r.url : r.url.split('?')[0], n); };
     if (hit && !r.headers.get('range')) {  // on sert le cache ; au plus une fois par jour, on demande au serveur si le fichier a changé (sinon rien n'est retéléchargé)
       const age = Date.now() - Date.parse(hit.headers.get('date') || 0);
-      if (own && !(age < 864e5)) e.waitUntil(fetch(r.url, { cache: 'no-cache' }).then(n => { if (n.ok && n.status === 200) return c.put(new Request(r.url.split('?')[0]), n); }).catch(() => {}));
+      if (own && !(age < 864e5)) e.waitUntil(fetch(r.url, { cache: 'no-cache' }).then(n => { if (n.ok && n.status === 200) return keep(n); }).catch(() => {}));
       return hit;
     }
-    if (hit) { // lecture audio par morceaux : on renvoie le fichier entier en 206
-      const b = await hit.arrayBuffer(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
+    const part = async h => { // lecture par morceaux : on renvoie le fichier entier en 206
+      const b = await h.arrayBuffer(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
       const s = +m[1], end = m[2] ? +m[2] : b.byteLength - 1;
-      return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.byteLength}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
-    }
+      return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': h.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.byteLength}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
+    };
+    if (hit) return part(hit);
     try {
       const n = await fetch(r.headers.get('range') ? new Request(r.url) : r);
-      if (n.ok && n.status === 200) c.put(new Request(r.url.split('?')[0]), n.clone());
+      if (n.ok && n.status === 200) e.waitUntil(keep(n.clone()).catch(() => {}));
       if (r.headers.get('range') && n.status === 200) return n;
       return n;
-    } catch (err) { return Response.error(); }
+    } catch (err) { return old ? (r.headers.get('range') ? part(old) : old) : Response.error(); }
   })());
 });
 self.addEventListener('message', e => {
