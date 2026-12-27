@@ -1,0 +1,89 @@
+# Sainte-Ode en 3D — consignes pour Claude Code
+
+Carte 3D interactive de la commune de Sainte-Ode (province de Luxembourg, Belgique), créée par
+Nicolas Dermine (NDdigitalconnect, rattaché à l'EPN de Sainte-Ode).
+Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche principale).
+
+## Règles de travail avec Nicolas
+- Répondre en **français**, court et concret. Nombres belges : « septante », « nonante ».
+- Il travaille souvent depuis son téléphone : résumer le résultat, pas les étapes.
+- **Sa voix enregistrée pour TOUS les textes parlés**, dans les 4 langues. La voix du téléphone
+  (speechSynthesis) n'est qu'un secours : chaque nouveau texte parlé doit être ajouté au kit de voix.
+- Rigueur historique : ne jamais inventer un combat, une unité, une date ou une destruction.
+  Si c'est incertain, le dire dans le texte (« selon une source locale », « aurait »).
+  Tous les villages n'ont pas connu de combats : distinguer passage, occupation, combats.
+- Le texte parle de « la commune de Sainte-Ode » : il n'y a **pas de village** de Sainte-Ode.
+- Pas de prix en ligne. Mail public : nddigitalconnect@gmail.com (jamais l'adresse personnelle).
+- Saint-Hubert (dépôt séparé) est en pause.
+
+## Structure du projet
+- `index.html` : toute l'application (three.js r128 + OrbitControls, un seul gros `<script>`).
+- `tillet.json` : terrain, routes, bâtiments, grille (`grid` : x0 -8250, y0 -5925, pas 25 m).
+  Coordonnées locales en mètres : x = est, y = nord, origine lat 50.0095 / lon 5.53
+  (x = Δlon·71540, y = Δlat·110574). En three.js : position (x, Y(x,y), -y).
+- `lieux.json` : points d'intérêt (villages, patrimoine…). `tours_stops.js` / `VSTOPS` dans
+  index.html : haltes des circuits (dont le circuit de guerre).
+- `i18n.json` : traductions `{"t": {"texte FR": ["EN", "NL", "DE"]}}`. La clé est le texte
+  français exact (apostrophes typographiques ’ comprises). Fonction `t()` dans index.html.
+- `voix/` : voix de Nicolas. `voix/<id>.mp3` (FR) et `voix/en|nl|de/<id>.mp3`.
+  `voix/index.json` = liste des id disponibles par langue.
+- `clips/` : petites vidéos de reconstitution (voir plus bas).
+- `hd/` : dalles photo aérienne HD. `sw.js` : service worker (cache).
+- `tools/` : scripts de préparation (i18n, arbres, etc.).
+
+## Les voix
+- Dans la carte : `voxPlay(texte, fin)` calcule `VOXH(frSpeak(texte))` (FR) ou `VOXH(texte)`
+  (autres langues) et joue le mp3 s'il existe ; sinon `ttsSay` (voix du téléphone).
+  `VOXH` = hash FNV-1a 32 bits du texte, en base 36.
+- Kit de génération sur le PC : `C:\Users\dermi\Desktop\Voix_carte3D`
+  - `textes_sainte-ode.json` (FR) et `textes_sainte-ode_en|nl|de.json` :
+    entrées `{id, kind, ref, texte}`. `id` = hash du texte **tel que la carte le calcule** ;
+    `texte` = version à prononcer (nombres en lettres ; en anglais/allemand, dates en ordinaux).
+  - `generer_voix.py` (Chatterbox, voix clonée `ma_voix.wav`) : génère seulement les mp3
+    manquants dans `voix\sainte-ode\` (`\en`, `\nl`, `\de`). Options : `--langue en|nl|de`,
+    `--mot <mot>` pour régénérer les textes qui contiennent ce mot.
+  - `prononciation.txt` : remplacements FR (Barracuda = Barakouda, Patton = Patone,
+    Libin = Libain, Glider = Glaïdeur, Airborne Medical Company = compagnie médicale aéroportée…).
+  - Fichiers `NN_*.bat` : un par lot de voix (le dernier : `35_carte_bataille.bat`).
+- Pour ajouter des voix à la carte :
+  1. vérifier chaque mp3 (durée / nombre de caractères entre 40 et 115 ms par caractère,
+     sinon la voix a déraillé : la régénérer) ;
+  2. copier dans `voix/` (ou `voix/<langue>/`) ;
+  3. ajouter les id dans `voix/index.json` ;
+  4. changer le paramètre `?v=` de `voix/index.json` dans index.html (cache).
+- Une voix refaite garde le même id : ajouter son id dans la table `VOXV` de `voxPlay`
+  (paramètre `?v=2`) pour éviter l'ancienne version en cache.
+
+## La carte animée de la bataille (`fmStart`)
+- `FMS` : les étapes du récit `{d: date, x: texte, z: zone, c: [x, y, distance, élévation],
+  v: [lieux montrés], a: [flèches], u: [unités FMU(...)], fx: [explosions], vid: 'clip'}`.
+- `FMZ` : zones allemandes (ligne de front `F`, points de fermeture `C`) ; `FMN()` pour les
+  zones fermées vers le nord (interpolées entre étapes).
+- `FMPX` : lieux hors de la liste des villages (Bastogne, Saint-Hubert, Barrière Hinck…).
+- Unités : chars, fantassins, camions et canons, avec une pastille (bleue étoile = américains,
+  grise croix = allemands). Couleurs : Allemands gris, Américains bleu, front rouge.
+- Chaque étape attend la fin de la voix, puis fait une pause de 3 s ; bouton Pause.
+- `vid: 'nom'` affiche `clips/nom.mp4` dans un cadre « Reconstitution » si le fichier existe.
+  Clips attendus : hinck, menil, barracuda, houmont, tillet, panthers, orban, reconstruction
+  (créés par Nicolas avec ComfyUI + LTX-2.5 ; prompts dans
+  `Voix_carte3D\reconstitutions\LISEZMOI_reconstitutions.txt`). Les recompresser en H.264
+  1280×720, sans son, moins de 8 Mo.
+- Sources principales du tracé : chronologie de la bataille (US Army), rapport du 346th Infantry
+  (janvier 1945), histoires de la 87th, 17th Airborne, 11th Armored, 761st Tank Battalion.
+
+## Avant chaque mise en ligne
+1. Vérifier la syntaxe du script :
+   extraire le plus grand bloc `<script>` d'index.html dans un fichier .js et lancer `node --check`.
+2. Si un texte change : mettre à jour `i18n.json` (EN/NL/DE) et changer le `?v=` de `i18n.json`
+   dans index.html ; ajouter les textes au kit de voix.
+3. Tester dans le navigateur : circuits, fonds de carte (Plan, Photo, 1777, LiDAR, comparaison),
+   carte animée, chasse LiDAR, mode nuit, langues, et un écran de téléphone en portrait.
+4. Commit en français, puis `git push`.
+
+## En attente
+- Générer les voix de la nouvelle carte animée (`35_carte_bataille.bat`, 25 textes × 4 langues),
+  puis les intégrer.
+- Intégrer les clips de reconstitution quand Nicolas les aura créés.
+- Photos de Dead Man's Ridge (caporal McNulty à la grotte de Brul, infirmiers et veau) : à recevoir.
+- Château Orban : vérifier à quelle date il a servi de quartier général (la vallée de l'Ourthe
+  n'est libérée que le 12 janvier 1945).
