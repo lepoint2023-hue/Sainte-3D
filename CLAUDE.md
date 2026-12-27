@@ -44,7 +44,8 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
     `--mot <mot>` pour régénérer les textes qui contiennent ce mot.
   - `prononciation.txt` : remplacements FR (Barracuda = Barakouda, Patton = Patone,
     Libin = Libain, Glider = Glaïdeur, Airborne Medical Company = compagnie médicale aéroportée…).
-  - Fichiers `NN_*.bat` : un par lot de voix (le dernier : `35_carte_bataille.bat`).
+  - Fichiers `NN_*.bat` : un par lot de voix (le dernier : `36_refaire_nl_bataille.bat`).
+  Avec Claude Code sur le PC, on peut lancer `generer_voix.py` directement (venv du dossier).
 - Pour ajouter des voix à la carte :
   1. vérifier chaque mp3 (durée / nombre de caractères entre 40 et 115 ms par caractère,
      sinon la voix a déraillé : la régénérer) ;
@@ -64,7 +65,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   grise croix = allemands). Couleurs : Allemands gris, Américains bleu, front rouge.
 - Chaque étape attend la fin de la voix, puis fait une pause de 3 s ; bouton Pause.
 - `vid: 'nom'` affiche `clips/nom.mp4` dans un cadre « Reconstitution » si le fichier existe.
-  Clips attendus : hinck, menil, barracuda, houmont, tillet, panthers, orban, reconstruction
+  Clips faits : hinck, menil, barracuda, houmont, tillet, panthers, reconstruction (orban manque)
   (créés par Nicolas avec ComfyUI + LTX-2.5 ; prompts dans
   `Voix_carte3D\reconstitutions\LISEZMOI_reconstitutions.txt`). Les recompresser en H.264
   1280×720, sans son, moins de 8 Mo.
@@ -80,10 +81,23 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
    carte animée, chasse LiDAR, mode nuit, langues, et un écran de téléphone en portrait.
 4. Commit en français, puis `git push`.
 
+## Générer des vidéos avec Tectonic (ComfyUI Desktop sur le PC)
+- Modèles : `Z-Image Turbo` (image, 8 étapes, cfg 1) et `LTX-2.5` (image vers vidéo, sous-graphe
+  « Image to Video (LTX-2.5) »). Dossier partagé : `C:\Users\dermi\AppData\Local\Comfy-Desktop\ComfyUI-Shared`
+  (`input`, `output`, `models`). Workflows enregistrés : `C:\Users\dermi\Desktop\ComfyUI\ComfyUI\user\default\workflows`.
+- Le serveur écoute sur 127.0.0.1:8188 mais refuse les requêtes qui ne viennent pas de l'application :
+  écrire un fichier workflow .json dans le dossier des workflows, l'ouvrir dans Comfy Desktop
+  (panneau « Flux de travail », bouton Rafraîchir) puis cliquer « Exécuter ».
+- Dans un workflow .json, modifier `widgets_values` ET `widgets_values_named` (sinon l'application
+  garde les anciennes valeurs).
+- Workflows déjà prêts : `reco_images.json` (images), `reco_videos.json` (7 vidéos, 7 s, 1280×720,
+  environ 3 minutes par vidéo). Images de départ : `input\reco_<nom>.png`.
+- Ensuite : recompresser en H.264 sans son (`-crf 25`), 1280×720, dans `clips/<nom>.mp4`.
+
 ## En attente
-- Générer les voix de la nouvelle carte animée (`35_carte_bataille.bat`, 25 textes × 4 langues),
-  puis les intégrer.
-- Intégrer les clips de reconstitution quand Nicolas les aura créés.
+- Clip du château Orban : attendre une photo d'époque (carte postale) comme image de départ.
 - Photos de Dead Man's Ridge (caporal McNulty à la grotte de Brul, infirmiers et veau) : à recevoir.
 - Château Orban : vérifier à quelle date il a servi de quartier général (la vallée de l'Ourthe
   n'est libérée que le 12 janvier 1945).
+- L'artefact Claude de la carte est plein (512 fichiers) : les nouvelles voix et les clips ne sont
+  que sur le site GitHub.
