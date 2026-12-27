@@ -72,6 +72,25 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - Sources principales du tracé : chronologie de la bataille (US Army), rapport du 346th Infantry
   (janvier 1945), histoires de la 87th, 17th Airborne, 11th Armored, 761st Tank Battalion.
 
+## Légèreté (à préserver)
+- Au démarrage : environ 4,3 Mo. Les images de personnages passent par `lazyTex()` (chargées quand on les
+  voit, ou à l'ouverture du menu « Déplacement ») ; `ortho.jpg` par `orthoGet()` (menu « Affichage »).
+- Images de `img/` en WebP sans perte. `forest.png`, `ligneux.png` et `canopy.png` contiennent des données :
+  ne pas les convertir.
+- Ombres recalculées 5 fois par seconde (`shadowStep`), pas à chaque image.
+- `sw.js` : un fichier en cache n'est revérifié qu'une fois par jour.
+
+## Le château Orban (`orbanBuild`)
+- Démoli en 1946 : affiché seulement aux arrêts `*_orban` des circuits et à son étape de la carte animée.
+- Forme d'après une carte postale (vers 1925). Emplacement (-1335, 6913) d'après la carte du Dépôt de la
+  Guerre 1865-1880, avec des traces au relief LiDAR. Orientation, profondeur et dépendances : estimées.
+
+## Vidéos longues (15 s)
+- Flux `reco_long_*.json` : durée 15, environ 3 min 20 par vidéo. La caméra doit rester sur la scène de
+  l'image de départ (lent rapprochement) : si elle s'en éloigne, l'IA invente des maisons et des corps faux.
+- À corriger : les chars ne sont pas de vrais Sherman, et le 761st Tank Battalion (Black Panthers) était
+  composé de soldats afro-américains ; l'image de départ doit le montrer.
+
 ## Avant chaque mise en ligne
 1. Vérifier la syntaxe du script :
    extraire le plus grand bloc `<script>` d'index.html dans un fichier .js et lancer `node --check`.
