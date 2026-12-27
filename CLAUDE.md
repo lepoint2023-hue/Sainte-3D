@@ -65,7 +65,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   grise croix = allemands). Couleurs : Allemands gris, Américains bleu, front rouge.
 - Chaque étape attend la fin de la voix, puis fait une pause de 3 s ; bouton Pause.
 - `vid: 'nom'` affiche `clips/nom.mp4` dans un cadre « Reconstitution » si le fichier existe.
-  Clips faits : hinck, menil, barracuda, houmont, tillet, panthers, reconstruction (orban manque)
+  Clips faits : offensive, hinck, pilonnage, menil, barracuda, houmont, tillet, panthers, reconstruction (orban manque)
   (créés par Nicolas avec ComfyUI + LTX-2.5 ; prompts dans
   `Voix_carte3D\reconstitutions\LISEZMOI_reconstitutions.txt`). Les recompresser en H.264
   1280×720, sans son, moins de 8 Mo.
@@ -88,8 +88,21 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 ## Vidéos longues (15 s)
 - Flux `reco_long_*.json` : durée 15, environ 3 min 20 par vidéo. La caméra doit rester sur la scène de
   l'image de départ (lent rapprochement) : si elle s'en éloigne, l'IA invente des maisons et des corps faux.
-- À corriger : les chars ne sont pas de vrais Sherman, et le 761st Tank Battalion (Black Panthers) était
-  composé de soldats afro-américains ; l'image de départ doit le montrer.
+- Scènes de guerre (`reco_guerre1.json`, `reco_guerre2.json`) : personnages vus de dos ou de loin, pas de sang,
+  soldats et uniformes conformes aux textes. Infirmiers sans armes ; équipages du 761st Tank Battalion noirs.
+- Chars : l'IA ne dessine pas un Sherman exact. Les vues de face, chenilles dans la neige, sont les plus fidèles.
+- Montages (fondu de 0,5 s) : hinck = attaque + reddition ; tillet = village + sergent Shoup ;
+  panthers = tir + vue de face. Changer le `?v=` des clips dans `fmVid` et `fmOffer` quand ils changent.
+
+## Cadrage de la carte animée
+- `fmFit()` place la caméra pour que tous les lieux de l'étape tiennent dans la zone libre (`fmRect()`), sur
+  ordinateur comme sur téléphone. Réglages possibles par étape : `pts`, `near`, `el`, `ang`.
+- Accès : carte dans « Découverte » (`fmOffer`), circuit de la guerre, fiches des lieux de mémoire.
+
+## Textures
+- Tout est dessiné par le code (aucune image à charger) : `wallTex`, `slates`, `plankTex`, `roadTex`, `flatTex`,
+  avec le grain commun `grit()` ; toiles deux fois plus fines sur ordinateur (`hcv`).
+- Sol : `addDetail` (herbe de près) ; feuillage : `leafMat` ; herbes hautes autour du promeneur : `tuftStep`.
 
 ## Avant chaque mise en ligne
 1. Vérifier la syntaxe du script :
