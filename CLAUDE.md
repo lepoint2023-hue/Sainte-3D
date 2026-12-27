@@ -87,6 +87,20 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - Forme d'après une carte postale (vers 1925). Emplacement (-1335, 6913) d'après la carte du Dépôt de la
   Guerre 1865-1880, avec des traces au relief LiDAR. Orientation, profondeur et dépendances : estimées.
 
+## Films montés (45 à 52 s chacun)
+- Demande validée : montage de cinéma en plusieurs plans, les deux camps, grand froid, violence et sang
+  visibles (visages, morts, neige tachée), mais pas de gros plan sur des corps déchiquetés : des enfants
+  utilisent la carte. Un avertissement s'affiche avant l'animation et dans la galerie : le garder.
+- Le visage du sergent Shoup n'est jamais montré ; au camp médical, les infirmiers ne ripostent pas ;
+  l'équipage des Black Panthers est noir ; la cave de Ménil est une vieille voûte sans fenêtre.
+- Scripts dans `Desktop/Voix_carte3D/reconstitutions/` : `films.py` (textes des plans, fabrique les flux
+  `reco_films_*.json`), `outils_films.py` (`img` et `vid` : planches de contrôle ; `film nom` : montage ;
+  listes `M` = ordre des plans, `DU` = coupes), `poser.py` (copie dans `clips/` et vignette).
+- Dans un texte d'image, ne jamais écrire « sans fenêtre » : le mot fait apparaître une fenêtre.
+  Décrire plutôt « fermé de tous côtés par la roche ». Les plans vus de dos donnent les meilleurs résultats.
+- Regarder chaque plan image par image : les fins de plan dérapent souvent, les couper.
+- Quand un clip change, augmenter son `?v=` (3 endroits). `sw.js` remplace alors l'ancienne version en cache.
+
 ## Vidéos longues (15 s)
 - Flux `reco_long_*.json` : durée 15, environ 3 min 20 par vidéo. La caméra doit rester sur la scène de
   l'image de départ (lent rapprochement) : si elle s'en éloigne, l'IA invente des maisons et des corps faux.
