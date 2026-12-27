@@ -99,6 +99,8 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - Dans un texte d'image, ne jamais écrire « sans fenêtre » : le mot fait apparaître une fenêtre.
   Décrire plutôt « fermé de tous côtés par la roche ». Les plans vus de dos donnent les meilleurs résultats.
 - Regarder chaque plan image par image : les fins de plan dérapent souvent, les couper.
+- Son : `son.py film...` remet le son d'origine des plans sur le montage (volumes équilibrés, passages doux),
+  à relancer après chaque montage. Lecteur : `filmSon` (choix gardé), `filmPlay` (repart muet si refusé).
 - Quand un clip change, augmenter son `?v=` (3 endroits). `sw.js` remplace alors l'ancienne version en cache.
 
 ## Vidéos longues (15 s)
