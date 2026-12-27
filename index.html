@@ -2507,7 +2507,7 @@ function frSpeak(x){return x.replace(/\bkm\s?\/\s?h\b/g,'kilomètres heure').rep
   .replace(/\b(\d+)(e|ème|st|nd|rd|th)\b/g,(m,a)=>frOrd(+a)).replace(/(\d+),(\d+)/g,(m,a,b)=>frNum(+a)+' virgule '+frNum(+b)).replace(/(\d+)\s?h\b/g,(m,a)=>frNum(+a)+' heures')
   .replace(/\b(\d{2,6})(?=[\s.,;:)]|$)/g,(m,a)=>/^0/.test(a)?(/^0+$/.test(a)?a.split('').map(()=>'zéro').join(' '):'zéro '+frNum(+a.replace(/^0+/,''))):frNum(+a)).replace(/\b(\d)\b/g,(m,a)=>FRU[+a]).replace(/€/g,' euros').replace(/m³/g,' mètres cubes').replace(/\bDr\b/g,'docteur').replace(/\bn°\s?/g,'numéro ').replace(/\bkm\b/g,'kilomètres');}
 const VOXH=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};let VOXSET=null,voxA=null;
-let VOXIDX={};fetch('voix/index.json?v=20261227b').then(r=>r.ok?r.json():{}).then(a=>{VOXIDX=Array.isArray(a)?{fr:a}:a;for(const k in VOXIDX)VOXIDX[k]=new Set(VOXIDX[k]);VOXSET=true;}).catch(()=>{});
+let VOXIDX={};fetch('voix/index.json?v=20261227c').then(r=>r.ok?r.json():{}).then(a=>{VOXIDX=Array.isArray(a)?{fr:a}:a;for(const k in VOXIDX)VOXIDX[k]=new Set(VOXIDX[k]);VOXSET=true;}).catch(()=>{});
 function voxStop(){if(voxA){const a=voxA;voxA=null;a.onended=a.onerror=null;a.pause();}}
 /* voix refaites : nouvelle version pour ne pas garder l'ancienne en cache */
 const VOXV={'1h28lte':2,'1ujlqa5':2,'36xcp9':2,'c7j29v':2,'k28jqt':2};
