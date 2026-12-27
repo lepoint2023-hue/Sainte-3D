@@ -21,8 +21,8 @@ self.addEventListener('fetch', e => {
   if (own && /\/livre-dor\//.test(u.pathname)) return;
   e.respondWith((async () => {
     const c = await caches.open(C);
-    if (own && FRESH.test(u.pathname)) {           // index et données : réseau d'abord, cache en secours
-      try { const n = await fetch(r); if (n.ok) c.put(u.pathname, n.clone()); return n; }
+    if (own && FRESH.test(u.pathname)) {           // index et données : réseau d'abord, cache en secours (no-cache : sinon le navigateur ressert l'ancienne page pendant 10 min après une publication)
+      try { const n = await fetch(r.url, { cache: 'no-cache' }); if (n.ok) c.put(u.pathname, n.clone()); return n; }
       catch (err) { return (await c.match(u.pathname)) || (await c.match(r, { ignoreSearch: true })) || Response.error(); }
     }
     /* images, voix, vidéos : cache d'abord. Un fichier demandé avec « ?v= » doit être exactement cette version ;
