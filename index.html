@@ -115,10 +115,10 @@ body.panel-open #joy,body.panel-open #run,body.panel-open #alt,body.panel-open #
 #warDate .tp{display:block;font:500 14px system-ui;margin-top:2px;opacity:.95}#warLeg{position:fixed;left:50%;transform:translateX(-50%);top:222px;z-index:7;background:rgba(20,24,32,.7);color:#fff;padding:5px 12px;border-radius:10px;font:12px system-ui;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;pointer-events:none;max-width:92vw}#warLeg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}#warLeg small{opacity:.75;width:100%;text-align:center}
 #cineBar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:18px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c 40%);color:#fff;display:flex;align-items:flex-end;gap:14px}#cineS{flex:1;font:500 18px/1.4 Georgia,serif;text-shadow:0 1px 4px #000;max-width:900px;margin:0 auto}#cineX{border:0;border-radius:10px;background:#fff3;color:#fff;padding:8px 12px;font:14px system-ui}
 body.cineOn header,body.cineOn #bMe,body.cineOn #bPres,body.cineOn #bAR,body.cineOn #tourBar,body.cineOn #warDate,body.cineOn #warLeg,body.cineOn #compass,body.cineOn #mm,body.cineOn #mmx,body.cineOn #instBar,body.cineOn #info,body.cineOn .lab,body.cineOn #lidM{display:none!important}
-#fmTop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;text-align:center;color:#fff;pointer-events:none}#fmDate{display:inline-block;white-space:nowrap;background:rgba(20,24,32,.8);padding:8px 22px;border-radius:12px;font:600 26px Georgia,serif;box-shadow:0 4px 16px rgba(0,0,0,.35)}#fmTop .lg{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font:13px system-ui;background:rgba(20,24,32,.65);padding:5px 12px;border-radius:10px}#fmTop .lg i{display:inline-block;width:16px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#fmTop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;text-align:center;color:#fff;pointer-events:none}#fmDate{display:inline-block;white-space:nowrap;background:rgba(20,24,32,.8);padding:8px 22px;border-radius:12px;font:600 26px Georgia,serif;box-shadow:0 4px 16px rgba(0,0,0,.35)}#fmTop .lg{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font:13px system-ui;background:rgba(20,24,32,.65);padding:5px 12px;border-radius:10px}body.fmOn .lab{display:none!important}.fmLab{position:fixed;z-index:45;transform:translate(-50%,-100%);background:rgba(255,253,245,.94);color:#1b1f27;font:600 15px Georgia,serif;padding:4px 10px;border-radius:9px;box-shadow:0 3px 12px rgba(0,0,0,.35);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}.fmLab.on{opacity:1}#fmDate.pop{animation:fmPop .7s}@keyframes fmPop{0%{transform:scale(.8);opacity:.2}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}#fmP{border:0;border-radius:10px;background:#fff3;color:#fff;padding:8px 12px;font:14px system-ui;white-space:nowrap}#fmTop .lg i{display:inline-block;width:16px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
 body.fmOn header,body.fmOn #bMe,body.fmOn #bPres,body.fmOn #bAR,body.fmOn #tourBar,body.fmOn #warDate,body.fmOn #warLeg,body.fmOn #mm,body.fmOn #mmx,body.fmOn #instBar,body.fmOn #info,body.fmOn .pin,body.fmOn #lidM,body.fmOn #compass{display:none!important}
 #info .mn{position:absolute;top:8px;right:48px;min-height:34px;width:34px;padding:0}body.touring #info{max-height:36%}#info.mini{max-height:58px!important;overflow:hidden}@media(max-width:700px){body.touring #info{max-height:30%}}
-@media(max-width:700px){#fmDate{font-size:19px;padding:6px 14px}#fmTop .lg{font-size:11px;gap:8px;padding:4px 8px}#fmTop .lg span{white-space:nowrap}#cineS{font-size:15px}}
+@media(max-width:700px){#fmDate{font-size:19px;padding:6px 14px}#fmTop .lg{font-size:11px;gap:8px;padding:4px 8px}#fmTop .lg span{white-space:nowrap}#cineS{font-size:15px}.fmLab{font-size:12px;padding:3px 7px}#fmP,#cineX{padding:7px 9px;font-size:13px}}
 </style>
 <style>#langPick{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(20,28,24,.45)}#langPick.on{display:flex}#langPick .lp{color:#1f2a24;color-scheme:light;background:#fffdf8;border-radius:18px;padding:22px 20px;max-width:340px;width:88%;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;font-family:inherit}#langPick h3{margin:0 0 4px;font-size:17px;color:#1f2a24}#langPick p{margin:0 0 14px;font-size:12.5px;color:#666;line-height:1.5}#langPick .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#langPick button{color:#1f2a24;border:1.5px solid #d8d2c4;background:#fff;border-radius:12px;padding:12px 6px;font-size:15px;cursor:pointer}#langPick button[aria-pressed=true]{border-color:#2f6b4f;background:#eaf4ee;font-weight:600}#langPick button span{display:block;font-size:22px;margin-bottom:2px}</style>
 </head>
@@ -194,7 +194,7 @@ function trAll(){document.documentElement.lang=LANG;document.title=LANG==='fr'?'
     for(const a of TRA){const k='__fr_'+a;if(n[k]!=null)n.setAttribute(a,t(n[k]));else if(n.hasAttribute(a)&&LANG!=='fr')trNode(n);}
     for(const c of n.childNodes)walk(c);};walk(document.body);
   document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));try{VOICE=null;}catch(e){}}
-function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261227b').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
+function loadI18N(){if(I18N)return Promise.resolve();return fetch('i18n.json?v=20261227c').then(r=>r.json()).then(j=>{I18N=j;I18NP=j.p.map(p=>[new RegExp(p[0],'g'),p[1],p[2],p[3]]);});}
 function setLang(l){LANG=l;{const bl=document.getElementById('bHuntL');if(bl)bl.textContent={fr:'Chasses au trésor',en:'Treasure hunts',nl:'Schattenjachten',de:'Schatzsuchen'}[l]||'Chasse';}try{localStorage.setItem('so3d-lang',l);}catch(e){}(l==='fr'?Promise.resolve():loadI18N()).then(trAll).catch(()=>{});}
 document.querySelectorAll('#langSeg [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 /* sélecteur de langue visible + choix au premier passage */
@@ -1629,53 +1629,121 @@ function cineStop(){if(!CINE.on)return;CINE.on=false;CINE.endT=0;voxStop();try{s
 /* ---------- carte animée « La bataille des Ardennes à Sainte-Ode » : zones allemande / américaine qui évoluent, vues de haut ---------- */
 const FM={on:false};
 /* lignes de front : du « côté gauche » de la ligne (en marchant du premier au dernier point) se trouvent les troupes allemandes */
-const FMK=[
- {t:0,d:'18 décembre 1944',L:[[3000,16000],[16000,3000]]},
- {t:7,d:'19 décembre 1944',L:[[1500,9500],[9000,1500]]},
- {t:15,d:'21 décembre 1944',L:[[-5000,9000],[9000,-4000]]},
- {t:23,d:'24 décembre 1944',L:[[-14000,0],[-2000,-12000]]},
- {t:33,d:'1er janvier 1945',L:[[-8000,-2900],[-3500,-2500],[-1000,-1900],[176,-1750],[1004,-1350],[2602,-1950],[3600,-1300],[4300,-900],[7500,-400]]},
- {t:43,d:'5 janvier 1945',L:[[-8000,-1800],[-3500,-1400],[-800,-800],[500,-550],[1700,-750],[3000,-350],[3800,-800],[4700,-1200],[7500,-900]]},
- {t:51,d:'10 janvier 1945',L:[[-8000,1400],[-3500,1100],[-500,900],[1000,700],[2500,800],[3700,1500],[5000,1700],[7500,1500]]},
- {t:60,d:'13 janvier 1945',L:[[-6000,16000],[16000,4000]]}];
-const FMA=[[7,15,'de',[[9500,4500],[2835,4116],[-6000,4800]]],[13,21,'de',[[6000,3500],[2330,2330],[1486,1602]]],[15,23,'de',[[9000,-1500],[3500,-240],[-16,33],[-7000,300]]],
- [33,43,'us',[[4600,-7000],[4320,800]]],[33,43,'us',[[-2500,-7500],[1004,-1300]]],[43,51,'us',[[4000,-7000],[4043,-1495]]],[43,51,'us',[[-3000,-7000],[-1000,-1800]]],
- [51,60,'us',[[-1600,-3200],[-16,33]]],[51,60,'us',[[1500,-2800],[500,300]]],[60,68,'de',[[1500,2500],[5500,9000]]],[60,68,'us',[[-300,1200],[-1790,6560]]]];
-const FMT=[[0,'Décembre 1944. Les Américains tiennent l’Ardenne, qu’ils croient calme. Le 16, l’offensive allemande commence plus à l’est.'],
- [7,'Le 19 décembre, des colonnes allemandes contournent Bastogne par le nord. À Herbaimont, l’hôpital de campagne américain est pris dans la nuit.'],
- [15,'Les blindés allemands filent vers l’ouest, vers la Meuse. Ils traversent les villages de Sainte-Ode.'],
- [23,'À Noël, toute la commune est derrière les lignes allemandes. Bastogne, encerclée, est dégagée par Patton le 26 décembre.'],
- [33,'Fin décembre, les Américains contre-attaquent depuis le sud. Le 1er janvier, la Führer-Begleit-Brigade tient la ligne de Gérimont à Pinsamont.'],
- [43,'Début janvier, la 17th Airborne attaque vers Houmont et Flamierge. Les combats sont terribles, dans la neige et le froid.'],
- [51,'Du 7 au 10 janvier, la 87th Infantry Division et le 761st Tank Battalion prennent Tillet.'],
- [60,'Les 12 et 13 janvier, les Allemands se retirent vers le nord-est. Les Américains rejoignent les Britanniques sur l’Ourthe. Sainte-Ode est libérée.'],
- [68,'Carte schématique : les positions sont approximatives.']];
-function fmLine(t){let i=0;while(i<FMK.length-2&&t>=FMK[i+1].t)i++;const a=FMK[i],b=FMK[i+1],u=Math.max(0,Math.min(1,(t-a.t-1)/Math.max(1,b.t-a.t-2)));const e=u*u*(3-2*u),A=rsmp(a.L,60),B=rsmp(b.L,60);return {P:A.map((p,k)=>[p[0]+(B[k][0]-p[0])*e,p[1]+(B[k][1]-p[1])*e]),d:(u>0.5?b:a).d};}
-function fmDraw(T){const c=FM.c,cw=FM.cv.width,ch=FM.cv.height,{x0,y0,W,H}=FM.b,X=x=>(x-x0)/W*cw,Yp=y=>(y0+H-y)/H*ch;c.clearRect(0,0,cw,ch);
-  const {P,d}=fmLine(T);const n=P.length,dx=P[n-1][0]-P[0][0],dy=P[n-1][1]-P[0][1],l=Math.hypot(dx,dy)||1,nx=-dy/l*40000,ny=dx/l*40000;
-  /* zone américaine = tout ; zone allemande par-dessus */
+/* lieux extérieurs à la carte (coordonnées locales, mètres) */
+const FMPX={'Bastogne':[13292,-1017],'Saint-Hubert':[-11124,1847],'Moircy':[-5030,-2311],'Chenogne':[5902,-2455],'Flamierge':[5587,2665],'Ortheuville':[1030,8669],'Barrière Hinck':[2835,4116]};
+function fmPlace(n){if(FMPX[n])return FMPX[n];const o=L.find(o=>o.nom===n);return o?[o.x,o.y]:null;}
+/* zones allemandes : F = ligne de front, C = points lointains qui ferment la zone */
+const FMN=F=>({F,m:'N',C:[[40000,F[F.length-1][1]],[40000,40000],[-40000,40000],[-40000,F[0][1]]]});
+const FMZ={
+ Z18:{F:[[9300,9500],[9300,-7900]],C:[[40000,-7900],[40000,9500]]},
+ Z19:{F:[[9300,7600],[6000,5300],[3400,4500],[2600,4100],[3300,3700],[6500,3900],[9300,3300]],C:[[40000,3300],[40000,7600]]},
+ Z21n:{F:[[-2500,9600],[-300,8800],[1300,6600],[2400,4900],[3600,3500],[6500,2600],[9300,1700]],C:[[40000,1700],[40000,40000],[-2500,40000]]},
+ Z21:{F:[[-2500,9600],[-800,8000],[600,5600],[1000,2600],[-300,200],[-3000,-1300],[-5500,-2400],[-6500,-7900]],C:[[-6500,-40000],[40000,-40000],[40000,40000],[-2500,40000]]},
+ Z22:{F:[[-10200,9600],[-10200,-7900]],C:[[-10200,-40000],[40000,-40000],[40000,40000],[-10200,40000]]},
+ Z30:FMN([[-10500,-2600],[-7000,-2300],[-5000,-2700],[-3200,-3700],[-500,-4200],[2500,-4800],[4800,-3300],[5900,-2900],[7500,-2600],[9500,-2000]]),
+ Z2J:FMN([[-10500,-2200],[-7000,-1700],[-5000,-1500],[-2500,-1800],[-300,-1500],[600,-700],[1004,-450],[1726,-800],[2602,-1500],[3500,-600],[4300,-700],[5500,-300],[7000,500],[9500,1000]]),
+ Z7J:FMN([[-10500,-1800],[-6000,-1300],[-3000,-900],[-900,-600],[-200,-250],[500,-150],[1300,-400],[1726,-500],[2602,-900],[3300,200],[3700,300],[4500,0],[5600,2500],[7500,2000],[9500,2300]]),
+ Z10J:FMN([[-10500,-1000],[-6000,-200],[-3000,600],[-1349,1500],[-194,1700],[1000,1300],[2145,1300],[3023,700],[4230,1300],[5200,1000],[7500,1500],[9500,2500]]),
+ Z12J:FMN([[-10500,8500],[-4000,7200],[-1500,6200],[0,5600],[1649,5200],[2835,4900],[4500,4700],[6200,4000],[7500,5000],[9500,6000]]),
+ Z13J:FMN([[-10500,9800],[-3000,9800],[2000,9800],[6000,9300],[9500,8800]])};
+/* récit : date, texte, zone, caméra [x,y,distance,élévation], lieux montrés, flèches, unités, explosions */
+const FMU=(k,s,p,n,a,b)=>({k,s,p,n:n||3,a:a||0,b:b==null?0.85:b});
+const FMS=[
+ {d:'Décembre 1944',x:'Décembre 1944. Libérée en septembre, l’Ardenne est devenue un secteur calme. Les Américains y reposent des divisions fatiguées, et dans les villages de la commune, on se prépare à un hiver presque ordinaire.',z:'Z18',c:[0,1000,19000,1.15],v:[]},
+ {d:'16 décembre 1944',x:'Le 16 décembre, à l’aube, Hitler lance sa dernière grande offensive à l’ouest. Son but : franchir la Meuse et reprendre Anvers. Sur sa route, Bastogne et son carrefour de sept routes, à moins de quinze kilomètres d’ici.',z:'Z18',c:[3000,500,21000,1.1],v:['Bastogne'],a:[['de',[[9300,3000],[6800,1200]]]]},
+ {d:'19 décembre 1944',x:'Le 19 décembre, la 101st Airborne arrive à Bastogne. Son hôpital de campagne, la 326th Airborne Medical Company, s’installe dans un champ près de la Barrière Hinck, au bord de la grand-route de Marche, entre Herbaimont et Sprimont.',z:'Z18',c:[2400,4100,5200,0.95],v:['Barrière Hinck','Herbaimont','Sprimont','Bastogne'],u:[FMU('truck','us',[[3600,3700],[2835,4116]],3,0,0.5)]},
+ {d:'Nuit du 19 au 20 décembre',x:'Dans la nuit, des blindés allemands surgissent sur la route. Pendant un quart d’heure, les tentes de l’hôpital sont mitraillées. Les blessés, les médecins et les infirmiers qui survivent sont faits prisonniers.',z:'Z19',c:[3000,4200,5200,0.95],v:['Barrière Hinck'],night:1,u:[FMU('tank','de',[[7200,5400],[4800,4550],[3150,4180]],4,0,0.6),FMU('truck','us',[[2835,4116]],3)],fx:[[2835,4116,220,0.4]]},
+ {d:'21 décembre 1944',x:'Le 21 décembre, la deuxième Panzer-Division atteint le pont sur l’Ourthe à Ortheuville, au nord de la commune. Le même jour, Bastogne est complètement encerclée.',z:'Z21n',c:[1500,6300,11000,1.05],v:['Ortheuville','Herbaimont','Bastogne'],a:[['de',[[3100,4200],[1800,6000],[1030,8300],[-1500,9600]]]],u:[FMU('tank','de',[[3100,4200],[1800,6000],[1030,8300],[-1200,9500]],5)]},
+ {d:'21 décembre 1944',x:'Au sud, l’avant-garde de la Panzer Lehr surgit près de Tillet et de Moircy. Elle s’empare d’une colonne de ravitaillement américaine et encercle huit canons automoteurs américains, repliés près de Tillet.',z:'Z21',c:[-1500,-1000,8000,1.0],v:['Tillet','Moircy'],a:[['de',[[6000,-4500],[2500,-2500],[200,-300],[-3000,-1800],[-5000,-2300]]]],u:[FMU('tank','de',[[6000,-4500],[2500,-2500],[200,-300],[-3000,-1800],[-5000,-2300]],4),FMU('gun','us',[[-600,-700]],3)],fx:[[-600,-700,260,0.5]]},
+ {d:'22 décembre 1944',x:'Le 22 décembre, les artilleurs détruisent leurs pièces et s’échappent à pied. La Panzer Lehr file vers Saint-Hubert, puis vers la Meuse. À Fosset, selon la mémoire du village, des chars allemands se cachent dans les bois de Sol-Chenet.',z:'Z22',c:[-3000,800,13000,1.05],v:['Saint-Hubert','Fosset','Tillet'],a:[['de',[[-2500,-1500],[-6500,-500],[-10000,1500]]]],u:[FMU('tank','de',[[-2500,-1500],[-6500,-500],[-9800,1500]],4),FMU('tank','de',[[2700,2600],[2330,2330]],2,0.3,0.9)],fx:[[-600,-700,200,0.25]]},
+ {d:'25 décembre 1944',x:'À Noël, toute la commune est derrière les lignes allemandes. Les familles se terrent dans les caves, dans le froid et la peur. Le 26 décembre, les chars de Patton ouvrent un couloir jusqu’à Bastogne.',z:'Z22',c:[0,1000,17000,1.15],v:['Bastogne'],a:[['us',[[9000,-7800],[9200,-2500]]]],u:[FMU('inf','de',[[-16,33]],2),FMU('inf','de',[[-194,2189]],2),FMU('inf','de',[[-1170,4734]],2)]},
+ {d:'30 décembre 1944',x:'Le 30 décembre, Patton contre-attaque à l’ouest de Bastogne. La 87th Infantry Division prend Moircy, puis le perd. La 11th Armored Division attaque vers Chenogne. Deux Sherman foncent jusqu’à Renuamont : l’un d’eux, le Barracuda, est touché et s’enlise près du ruisseau de Milliomont.',z:'Z30',c:[500,-2300,14000,1.05],v:['Moircy','Chenogne','Renuamont'],a:[['us',[[-5000,-7800],[-5000,-2700]]],['us',[[5900,-7800],[5900,-2800]]],['us',[[4600,-2900],[4320,800]]]],u:[FMU('tank','us',[[-5000,-7400],[-5000,-3000]],3),FMU('tank','us',[[5900,-7400],[5900,-3200]],3),FMU('tank','us',[[4600,-2900],[4450,200],[4320,800]],1,0.2,0.8)],fx:[[4320,800,120,0.75],[-5000,-2600,300,0.3]]},
+ {d:'1er janvier 1945',x:'Le 1er janvier, la 87th reprend Moircy. En face, la Führer-Begleit-Brigade du colonel Remer tient la ligne de Gérimont à Pinsamont, avec une réserve à Tillet. Le 2 janvier, Gérimont tombe aux mains des Américains.',z:'Z2J',c:[800,-1500,7500,1.0],v:['Moircy','Gérimont','Pinsamont','Tillet'],u:[FMU('inf','us',[[1004,-3300],[1004,-700]],3),FMU('inf','de',[[2602,-1300]],2),FMU('tank','de',[[-16,150]],2)],fx:[[1004,-900,300,0.4]]},
+ {d:'4 janvier 1945',x:'Le 3 janvier, la 17th Airborne, qui n’a encore jamais combattu, relève la 11th Armored. Le lendemain, dans une tempête de neige, le 194th Glider Infantry Regiment reçoit son baptême du feu à Houmont, en direction de Flamierge.',z:'Z2J',c:[4300,-600,7000,0.95],v:['Houmont','Flamierge','Rechrival'],a:[['us',[[4043,-3200],[4043,-1500],[4900,400]]]],u:[FMU('inf','us',[[4043,-3300],[4043,-1500],[4700,0]],3),FMU('inf','us',[[3200,-2600],[3500,-700]],2),FMU('tank','de',[[5600,2300],[4900,700],[5500,2000]],2)],fx:[[4400,-400,500,0.35]]},
+ {d:'5 janvier 1945',x:'Le 5 janvier, au matin, les Allemands contre-attaquent au sud de Tillet. L’attaque est repoussée, l’artillerie américaine pilonne le village, et les chars allemands se replient vers le nord.',z:'Z2J',c:[0,-400,6000,0.95],v:['Tillet','Gérimont'],u:[FMU('tank','de',[[200,1600],[-200,-900],[200,1900]],3,0,0.95),FMU('inf','us',[[-400,-1700]],3)],fx:[[0,50,380,0.5],[-250,-1000,280,0.3]]},
+ {d:'7 janvier 1945',x:'Du 6 au 9 janvier, la 87th attaque Tillet encore et encore, sur un sol gelé, par moins dix degrés. Le 7, le sergent Curtis Shoup se lève seul face à une mitrailleuse : il est tué, et recevra la Medal of Honor. Le même jour, la 17th Airborne prend Rechrival et entre dans Flamierge, avant d’en être chassée.',z:'Z7J',c:[900,0,7000,0.9],v:['Tillet','Rechrival','Flamierge'],u:[FMU('inf','us',[[-400,-1900],[-150,-380]],4),FMU('inf','de',[[0,250]],2),FMU('inf','us',[[3500,-500],[5300,2300]],3)],fx:[[0,120,330,0.6],[5300,2300,280,0.3]]},
+ {d:'10 janvier 1945',x:'Le 10 janvier, une compagnie de la 87th entre enfin dans Tillet. Le village est libéré, mais en ruines. Le lendemain, les Américains entrent dans Saint-Hubert.',z:'Z10J',c:[0,300,4500,0.9],v:['Tillet','Saint-Hubert'],u:[FMU('inf','us',[[-150,-500],[0,150],[100,700]],4)],fx:[[0,100,220,0.15]]},
+ {d:'12 janvier 1945',x:'Le 12 janvier, les Allemands se retirent. En une journée, la 87th libère Tonny, Amberloup, Lavacherie, Orreux, Fosset et Sprimont. La 17th Airborne reprend Flamierge.',z:'Z12J',c:[300,3000,10500,1.0],v:['Tonny','Amberloup','Lavacherie','Orreux','Fosset','Sprimont','Flamierge'],u:[FMU('inf','us',[[-1349,500],[-1349,2000]],2),FMU('inf','us',[[-194,700],[-194,2189]],2),FMU('inf','us',[[-1170,2500],[-1170,4734]],2),FMU('inf','us',[[972,1300],[972,2897]],2),FMU('inf','us',[[2145,800],[2145,2139]],2),FMU('inf','us',[[1303,1800],[1303,3256]],2),FMU('tank','de',[[2000,5300],[4500,7400],[7000,9300]],3)]},
+ {d:'13 janvier 1945',x:'Le 13 janvier, les Américains atteignent l’Ourthe et y rejoignent les soldats britanniques. Toute la commune de Sainte-Ode est libérée. Elle en sort meurtrie : maisons détruites, familles endeuillées, et tant de soldats des deux camps tombés dans la neige.',z:'Z13J',c:[0,2500,16000,1.15],v:['Lavacherie','Ortheuville'],u:[FMU('inf','us',[[-1170,4734],[-600,6400]],3)]},
+ {d:'13 janvier 1945',x:'Carte schématique, établie d’après les rapports militaires américains et la mémoire locale : les positions sont approximatives.',z:'Z13J',c:[0,1500,18000,1.15],v:[]}];
+const FMT=FMS.map(s=>[0,s.x]);
+function fmPoly(Z,e,Zp){/* ligne de front interpolée (même fermeture) */const N=90;if(!Zp||Zp.m!=='N'||Z.m!=='N')return null;const A=rsmp(Zp.F,N),B=rsmp(Z.F,N),F=A.map((p,k)=>[p[0]+(B[k][0]-p[0])*e,p[1]+(B[k][1]-p[1])*e]);return FMN(F);}
+function fmZone(c,X,Yp,Z,al){c.globalAlpha=al;c.beginPath();const P=[...Z.F,...Z.C];c.moveTo(X(P[0][0]),Yp(P[0][1]));for(const p of P)c.lineTo(X(p[0]),Yp(p[1]));c.closePath();c.fillStyle='rgba(95,98,108,.58)';c.fill();
+  c.beginPath();c.moveTo(X(Z.F[0][0]),Yp(Z.F[0][1]));for(const p of Z.F)c.lineTo(X(p[0]),Yp(p[1]));c.lineJoin='round';c.lineWidth=FM.lw*1.7;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();c.lineWidth=FM.lw;c.strokeStyle='#e01b24';c.stroke();c.globalAlpha=1;}
+function fmDraw(){const c=FM.c,cw=FM.cv.width,ch=FM.cv.height,{x0,y0,W,H}=FM.b,X=x=>(x-x0)/W*cw,Yp=y=>(y0+H-y)/H*ch;c.clearRect(0,0,cw,ch);
+  const S=FMS[FM.si],Zp=FM.si>0?FMZ[FMS[FM.si-1].z]:null,Z=FMZ[S.z],u=FM.u,e0=Math.min(1,u/0.75),e=e0*e0*(3-2*e0);
   c.fillStyle='rgba(47,111,219,.26)';c.fillRect(0,0,cw,ch);
-  c.beginPath();c.moveTo(X(P[0][0]),Yp(P[0][1]));for(const p of P)c.lineTo(X(p[0]),Yp(p[1]));c.lineTo(X(P[n-1][0]+nx),Yp(P[n-1][1]+ny));c.lineTo(X(P[0][0]+nx),Yp(P[0][1]+ny));c.closePath();c.fillStyle='rgba(95,98,108,.55)';c.fill();
-  c.beginPath();c.moveTo(X(P[0][0]),Yp(P[0][1]));for(const p of P)c.lineTo(X(p[0]),Yp(p[1]));c.lineJoin='round';c.lineWidth=10;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();c.lineWidth=6;c.strokeStyle='#e01b24';c.stroke();
-  for(const [t0,t1,k,Q] of FMA){if(T<t0||T>t1+1.5)continue;const u=Math.min(1,(T-t0)/((t1-t0)*0.75)),R=rsmp(Q,50),m=Math.max(2,Math.round(u*49)),al=T>t1?Math.max(0,1-(T-t1)/1.5):1;
-    c.globalAlpha=al;c.beginPath();c.moveTo(X(R[0][0]),Yp(R[0][1]));for(let j=1;j<=m;j++)c.lineTo(X(R[j][0]),Yp(R[j][1]));c.lineCap='round';c.lineWidth=16;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();c.lineWidth=11;c.strokeStyle=k==='us'?'#2f6fdb':'#5c5f68';c.stroke();
-    const a=R[m],b=R[m-1],an=Math.atan2(-(a[1]-b[1]),a[0]-b[0]),hx=X(a[0]),hy=Yp(a[1]);c.save();c.translate(hx,hy);c.rotate(an);c.beginPath();c.moveTo(22,0);c.lineTo(-12,-17);c.lineTo(-12,17);c.closePath();c.fillStyle=k==='us'?'#2f6fdb':'#5c5f68';c.lineWidth=3;c.strokeStyle='#fff';c.stroke();c.fill();c.restore();c.globalAlpha=1;}
-  FM.tex.needsUpdate=true;if(FM.dl!==d){FM.dl=d;$('#fmDate').textContent=t(d);}}
-function fmStart(){if(FM.on)return;if(tour)tourStop(false);FM.on=true;FM.t=0;FM.sub=-1;FM.busy=false;FM.endT=0;const g=G();FM.b={x0:g.x0-2000,y0:g.y0-2000,W:g.nx*g.step+4000,H:g.ny*g.step+4000};
-  FM.cv=document.createElement('canvas');FM.cv.width=1024;FM.cv.height=Math.round(1024*FM.b.H/FM.b.W);FM.c=FM.cv.getContext('2d');FM.tex=new THREE.CanvasTexture(FM.cv);
-  const NX=90,NY=Math.round(90*FM.b.H/FM.b.W),geo=new THREE.PlaneGeometry(FM.b.W,FM.b.H,NX,NY),P=geo.attributes.position;for(let i=0;i<P.count;i++){const x=FM.b.x0+FM.b.W/2+P.getX(i),y=FM.b.y0+FM.b.H/2+P.getY(i),inG=x>g.x0&&x<g.x0+g.nx*g.step&&y>g.y0&&y<g.y0+g.ny*g.step;P.setXYZ(i,x,(inG?Y(x,y):zmin)+25,-y);}
-  FM.m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:FM.tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));FM.m.renderOrder=30;FM.m.frustumCulled=false;scene.add(FM.m);
+  const M=fmPoly(Z,e,Zp);if(M)fmZone(c,X,Yp,M,1);else if(Zp&&Zp!==Z){fmZone(c,X,Yp,Zp,1-e);fmZone(c,X,Yp,Z,e);}else fmZone(c,X,Yp,Z,1);
+  for(const [k,Q] of (S.a||[])){const R=rsmp(Q,50),m=Math.max(2,Math.round(Math.min(1,u/0.8)*49));
+    c.beginPath();c.moveTo(X(R[0][0]),Yp(R[0][1]));for(let j=1;j<=m;j++)c.lineTo(X(R[j][0]),Yp(R[j][1]));c.lineCap='round';c.lineWidth=FM.lw*2.6;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();c.lineWidth=FM.lw*1.8;c.strokeStyle=k==='us'?'#2f6fdb':'#5c5f68';c.stroke();
+    const a=R[m],b=R[m-1],an=Math.atan2(-(a[1]-b[1]),a[0]-b[0]),hx=X(a[0]),hy=Yp(a[1]),h=FM.lw*3.6;c.save();c.translate(hx,hy);c.rotate(an);c.beginPath();c.moveTo(h,0);c.lineTo(-h*.55,-h*.8);c.lineTo(-h*.55,h*.8);c.closePath();c.fillStyle=k==='us'?'#2f6fdb':'#5c5f68';c.lineWidth=3;c.strokeStyle='#fff';c.stroke();c.fill();c.restore();}
+  /* lieux dont on parle : un cercle qui pulse */
+  const pu=(FM.t*1.6)%1;for(const p of FM.lab){const q=p.q;c.beginPath();c.arc(X(q[0]),Yp(q[1]),FM.lw*(2+pu*5),0,7);c.lineWidth=FM.lw*0.7;c.strokeStyle=`rgba(255,214,0,${(1-pu)*.95})`;c.stroke();c.beginPath();c.arc(X(q[0]),Yp(q[1]),FM.lw*1.1,0,7);c.fillStyle='#ffd600';c.fill();}
+  FM.tex.needsUpdate=true;}
+/* petites maquettes : chars, fantassins, camions, canons */
+function fmFig(col){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:col}),sk=new THREE.MeshLambertMaterial({color:0xd9b08c});
+  const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,2.2,0.9),m);b.position.y=2.9;g.add(b);const hd=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),sk);hd.position.y=4.4;g.add(hd);
+  const hm=new THREE.Mesh(new THREE.SphereGeometry(0.62,8,5,0,7,0,1.6),m);hm.position.y=4.55;g.add(hm);
+  const rf=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.18,2.4),new THREE.MeshLambertMaterial({color:0x3a2a1a}));rf.position.set(0.75,3.2,-0.3);rf.rotation.x=0.5;g.add(rf);
+  const LG=[];for(const sx of [-0.38,0.38]){const lg=new THREE.Group(),l=new THREE.Mesh(new THREE.BoxGeometry(0.5,1.9,0.55),m);l.position.y=-0.95;lg.add(l);lg.position.set(sx,1.85,0);g.add(lg);LG.push(lg);}g.userData.legs=LG;return g;}
+function fmModel(k,s){const g=new THREE.Group(),us=s==='us';
+  if(k==='tank'){const tk=cineTank(us?0x4b5320:0x6d7075);g.add(tk);const st=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:fmMark(us),transparent:true}));st.rotation.x=-Math.PI/2;st.position.set(0,12.6,1);g.add(st);g.userData.sz=1;}
+  else if(k==='truck'){const m=new THREE.MeshLambertMaterial({color:0x4b5320}),w=new THREE.MeshLambertMaterial({color:0xffffff});const a=new THREE.Mesh(new THREE.BoxGeometry(9,7,13),m);a.position.y=5;g.add(a);const cb=new THREE.Mesh(new THREE.BoxGeometry(9,5,5),m);cb.position.set(0,4,-9);g.add(cb);
+    const cr=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshBasicMaterial({map:fmCross(),transparent:true}));cr.rotation.x=-Math.PI/2;cr.position.y=8.6;g.add(cr);g.userData.sz=1;}
+  else if(k==='gun'){const m=new THREE.MeshLambertMaterial({color:0x4b5320});const a=new THREE.Mesh(new THREE.BoxGeometry(12,6,18),m);a.position.y=4;g.add(a);const br=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,16,6),m);br.rotation.x=Math.PI/2.6;br.position.set(0,9,-9);g.add(br);g.userData.sz=1;}
+  else{const F=[];for(let i=0;i<5;i++){const f=fmFig(us?0x55603a:0x7d8084);f.position.set((i-2)*5.5,0,Math.abs(i-2)*4.5);f.userData.ph=i*1.3;g.add(f);F.push(f);}g.userData.figs=F;g.userData.sz=3.2;}
+  g.traverse(o=>{if(o.isMesh){o.renderOrder=31;o.material.transparent=true;}});
+  const bd=new THREE.Sprite(new THREE.SpriteMaterial({map:fmBadge(us),depthTest:false,depthWrite:false,fog:false}));bd.renderOrder=33;const h=k==='inf'?9:k==='tank'?22:16;bd.position.y=h;bd.scale.setScalar(k==='inf'?5:11);g.add(bd);return g;}
+const FMB={};function fmBadge(us){const k=us?'us':'de';if(FMB[k])return FMB[k];const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.beginPath();x.arc(32,32,29,0,7);x.fillStyle=us?'#2f6fdb':'#4d5058';x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();x.drawImage(fmMark(us).image,14,14,36,36);return FMB[k]=new THREE.CanvasTexture(cv);}
+function fmMark(us){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.translate(32,32);
+  if(us){x.fillStyle='#fff';x.beginPath();for(let i=0;i<10;i++){const r=i%2?11:28,a=-Math.PI/2+i*Math.PI/5;x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();x.fill();}
+  else{x.fillStyle='#fff';x.fillRect(-28,-8,56,16);x.fillRect(-8,-28,16,56);x.fillStyle='#111';x.fillRect(-24,-4,48,8);x.fillRect(-4,-24,8,48);}return new THREE.CanvasTexture(cv);}
+function fmCross(){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(4,4,56,56);x.fillStyle='#d01020';x.fillRect(26,10,12,44);x.fillRect(10,26,44,12);return new THREE.CanvasTexture(cv);}
+function fmSegStart(i){FM.si=i;FM.sT=FM.t;FM.u=0;FM.vd=false;FM.vdT=0;const S=FMS[i],x=t(S.x);FM.D=Math.max(7,x.length*0.068);
+  $('#cineS').textContent=x;if(FM.dl!==S.d){FM.dl=S.d;const d=$('#fmDate');d.textContent=t(S.d);d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');}
+  /* unités de la scène précédente : on les retire */
+  for(const o of FM.units)FM.g.remove(o.g);FM.units=[];
+  for(const sp of (S.u||[])){const P=sp.p.length>1?rsmp(sp.p,40):[sp.p[0],sp.p[0]];for(let j=0;j<sp.n;j++){const g=fmModel(sp.k,sp.s);FM.g.add(g);FM.units.push({g,sp,P,j});}}
+  FM.fx=(S.fx||[]).map(f=>({x:f[0],y:f[1],r:f[2],rate:f[3],acc:0}));
+  for(const l of FM.lab)l.el.remove();FM.lab=[];const g=G(),bx0=g.x0+250,bx1=g.x0+g.nx*g.step-250,by0=g.y0+250,by1=g.y0+g.ny*g.step-250;
+  for(const n of S.v){const p=fmPlace(n);if(!p)continue;let q=[Math.max(bx0,Math.min(bx1,p[0])),Math.max(by0,Math.min(by1,p[1]))],out=q[0]!==p[0]||q[1]!==p[1];
+    const el=document.createElement('div');el.className='fmLab';const ar=out?(Math.abs(p[0]-q[0])>Math.abs(p[1]-q[1])?(p[0]>q[0]?' →':'← '):(p[1]>q[1]?' ↑':' ↓')):'';el.textContent=ar==='← '?ar+t(n):t(n)+ar;if(out){const km=Math.round(Math.hypot(p[0]-q[0],p[1]-q[1])/1000);if(km>=2)el.title=km+' km';}
+    document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));FM.lab.push({el,q});}
+  FM.tk=(FM.tk||0)+1;const tk=FM.tk,done=()=>{if(FM.tk===tk&&!FM.vd){FM.vd=true;FM.vdT=FM.t;}};if(!voxPlay(x,done))ttsSay(x,done);}
+function fmPause(p){FM.paused=p;const b=$('#fmP');if(b)b.textContent=p?'▶ '+t('Reprendre'):'⏸ '+t('Pause');try{if(voxA){p?voxA.pause():voxA.play();}else if(p)speechSynthesis.pause();else speechSynthesis.resume();}catch(e){}}
+function fmStart(){if(FM.on)return;if(tour)tourStop(false);FM.on=true;FM.t=0;FM.paused=false;FM.units=[];FM.lab=[];FM.fx=[];FM.puffs=[];FM.dl=null;const g=G();FM.b={x0:g.x0-2000,y0:g.y0-2000,W:g.nx*g.step+4000,H:g.ny*g.step+4000};
+  const R=HDMOB?1024:2048;FM.cv=document.createElement('canvas');FM.cv.width=R;FM.cv.height=Math.round(R*FM.b.H/FM.b.W);FM.c=FM.cv.getContext('2d');FM.tex=new THREE.CanvasTexture(FM.cv);FM.tex.anisotropy=renderer.capabilities.getMaxAnisotropy();FM.lw=R/230;
+  const NX=120,NY=Math.round(120*FM.b.H/FM.b.W),geo=new THREE.PlaneGeometry(FM.b.W,FM.b.H,NX,NY),P=geo.attributes.position;for(let i=0;i<P.count;i++){const x=FM.b.x0+FM.b.W/2+P.getX(i),y=FM.b.y0+FM.b.H/2+P.getY(i),inG=x>g.x0&&x<g.x0+g.nx*g.step&&y>g.y0&&y<g.y0+g.ny*g.step;P.setXYZ(i,x,(inG?Y(x,y):zmin)+25,-y);}
+  FM.m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:FM.tex,transparent:true,opacity:0.92,depthTest:false,depthWrite:false,fog:false}));FM.m.renderOrder=30;FM.m.frustumCulled=false;scene.add(FM.m);
+  FM.g=new THREE.Group();FM.g.renderOrder=31;scene.add(FM.g);FM.T={smoke:cineSprite('rgba(70,70,70,.85)','rgba(70,70,70,0)'),fire:cineSprite('rgba(255,230,150,1)','rgba(255,120,20,0)')};
   FM.ctl=controls.enabled;controls.enabled=false;FM.wasSnow=SNOW;snowSet(true);document.body.classList.add('fmOn');FM.sv=svcG?svcG.visible:true;if(svcG)svcG.visible=false;FM.md=controls.maxDistance;controls.maxDistance=60000;FM.fog=[scene.fog.near,scene.fog.far];scene.fog.near=30000;scene.fog.far=90000;FM.far=camera.far;camera.far=90000;camera.updateProjectionMatrix();$('#info').style.display='none';voxStop();try{speechSynthesis.cancel();}catch(e){}
-  const el=document.createElement('div');el.id='cineBar';el.innerHTML='<div id="cineS"></div><button id="cineX">✕ '+esc(t('Quitter'))+'</button>';document.body.appendChild(el);$('#cineX').onclick=fmStop;
-  const top=document.createElement('div');top.id='fmTop';top.innerHTML=`<div id="fmDate"></div><div class="lg"><span><i style="background:rgba(95,98,108,.9)"></i>${esc(t('Zone allemande'))}</span><span><i style="background:rgba(47,111,219,.6)"></i>${esc(t('Zone américaine'))}</span><span><i style="background:#c1121f;height:4px"></i>${esc(t('Ligne de front'))}</span></div>`;document.body.appendChild(top);}
-function fmStep(dt){if(!FM.on)return;FM.t+=dt;const tt=FM.t;
-  const nx=FM.sub+1;if(nx<FMT.length&&!FM.busy&&tt>=FMT[nx][0]){FM.sub=nx;const x=t(FMT[nx][1]);$('#cineS').textContent=x;FM.busy=true;const tk=FM.tk=(FM.tk||0)+1;const done=()=>{if(FM.tk===tk)FM.busy=false;};if(!voxPlay(x,done))ttsSay(x,done);setTimeout(done,x.length*95+4000);}
-  /* la carte n'avance pas plus vite que la voix */
-  if(FM.busy&&nx<FMT.length&&tt>FMT[nx][0]-0.05)FM.t=FMT[nx][0]-0.05;
-  fmDraw(Math.min(FM.t,68));
-  const ang=-0.2+FM.t*0.004,dist=17000*Math.min(1.9,Math.max(1,innerHeight/innerWidth*1.05)),el=innerHeight>innerWidth?1.3:1.1,cx=-400,cy=700,z=Y(cx,cy);controls.target.set(cx,z,-cy);camera.position.set(cx+Math.sin(ang)*dist*Math.cos(el),z+dist*Math.sin(el),-cy+Math.cos(ang)*dist*Math.cos(el));camera.lookAt(controls.target);
-  if(FM.sub>=FMT.length-1&&!FM.busy){FM.endT=FM.endT||tt;if(tt>FM.endT+3)fmStop();}}
-function fmStop(){if(!FM.on)return;FM.on=false;voxStop();try{speechSynthesis.cancel();}catch(e){}scene.remove(FM.m);FM.m.geometry.dispose();FM.tex.dispose();controls.enabled=FM.ctl;if(!FM.wasSnow&&!WINTER)snowSet(false);
+  const el=document.createElement('div');el.id='cineBar';el.innerHTML='<div id="cineS"></div><button id="fmP">⏸ '+esc(t('Pause'))+'</button><button id="cineX">✕ '+esc(t('Quitter'))+'</button>';document.body.appendChild(el);$('#cineX').onclick=fmStop;$('#fmP').onclick=()=>fmPause(!FM.paused);
+  const top=document.createElement('div');top.id='fmTop';top.innerHTML=`<div id="fmDate"></div><div class="lg"><span><i style="background:rgba(95,98,108,.9)"></i>${esc(t('Zone allemande'))}</span><span><i style="background:rgba(47,111,219,.6)"></i>${esc(t('Zone américaine'))}</span><span><i style="background:#e01b24;height:4px"></i>${esc(t('Ligne de front'))}</span></div>`;document.body.appendChild(top);
+  const c0=FMS[0].c;FM.cam=[c0[0],c0[1],c0[2]*1.4,c0[3]];fmSegStart(0);}
+function fmStep(dt){if(!FM.on)return;if(FM.paused){fmLabs();return;}FM.t+=dt;const S=FMS[FM.si];FM.u=Math.min(1,(FM.t-FM.sT)/FM.D);
+  /* voix absente ou muette : on continue quand même */
+  if(!FM.vd&&FM.t-FM.sT>FM.D+8){FM.vd=true;FM.vdT=FM.t;}
+  /* pause orale de 3 secondes pour regarder la carte */
+  if(FM.vd&&FM.u>=0.85&&FM.t-FM.vdT>=3){if(FM.si<FMS.length-1)fmSegStart(FM.si+1);else{fmStop();return;}}
+  fmDraw();
+  /* caméra : glisse vers le lieu dont on parle */
+  const pr=Math.min(1.9,Math.max(1,innerHeight/innerWidth*1.05)),c=S.c,k=1-Math.exp(-dt*0.9);FM.cam=FM.cam.map((v,i)=>v+((i===2?c[2]*pr:i===3&&innerHeight>innerWidth?Math.min(1.35,c[3]+0.2):c[i])-v)*k);
+  const [cx,cy,dist,el]=FM.cam,ang=-0.25+FM.t*0.006,z=Y(cx,cy);controls.target.set(cx,z,-cy);camera.position.set(cx+Math.sin(ang)*dist*Math.cos(el),z+dist*Math.sin(el),-cy+Math.cos(ang)*dist*Math.cos(el));camera.lookAt(controls.target);
+  /* unités : avancent le long de leur chemin */
+  const sc=Math.max(2,Math.min(14,dist/700));
+  for(const o of FM.units){const sp=o.sp,p=Math.max(0,Math.min(1,(FM.u-sp.a)/Math.max(0.05,sp.b-sp.a))),P=o.P,f=p*(P.length-1),i=Math.min(P.length-2,Math.floor(f)),w=f-i,A=P[i],B=P[i+1];
+    let x=A[0]+(B[0]-A[0])*w,y=A[1]+(B[1]-A[1])*w;const dx=B[0]-A[0],dy=B[1]-A[1],hd=(Math.abs(dx)+Math.abs(dy)>1)?Math.atan2(dx,dy):(o.hd||0);o.hd=hd;
+    const s=sc*o.g.userData.sz,n=sp.n,off=(o.j-(n-1)/2)*(sp.k==='inf'?32:26)*s,bk=Math.abs(o.j-(n-1)/2)*14*s;x+=Math.cos(hd)*off-Math.sin(hd)*bk;y+=-Math.sin(hd)*off-Math.cos(hd)*bk;
+    o.g.position.set(x,Y(x,y)+30,-y);o.g.rotation.y=Math.PI+hd;o.g.scale.setScalar(s);
+    const mv=p>0&&p<1&&sp.p.length>1;if(o.g.userData.figs)for(const fg of o.g.userData.figs){const ph=FM.t*7+fg.userData.ph,a=mv?Math.sin(ph)*0.6:0;fg.userData.legs[0].rotation.x=a;fg.userData.legs[1].rotation.x=-a;fg.position.y=mv?Math.abs(Math.sin(ph))*0.4:0;}
+    else if(mv)o.g.position.y+=Math.sin(FM.t*9+o.j)*0.4*s;}
+  /* explosions sur le front */
+  for(const f of FM.fx){if(FM.u<0.1||FM.u>0.97)continue;f.acc+=dt*f.rate*6;while(f.acc>=1){f.acc--;const a=Math.random()*7,r=Math.sqrt(Math.random())*f.r,x=f.x+Math.cos(a)*r,y=f.y+Math.sin(a)*r;
+    for(const [tx,life,sz] of [['fire',0.5,1],['smoke',2.6,1.6]]){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:FM.T[tx],transparent:true,depthWrite:false,depthTest:false,fog:false}));sp.renderOrder=32;sp.position.set(x,Y(x,y)+40,-y);FM.g.add(sp);FM.puffs.push({sp,t:0,life,sz:sz*sc*22});}}}
+  for(let i=FM.puffs.length-1;i>=0;i--){const q=FM.puffs[i];q.t+=dt;const u=q.t/q.life;if(u>=1){FM.g.remove(q.sp);q.sp.material.dispose();FM.puffs.splice(i,1);continue;}q.sp.scale.setScalar(q.sz*(0.4+u));q.sp.material.opacity=1-u;q.sp.position.y+=dt*q.sz*0.3;}
+  fmLabs();}
+function fmLabs(){const v=new THREE.Vector3();for(const l of FM.lab){v.set(l.q[0],Y(l.q[0],l.q[1])+40,-l.q[1]).project(camera);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((v.x+1)/2*innerWidth)+'px';l.el.style.top=((1-v.y)/2*innerHeight-14)+'px';}}}
+function fmStop(){if(!FM.on)return;FM.on=false;FM.tk=(FM.tk||0)+1;voxStop();try{speechSynthesis.cancel();}catch(e){}scene.remove(FM.m);FM.m.geometry.dispose();FM.tex.dispose();scene.remove(FM.g);for(const l of FM.lab)l.el.remove();FM.lab=[];FM.units=[];FM.puffs=[];controls.enabled=FM.ctl;if(!FM.wasSnow&&!WINTER)snowSet(false);
   for(const id of ['cineBar','fmTop']){const b=$('#'+id);if(b)b.remove();}document.body.classList.remove('fmOn');if(svcG)svcG.visible=FM.sv;controls.maxDistance=FM.md;scene.fog.near=FM.fog[0];scene.fog.far=FM.fog[1];camera.far=FM.far;camera.updateProjectionMatrix();camera.position.sub(controls.target).setLength(Math.min(FM.md*0.8,camera.position.distanceTo(controls.target))).add(controls.target);controls.update();}
 /* ---------- décors des haltes du circuit de guerre : ce dont parle la fiche est visible sur la carte ---------- */
 const WPROP={g:null,id:null};
