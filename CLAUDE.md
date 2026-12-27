@@ -63,8 +63,10 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - `FMPX` : lieux hors de la liste des villages (Bastogne, Saint-Hubert, Barrière Hinck…).
 - Unités : chars, fantassins, camions et canons, avec une pastille (bleue étoile = américains,
   grise croix = allemands). Couleurs : Allemands gris, Américains bleu, front rouge.
-- Chaque étape attend la fin de la voix, puis fait une pause de 3 s ; bouton Pause.
-- `vid: 'nom'` affiche `clips/nom.mp4` dans un cadre « Reconstitution » si le fichier existe.
+- Chaque étape : voix, puis vidéo en grand écran s'il y en a une (`filmShow`), puis étape suivante sans attente
+  (`fmGo`). Boutons précédent, pause, suivant ; clavier : flèches, espace, Échap.
+- `vid: 'nom'` passe `clips/nom.mp4` en grand écran après la voix. Titres, galerie (« Découverte ») et vignettes
+  `clips/nom.webp` : liste `FILMS`.
   Clips faits : offensive, hinck, pilonnage, menil, barracuda, houmont, tillet, panthers, reconstruction (orban manque)
   (créés par Nicolas avec ComfyUI + LTX-2.5 ; prompts dans
   `Voix_carte3D\reconstitutions\LISEZMOI_reconstitutions.txt`). Les recompresser en H.264
@@ -92,7 +94,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   soldats et uniformes conformes aux textes. Infirmiers sans armes ; équipages du 761st Tank Battalion noirs.
 - Chars : l'IA ne dessine pas un Sherman exact. Les vues de face, chenilles dans la neige, sont les plus fidèles.
 - Montages (fondu de 0,5 s) : hinck = attaque + reddition ; tillet = village + sergent Shoup ;
-  panthers = tir + vue de face. Changer le `?v=` des clips dans `fmVid` et `fmOffer` quand ils changent.
+  panthers = tir + vue de face. Changer le `?v=` des clips dans `filmUrl`, `filmGal` et `fmOffer` quand ils changent.
 
 ## Cadrage de la carte animée
 - `fmFit()` place la caméra pour que tous les lieux de l'étape tiennent dans la zone libre (`fmRect()`), sur
