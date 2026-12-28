@@ -151,3 +151,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   n'est libérée que le 12 janvier 1945).
 - L'artefact Claude de la carte est plein (512 fichiers) : les nouvelles voix et les clips ne sont
   que sur le site GitHub.
+
+## Deux premières étapes de la carte animée
+- `scn:'commune'` (limite, Ourthe, villages qui apparaissent) et `scn:'repos'` (bivouac américain puis village au crépuscule) : `fmScnStart` / `fmScn` / `FMB2`. Zones et ligne de front y sont masquées (rien n'a commencé). Caméra fixe par `cam`, seconde vue par `alt`.
+- Le bivouac est une évocation (étiquette « Scène évoquée ») : aucun campement précis n'est attesté à cet endroit.
