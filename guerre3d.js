@@ -86,7 +86,7 @@ function monde(){const g=A.D.grid,x0=g.x0,y0=g.y0,W=(g.nx-1)*g.step,H=(g.ny-1)*g
 /* maisons de pierre : moellons, enduits usés, portes et fenêtres, toits enneigés ; uRu = village détruit */
 function maisonMat(){U.uRu={value:0};const m=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:3});m.onBeforeCompile=h=>{Object.assign(h.uniforms,{uRu:U.uRu});h.vertexShader='attribute vec4 aM;varying vec4 vM;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvM=aM;');
   h.fragmentShader='uniform float uRu;varying vec4 vM;\n'+GLSLB+h.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-{float ds=length(vViewPosition),de=smoothstep(330.,70.,ds),sd=fract(vM.z),eg=step(3.9,mod(vM.z,10.)),dg=step(hh(vec2(sd*91.,3.)),.62+.2*uRu)*uRu;vec2 q=vM.xy;vec3 c=diffuseColor.rgb;
+{float ds=length(vViewPosition),de=smoothstep(330.,70.,ds),sd=floor(fract(vM.z)*509.+.5)/509.,eg=step(3.9,mod(vM.z,10.)),dg=step(hh(vec2(sd*91.,3.)),.62+.2*uRu)*uRu;vec2 q=vM.xy;vec3 c=diffuseColor.rgb;
 if(vM.z<9.){float ro=floor(q.y*3.1);vec2 b=vec2(q.x*2.+ro*.5+hh(vec2(ro,sd))*.4,q.y*3.1),f=fract(b);float hb=hh(floor(b)+floor(sd*70.)),mo=smoothstep(.0,.10,min(f.x,1.-f.x))*smoothstep(0.,.15,min(f.y,1.-f.y)),n=fb(q*.7+sd*37.);
  vec3 pi=c*(.6+.65*hb)*mix(.62,1.,mo),en=vec3(.50,.48,.44)*(.65+.6*n);c=mix(c,mix(pi,en,step(.6,sd)*(1.-eg)*smoothstep(.30,.42,n)),de);c*=.72+.28*smoothstep(-.2,1.4,q.y+n);
  /* ouvertures */float cw=eg>.5?3.4:2.7,k=floor(q.x/cw+.5),x=q.x-k*cw,et=eg>.5?0.:step(2.7,q.y),y=q.y-(eg>.5?2.4:(et>.5?3.15:.95)),r1=hh(vec2(k,et+7.)+floor(sd*53.)),hf=eg>.5?3.2:(et>.5?.95:1.2),ok=step(abs(k*cw)+.75,vM.w)*step(.34,r1)*step(q.y,eg>.5?6.5:4.4);
