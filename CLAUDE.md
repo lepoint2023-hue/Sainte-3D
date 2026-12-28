@@ -35,7 +35,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - Dans la carte : `voxPlay(texte, fin)` calcule `VOXH(frSpeak(texte))` (FR) ou `VOXH(texte)`
   (autres langues) et joue le mp3 s'il existe ; sinon `ttsSay` (voix du téléphone).
   `VOXH` = hash FNV-1a 32 bits du texte, en base 36.
-- Kit de génération sur le PC : `C:\Users\dermi\Desktop\Voix_carte3D`
+- Kit de génération sur le PC : `%USERPROFILE%\Desktop\Voix_carte3D`
   - `textes_sainte-ode.json` (FR) et `textes_sainte-ode_en|nl|de.json` :
     entrées `{id, kind, ref, texte}`. `id` = hash du texte **tel que la carte le calcule** ;
     `texte` = version à prononcer (nombres en lettres ; en anglais/allemand, dates en ordinaux).
@@ -133,8 +133,8 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 
 ## Générer des vidéos avec Tectonic (ComfyUI Desktop sur le PC)
 - Modèles : `Z-Image Turbo` (image, 8 étapes, cfg 1) et `LTX-2.5` (image vers vidéo, sous-graphe
-  « Image to Video (LTX-2.5) »). Dossier partagé : `C:\Users\dermi\AppData\Local\Comfy-Desktop\ComfyUI-Shared`
-  (`input`, `output`, `models`). Workflows enregistrés : `C:\Users\dermi\Desktop\ComfyUI\ComfyUI\user\default\workflows`.
+  « Image to Video (LTX-2.5) »). Dossier partagé : `%USERPROFILE%\AppData\Local\Comfy-Desktop\ComfyUI-Shared`
+  (`input`, `output`, `models`). Workflows enregistrés : `%USERPROFILE%\Desktop\ComfyUI\ComfyUI\user\default\workflows`.
 - Le serveur écoute sur 127.0.0.1:8188 mais refuse les requêtes qui ne viennent pas de l'application :
   écrire un fichier workflow .json dans le dossier des workflows, l'ouvrir dans Comfy Desktop
   (panneau « Flux de travail », bouton Rafraîchir) puis cliquer « Exécuter ».
@@ -155,3 +155,10 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 ## Deux premières étapes de la carte animée
 - `scn:'commune'` (limite, Ourthe, villages qui apparaissent) et `scn:'repos'` (bivouac américain puis village au crépuscule) : `fmScnStart` / `fmScn` / `FMB2`. Zones et ligne de front y sont masquées (rien n'a commencé). Caméra fixe par `cam`, seconde vue par `alt`.
 - Le bivouac est une évocation (étiquette « Scène évoquée ») : aucun campement précis n'est attesté à cet endroit.
+
+## Notes du 28 décembre 2026
+- Cartes anciennes et LiDAR (`oldBox`) : toujours demander les images au serveur du SPW en EPSG:3857 avec la hauteur recalculée. En 4326, il agrandit l'emprise et l'image arrive écrasée (cartes décalées).
+- `demeures.js` : monuments détaillés, dont `ode` (Maison d'Ode) et `cabane` (cabane, sauna, ruisseau, étangs du plan PICC). Fins de ligne Windows à garder. Changer `DEMV` à chaque modification. Feuillages : table `FEU` (bouleau, aulne, hêtre, chêne, saule, buis). La place du sauna, du ruisseau et des arbres est approchée (cachés sous les arbres sur la photo aérienne).
+- Étang de Tillet et sa cinématique du banc : seulement sur le plan 3D (`lacOK()`), jamais sur la photo, le LiDAR ou les cartes anciennes.
+- Quand le relief change (vue du ciel ou à pied), les monuments détaillés sont refaits : sinon un clocher reste en l'air.
+- Explosions des films : jamais de gerbe en étoile. `gx.py` crée de vrais panaches irréguliers, `gx5.py` les incruste derrière les soldats, `gx6.py` anime. Un camion ou un char touché reste au sol, à sa place ; l'obus arrive dessus.

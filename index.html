@@ -220,7 +220,7 @@ const BK=40,BUCK=new Map();const bkey=(i,j)=>i+','+j;
 let CAN=null;
 const CARRIER=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,im.width,im.height).data;const n=d[0]|(d[1]<<8)|(d[2]<<16);const out=new Uint8Array(n);let k=0;for(let i=0;k<n+3&&i<d.length;i++){if((i&3)===3)continue;if(k>=3)out[k-3]=d[i];k++;}return out.buffer;}).catch(()=>null)
 const FORP=Promise.all([CARRIER('forest.png?v=20261218a'),CARRIER('ligneux.png?v=20261218a')]).then(([f,l])=>{LIGBIN=l;return f;});
-Promise.all([FORP,fetch('tillet.json?v=20261226b').then(r=>r.json()),fetch('lieux.json?v=20261226b').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
+Promise.all([FORP,fetch('tillet.json?v=20261228a').then(r=>r.json()),fetch('lieux.json?v=20261228a').then(r=>r.json()),fetch('services.json?v=20261215b').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('canopy.png?v=20261218a').then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null)])
  .then(([fb,d,l,s,c])=>{FORBIN=fb;D=d;L=l;SVC=s;CAN=c;init();})
  .catch(e=>{$('#loadT').textContent='Impossible de charger les données ('+e.message+').';});
 
@@ -519,7 +519,8 @@ const OLD_B=['Église Saint-Martin','Église Saint-Lambert','Château-ferme de L
 function fer3d(){const on=typeof useFer!=='undefined'&&useFer&&!LIDM;
   if(bGroup){const isOld=B=>{const n=(B.t&&B.t.name)||'';return OLD_B.some(k=>n.startsWith(k))||B.special==='bonnedame'||B.special==='castle:laval';};
     for(const g of bGroup.children){if(g.userData&&g.userData.bat){g.visible=!on;continue;}const B=g.userData;if(!B||!B.p)continue;g.visible=on?isOld(B):!g._bat;}}
-  for(const o of [typeof monGroup!=='undefined'?monGroup:null,typeof cemGrp!=='undefined'?cemGrp:null,picnicM,park,lakeG,typeof svcG!=='undefined'?svcG:null,roadGroup])if(o)o.visible=!on;}
+  for(const o of [typeof monGroup!=='undefined'?monGroup:null,typeof cemGrp!=='undefined'?cemGrp:null,picnicM,park,typeof svcG!=='undefined'?svcG:null,roadGroup])if(o)o.visible=!on;
+  if(typeof lakeG!=='undefined'&&lakeG)lakeG.visible=lacOK()&&ATT_V.lake;}
 function buildBuildings(){BIDX=null;HN=null;
   clearGroup(bGroup);pick=[];sel=null;
   for(const B of BL){
@@ -581,11 +582,11 @@ function batchBuildings(){BAT={meshes:[]};bGroup.updateMatrixWorld(true);const T
 /* bâtiments remarquables très détaillés (demeures.js + dem/) : chargés à l'approche, cachés de loin.
    DEMI : id, centre x/y, points situés dans les bâtiments simplifiés à remplacer */
 const DEMI=[{id:'laval',x:2997,y:236,r:34,c:[[2991,231],[3003,228],[2989,244],[3004,258]]},
- {id:'commune',x:-391,y:2920,r:13,c:[[-390.4,2919],[-400,2922.8]]},{id:'tillet',x:42.5,y:138.5,r:9,c:[[42.5,138.5]]},{id:'staubin',x:-1318,y:4807,r:17,c:[[-1314.3,4808.8]]},{id:'stmartin',x:-334.8,y:2127.3,r:17,c:[[-334.8,2127.3]]},{id:'celly',x:-1345,y:6321,r:27,z:[-1348,6352,27],c:[[-1345.1,6323.5]]}],DEMV='1';
+ {id:'commune',x:-391,y:2920,r:13,c:[[-390.4,2919],[-400,2922.8]]},{id:'tillet',x:42.5,y:138.5,r:9,c:[[42.5,138.5]]},{id:'staubin',x:-1318,y:4807,r:17,c:[[-1314.3,4808.8]]},{id:'stmartin',x:-334.8,y:2127.3,r:17,c:[[-334.8,2127.3]]},{id:'celly',x:-1345,y:6321,r:27,z:[-1348,6352,27],c:[[-1345.1,6323.5]]},{id:'ode',x:-409,y:1959,r:14,c:[[-409,1961.2]]},{id:'cabane',x:-330,y:1957,r:20,z:[-333,1980,15],c:[]}],DEMV='2';
 let demT=0,demS=0;
 function demStep(dt){if((demT+=dt)<0.4||!bGroup)return;demT=0;const cp=camera.position,fer=typeof useFer!=='undefined'&&useFer;
   for(const q of DEMI){const d=Math.hypot(cp.x-q.x,cp.y-Y(q.x,q.y),cp.z+q.y),want=!fer&&d<(q.on?1000:750);
-    if(want&&!q.g){if(!demS){demS=1;const e=document.createElement('script');e.src='demeures.js?v='+DEMV;e.onload=()=>{DEM.init(THREE,{z:r=>Y(r.x,r.y),v:DEMV});demS=2;};e.onerror=()=>{demS=3;};document.head.append(e);}
+    if(want&&!q.g){if(!demS){demS=1;const e=document.createElement('script');e.src='demeures.js?v='+DEMV;e.onload=()=>{DEM.init(THREE,{z:r=>Y(r.x,r.y),v:DEMV,cime,t:TPH.U.ti});demS=2;};e.onerror=()=>{demS=3;};document.head.append(e);}
       if(demS!==2)continue;try{q.g=DEM.build(q.id,q);}catch(e){console.warn('demeure',q.id,e);q.g=new THREE.Group();q.ko=1;}scene.add(q.g);
       q.old=q.ko?[]:bGroup.children.filter(g=>g.userData&&g.userData.p&&q.c.some(c=>Math.hypot(g.userData.cx-c[0],g.userData.cy-c[1])<3));}
     if(!q.g||q.on===want)continue;q.on=want;q.g.visible=want;for(const g of q.old){if(want){bSolo(g,true);g._dem=1;g.visible=false;}else{g._dem=0;bSolo(g,false);}}placeTrees(true);renderer.shadowMap.needsUpdate=true;}}
@@ -809,22 +810,6 @@ function buildMonuments(){if(monGroup){scene.remove(monGroup);monGroup.traverse(
       const AUT=[0x4f7d2c,0x5c8a32,0x456f27,0x6a9638,0x547f2e,0x4a7a34,0x60903a],m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s3=new THREE.Vector3(),p3=new THREE.Vector3(),cc=new THREE.Color();
       pos.forEach(([x,y],k)=>{const hh=22+((k*37)%7);const rr=hh*0.3;p3.set(x,G0(x,y)-0.3,-y);q.setFromAxisAngle(new THREE.Vector3(0,1,0),k*1.7);s3.set(rr,hh,rr);m4.compose(p3,q,s3);im.setMatrixAt(k,m4);cc.setHex(AUT[(k*5+(k>>3))%AUT.length]);im.setColorAt(k,cc);});
       monGroup.add(im);window.HETRES=pos.length;}}
-  /* la Cabane d'Ode : cabane perchée au-dessus du ruisseau, jacuzzi et hammam */{const cx=-327,cy=1962,z0=G0(cx,cy),H=3.2;const g=new THREE.Group();g.position.set(cx,z0,-cy);g.rotation.y=Math.PI/2+0.1;
-    const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');for(let i=0;i<16;i++){c.fillStyle=`hsl(28,${48+(i*7)%14}%,${46+(i*13)%12}%)`;c.fillRect(i*8,0,8,128);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(i*8,0,1,128);}
-    const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,1);const lar=new THREE.MeshLambertMaterial({map:tx}),deckM=new THREE.MeshLambertMaterial({color:0xb07a45}),post=new THREE.MeshLambertMaterial({color:0x8a5a33}),roofM=new THREE.MeshLambertMaterial({color:0x2e3136}),glass=new THREE.MeshPhongMaterial({color:0x2a3a44,specular:0x88aacc,shininess:80});
-    const box=(w,h,d,m,x,y,zz,par)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,zz);o.castShadow=o.receiveShadow=true;(par||g).add(o);return o;};
-    for(const x of [-6,-2,2,6])for(const zz of [-4.5,0,4.5]){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,H+2,6),post);p.position.set(x,H/2-1,zz);p.castShadow=true;g.add(p);}
-    for(const s of [-1,1]){const br=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,4.8),post);br.position.set(s*6,H*0.55,-2.25);br.rotation.x=0.55;g.add(br);}
-    box(14,0.25,10,deckM,0,H,0);
-    for(const [w,d,x,zz] of [[14,0.08,0,5],[14,0.08,0,-5],[0.08,10,7,0],[0.08,10,-7,0]]){box(w,0.08,d,post,x,H+1.05,zz);for(let k=-Math.floor(Math.max(w,d)/2);k<=Math.floor(Math.max(w,d)/2);k+=0.5){if(w>1)box(0.05,1,0.05,post,k,H+0.55,zz);else box(0.05,1,0.05,post,x,H+0.55,k);}}
-    const cab=new THREE.Group();cab.position.set(-1.5,H+0.12,-0.5);g.add(cab);box(7,3,6,lar,0,1.5,0,cab);box(2.6,2.2,0.08,glass,-1,1.2,3.02,cab);box(1.6,1.4,0.08,glass,2,1.7,3.02,cab);box(0.08,1.4,2.4,glass,3.52,1.7,0,cab);
-    const rs=new THREE.Shape();rs.moveTo(-4.2,0);rs.lineTo(0,1.4);rs.lineTo(4.2,0);rs.lineTo(4.2,0.18);rs.lineTo(0,1.6);rs.lineTo(-4.2,0.18);const rg=new THREE.ExtrudeGeometry(rs,{depth:7.6,bevelEnabled:false});rg.translate(0,0,-3.8);const roof=new THREE.Mesh(rg,roofM);roof.rotation.y=Math.PI/2;roof.position.set(0,3,0);roof.castShadow=true;cab.add(roof);
-    const gb=new THREE.Shape();gb.moveTo(-3,0);gb.lineTo(0,1.3);gb.lineTo(3,0);const gbg=new THREE.ShapeGeometry(gb);for(const s of [-1,1]){const m=new THREE.Mesh(gbg,lar);m.position.set(s*3.5,3,0);m.rotation.y=Math.PI/2*s;cab.add(m);}
-    /* jacuzzi */const jz=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,0.8,20),new THREE.MeshLambertMaterial({color:0x7a5230}));jz.position.set(4.6,H+0.52,2.6);g.add(jz);const jw=new THREE.Mesh(new THREE.CircleGeometry(1.0,20),new THREE.MeshPhongMaterial({color:0x5fc4e8,specular:0xffffff,shininess:90}));jw.rotation.x=-Math.PI/2;jw.position.set(4.6,H+0.9,2.6);g.add(jw);
-    /* hammam (petit bain de vapeur en tonneau) */const hm=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,2.4,16,1,false),lar);hm.rotation.z=Math.PI/2;hm.position.set(4.4,H+1.12,-2.8);hm.castShadow=true;g.add(hm);const hd=new THREE.Mesh(new THREE.CircleGeometry(0.98,16),glass);hd.position.set(5.62,H+1.12,-2.8);hd.rotation.y=Math.PI/2;g.add(hd);
-    /* escalier */for(let k=0;k<9;k++){box(1.2,0.08,0.32,deckM,-7.6-k*0.35,H-0.35*k-0.1,-3.6);}
-    /* arbre qui traverse la terrasse */const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.5,H+9,8),post);tr.position.set(-5.2,(H+9)/2-1,3.3);g.add(tr);const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(4.2,1),new THREE.MeshLambertMaterial({color:0x5c8a32}));cr.scale.set(1,0.9,1);cr.position.set(-5.2,H+9,3.3);cr.castShadow=true;g.add(cr);cime(cr);
-    monGroup.add(g);}
   /* place d'Amberloup (Sainte-Mère-Église) : pavés, potelets, échoppes du marché du terroir */{const PL=[[74,2526],[90,2531],[92,2578],[78,2582],[75,2560]];
     const cv=document.createElement('canvas');cv.width=cv.height=128;const cx2=cv.getContext('2d');cx2.fillStyle='#9c9a95';cx2.fillRect(0,0,128,128);for(let yy=0;yy<128;yy+=16)for(let xx=0;xx<128;xx+=16){const g=140+Math.random()*40|0;cx2.fillStyle=`rgb(${g},${g-2},${g-6})`;cx2.fillRect(xx+((yy/16)%2?8:0)+1,yy+1,14,14);}
     const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;const sh=new THREE.Shape();PL.forEach((q,k)=>k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));
@@ -1937,7 +1922,7 @@ function fmSegStart(i){FM.si=i;FM.sT=FM.t;FM.u=0;FM.vd=false;FM.vdT=0;const S=FM
   FM.tk=(FM.tk||0)+1;const tk=FM.tk,done=()=>{if(FM.tk===tk&&!FM.vd){FM.vd=true;FM.vdT=FM.t;}};if(!voxPlay(x,done))ttsSay(x,done);}
 /* petite vidéo de reconstitution (clips/<nom>.mp4), seulement si le fichier existe */
 const FILMS=[['offensive','16 décembre 1944','L’offensive allemande'],['hinck','Nuit du 19 au 20 décembre','L’attaque du camp médical et la reddition'],['menil','22 décembre 1944 – 11 janvier 1945','Une famille dans sa cave, à Ménil'],['barracuda','30 décembre 1944','Le char Barracuda à Renuamont'],['houmont','4 janvier 1945','Houmont, dans la tempête de neige'],['pilonnage','5 janvier 1945','Tillet sous les obus'],['tillet','7 janvier 1945','Tillet : le sergent Curtis Shoup'],['panthers','9 janvier 1945','Les Black Panthers à l’attaque'],['reconstruction','1945 – 1950','La reconstruction']];
-const filmOf=n=>FILMS.find(f=>f[0]===n),filmUrl=n=>'clips/'+n+'.mp4?v=6';
+const filmOf=n=>FILMS.find(f=>f[0]===n),filmUrl=n=>'clips/'+n+'.mp4?v=7';
 /* pendant le récit, la vidéo de l'étape se charge en silence ; elle passe en grand écran après la voix */
 function fmVid(n){FM.orb=n==='orban';FM.pre=null;if(!filmOf(n))return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=filmUrl(n);FM.pre=v;}
 /* vidéo en grand écran : fin = suite de l'animation ; sans fin = visionnage seul depuis la galerie */
@@ -2108,7 +2093,9 @@ const OLDL={fer:{u:'CARTES_ANCIENNES/FERRARIS',y:'1777',n:'Carte de Ferraris (17
 const OLD_URL=k=>'https://geoservices.wallonie.be/arcgis/rest/services/'+OLDL[k].u+'/MapServer/export';
 let FERA='fer',LIDM=false,treePrev=true;const OLDI={};
 function oldBox(x0,y0,x1,y1,w,h,k){const kx=111320*Math.cos(D.origin[0]*Math.PI/180),lat=y=>D.origin[0]+y/110574,lon=x=>D.origin[1]+x/kx;
-  return OLD_URL(k)+'?bbox='+[lon(x0),lat(y0),lon(x1),lat(y1)].map(v=>v.toFixed(6)).join(',')+'&bboxSR=4326&imageSR=4326&size='+w+','+h+'&format=jpg&transparent=false&f=image';}
+  /* projection 3857 : en degrés, le serveur agrandit l'étendue et la carte ancienne se retrouve écrasée */
+  const mx=x=>6378137*lon(x)*Math.PI/180,my=y=>6378137*Math.log(Math.tan(Math.PI/4+lat(y)*Math.PI/360)),b=[mx(x0),my(y0),mx(x1),my(y1)];h=Math.round(w*(b[3]-b[1])/(b[2]-b[0]));
+  return OLD_URL(k)+'?bbox='+b.map(v=>v.toFixed(2)).join(',')+'&bboxSR=3857&imageSR=3857&size='+w+','+h+'&format=jpg&transparent=false&f=image';}
 function oldSt(){const st=$('#ferSt');if(st)st.textContent=t(OLDL[FERA].n)+' · '+t('Service public de Wallonie');}
 async function ferLoad(){const k=FERA;if(OLDI[k]){ferImg=OLDI[k];oldSt();drawRoutes();return;}if(ferBusy)return;ferBusy=true;const st=$('#ferSt');st.textContent=t('Chargement de la carte…');
   try{const g=G(),N=2,PW=2048,PH=Math.round(PW*g.H/g.W),cv=document.createElement('canvas');cv.width=PW*N;cv.height=PH*N;const c=cv.getContext('2d');
@@ -2447,10 +2434,12 @@ function stepWolves(dt){if(!wolfG)return;const cp=camera.position,TL=22;
 
 /* ---------- lac de la Tranquillité (Tillet) : île, passerelle, banc contemplatif, canards ---------- */
 const LAKE={x:-345,y:307,A:50,B:24,ang:43*Math.PI/180};let lakeG=null;
+/* l'étang et sa cinématique n'existent que sur le plan 3D : ni photo, ni LiDAR, ni cartes anciennes */
+const lacOK=()=>!useFer&&!useOrtho;
 function lakeP(u,v){const ca=Math.cos(LAKE.ang),sa=Math.sin(LAKE.ang);return [LAKE.x+u*ca-v*sa,LAKE.y+u*sa+v*ca];}
 function lakeUV(x,y){const ca=Math.cos(LAKE.ang),sa=Math.sin(LAKE.ang),dx=x-LAKE.x,dy=y-LAKE.y;return [dx*ca+dy*sa,-dx*sa+dy*ca];}
 /* hauteur du sol sur l'île et la passerelle (pour la marche) */
-function lakeGround(x,y){if(LAKE.lv==null||Math.abs(x-LAKE.x)>70||Math.abs(y-LAKE.y)>70)return -1e9;const [u,v]=lakeUV(x,y),iu=u-6,iv=v+2;let g=-1e9;
+function lakeGround(x,y){if(LAKE.lv==null||!lacOK()||Math.abs(x-LAKE.x)>70||Math.abs(y-LAKE.y)>70)return -1e9;const [u,v]=lakeUV(x,y),iu=u-6,iv=v+2;let g=-1e9;
   const q=1-(iu/10)**2-(iv/8.5)**2;if(q>0)g=LAKE.lv-0.6+2.8*Math.sqrt(q);
   if(Math.abs(iu)<0.9&&iv<-7&&iv>-(LAKE.B+0.5))g=Math.max(g,LAKE.lv+0.55);return g;}
 /* ---------- Rocher du Coucou : empilement de dalles de schiste redressées, sur une plateforme de gravier ---------- */
@@ -2518,14 +2507,14 @@ function stepLake(dt){if(!lakeG||!lakeG.userData.ducks)return;const t=(stepLake.
   for(const q of lakeG.userData.ducks){const th=q.t0+t*q.w,kk=q.k+0.06*Math.sin(t*0.3+q.ph);const pos=th2=>{const u=6+(LAKE.A-10)*kk*Math.cos(th2),v=-2+(LAKE.B-8)*kk*Math.sin(th2);return [LAKE.x+u*ca-v*sa,LAKE.y+u*sa+v*ca];};
     const p=pos(th),p2=pos(th+0.01*Math.sign(q.w));q.d.position.set(p[0],LAKE.lv+0.08+Math.sin(t*2.2+q.ph)*0.05,-p[1]);q.d.rotation.order='YXZ';q.d.rotation.set(Math.sin(t*1.7+q.ph)*0.04,Math.atan2(p2[1]-p[1],p2[0]-p[0]),Math.sin(t*1.3+q.ph)*0.03);}}
   /* bulles : Ode marche au fond du lac, la tête sous l'eau */
-  {const BU=LAKE.bub||(LAKE.bub=[]);const under=mode==='walk'&&!BENCH.on&&lakeGround(veh.x,veh.y)<-1e8&&(()=>{const uv=lakeUV(veh.x,veh.y);return (uv[0]/LAKE.A)**2+(uv[1]/LAKE.B)**2<1;})()&&veh.h+1.6<LAKE.lv;
+  {const BU=LAKE.bub||(LAKE.bub=[]);const under=lacOK()&&mode==='walk'&&!BENCH.on&&lakeGround(veh.x,veh.y)<-1e8&&(()=>{const uv=lakeUV(veh.x,veh.y);return (uv[0]/LAKE.A)**2+(uv[1]/LAKE.B)**2<1;})()&&veh.h+1.6<LAKE.lv;
     if(under&&((LAKE.bt=(LAKE.bt||0)-dt)<=0)){LAKE.bt=0.12+Math.random()*0.2;const r=0.04+Math.random()*0.07;const m=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshPhongMaterial({color:0xeaf6ff,transparent:true,opacity:0.75,shininess:90,specular:0xffffff,depthWrite:false}));
       m.position.set(veh.x+(Math.random()-0.5)*0.3,veh.h+1.55,-veh.y+(Math.random()-0.5)*0.3);m.userData={v:0.7+Math.random()*0.5,ph:Math.random()*6,pop:0};lakeG.add(m);BU.push(m);}
     for(let i=BU.length-1;i>=0;i--){const m=BU[i],u=m.userData;if(u.pop>0){u.pop+=dt;const s=1+u.pop*6;m.scale.set(s,0.2,s);m.material.opacity=Math.max(0,0.6-u.pop*2.5);if(u.pop>0.25){lakeG.remove(m);m.geometry.dispose();m.material.dispose();BU.splice(i,1);}continue;}
       m.position.y+=u.v*dt;m.position.x+=Math.sin(t*4+u.ph)*0.15*dt;if(m.position.y>=LAKE.lv-0.02){m.position.y=LAKE.lv+0.01;u.pop=0.001;}}}
   if(LAKE.willow){const s=LAKE.willow.strands;s.rotation.z=Math.sin(t*0.55)*0.025;s.rotation.x=Math.sin(t*0.4+1)*0.02;}
   /* bouton « s'asseoir » près du banc */
-  const bb=$('#bench');if(bb&&LAKE.bench){const near=mode==='walk'&&!BENCH.on&&Math.hypot(veh.x-LAKE.bench.x,veh.y-LAKE.bench.y)<3.5;bb.style.display=(near||BENCH.on)?'block':'none';bb.textContent=t2(BENCH.on?'Se lever':'🪑 S’asseoir sur le banc');}}
+  const bb=$('#bench');if(bb&&LAKE.bench){const near=lacOK()&&mode==='walk'&&!BENCH.on&&Math.hypot(veh.x-LAKE.bench.x,veh.y-LAKE.bench.y)<3.5;bb.style.display=(near||BENCH.on)?'block':'none';bb.textContent=t2(BENCH.on?'Se lever':'🪑 S’asseoir sur le banc');}}
 const t2=s=>(typeof t==='function'?t(s):s);
 /* ---------- le banc : petite scène contemplative en boucle ---------- */
 const BENCH={on:false,t:0,ev:null,next:3,last:null,g:null};
@@ -2753,8 +2742,8 @@ const TOURS=[
 const tourGet=id=>L.find(o=>o.id===id)||VSTOPS[id];
 let tour=null;
 /* la carte animée de la bataille : proposée à côté de la visite guidée */
-function fmOffer(){return `<div class="fmOffer"><video src="clips/panthers.mp4?v=6" muted playsinline loop autoplay preload="metadata"></video><div class="fo"><b>🎬 ${esc(t('La bataille des Ardennes en carte animée'))}</b><span>${esc(t('Le récit complet, avec la carte du front et des films de reconstitution. Environ 15 minutes ; chaque film peut être passé.'))}</span><span class="fwar">⚠️ ${esc(t('Certaines scènes montrent la violence de la guerre et peuvent heurter, en particulier les enfants.'))}</span><button class="btn go1" onclick="fmStart()">▶ ${esc(t('Lancer la carte animée'))}</button></div></div>${filmGal()}`;}
-function filmGal(){return `<details class="fdet"><summary>🎞️ ${esc(t('Les vidéos de reconstitution'))} (${FILMS.length})</summary><p class="prat fwar">⚠️ ${esc(t('Certaines scènes montrent la violence de la guerre et peuvent heurter, en particulier les enfants.'))}</p><div class="fgal">${FILMS.map(f=>`<button onclick="filmShow('${f[0]}')"><img src="clips/${f[0]}.webp?v=5" alt="" loading="lazy" width="320" height="176"><b>${esc(t(f[2]))}</b><span>${esc(t(f[1]))}</span></button>`).join('')}</div><p class="prat">${esc(t('Images créées par intelligence artificielle d’après les récits : ce ne sont pas des images d’époque.'))}</p><p class="prat" style="font-size:.78em;opacity:.75">📷 ${esc(t('Matériel militaire dessiné d’après des photos de Wikimedia Commons'))} : Zala, Jud McCranie, Fat yankey, Stefan97, Tamanoeconomico (CC BY-SA 4.0 / 2.5), Ra Boe, Armémuseum, baku13 (CC BY-SA 3.0), Chris Booms (CC BY 4.0), Bukvoed (CC BY 3.0), Balcer (CC BY 2.5).</p></details>`;}
+function fmOffer(){return `<div class="fmOffer"><video src="clips/panthers.mp4?v=7" muted playsinline loop autoplay preload="metadata"></video><div class="fo"><b>🎬 ${esc(t('La bataille des Ardennes en carte animée'))}</b><span>${esc(t('Le récit complet, avec la carte du front et des films de reconstitution. Environ 15 minutes ; chaque film peut être passé.'))}</span><span class="fwar">⚠️ ${esc(t('Certaines scènes montrent la violence de la guerre et peuvent heurter, en particulier les enfants.'))}</span><button class="btn go1" onclick="fmStart()">▶ ${esc(t('Lancer la carte animée'))}</button></div></div>${filmGal()}`;}
+function filmGal(){return `<details class="fdet"><summary>🎞️ ${esc(t('Les vidéos de reconstitution'))} (${FILMS.length})</summary><p class="prat fwar">⚠️ ${esc(t('Certaines scènes montrent la violence de la guerre et peuvent heurter, en particulier les enfants.'))}</p><div class="fgal">${FILMS.map(f=>`<button onclick="filmShow('${f[0]}')"><img src="clips/${f[0]}.webp?v=7" alt="" loading="lazy" width="320" height="176"><b>${esc(t(f[2]))}</b><span>${esc(t(f[1]))}</span></button>`).join('')}</div><p class="prat">${esc(t('Images créées par intelligence artificielle d’après les récits : ce ne sont pas des images d’époque.'))}</p><p class="prat" style="font-size:.78em;opacity:.75">📷 ${esc(t('Matériel militaire dessiné d’après des photos de Wikimedia Commons'))} : Zala, Jud McCranie, Fat yankey, Stefan97, Tamanoeconomico (CC BY-SA 4.0 / 2.5), Ra Boe, Armémuseum, baku13 (CC BY-SA 3.0), Chris Booms (CC BY 4.0), Bukvoed (CC BY 3.0), Balcer (CC BY 2.5).</p></details>`;}
 function tourPanel(){return `<h2>✨ Découverte guidée</h2>${fmOffer()}<p class="prat">Choisis un circuit : on te conduit d'étape en étape et la fiche de chaque lieu s'affiche${'speechSynthesis' in window?' et peut être lue à voix haute':''}. Tu peux mettre en pause, passer une étape ou arrêter quand tu veux, et changer de moyen de transport en route avec « Se déplacer ».</p>`+
   TOURS.map(c=>{const n=c.ids.filter(tourGet).length;return `<div class="tc"><h3>${c.ico} ${esc(t(c.nom))}</h3><p>${esc(t(c.txt))}</p><p>${n} ${t("étapes")}</p><div class="acts"><button class="btn go1" data-tour="${c.id}" data-v="balloon">🎈 En montgolfière</button><button class="btn" data-tour="${c.id}" data-v="fly">🛸 En soucoupe</button><button class="btn" data-tour="${c.id}" data-v="air">✈️ Vue d'avion</button><button class="btn" data-tour="${c.id}" data-v="walk">🚶 À pied</button>${c.id==='guerre'?`<button class="btn" onclick="fmStart()">🎬 ${esc(t('Carte animée'))}</button>`:''}</div></div>`;}).join('');}
 function tourOrder(list,x,y){const out=[],rest=list.slice();while(rest.length){let b=0,bd=1e18;rest.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});const o=rest.splice(b,1)[0];out.push(o);x=o.x;y=o.y;}return out;}
@@ -2788,7 +2777,7 @@ function tourStep(){const o=tour.stops[tour.i];focHide();tour.ph='go';tour.t=0;t
     tour.pres=dv?dv.d:0;tour.air={d:dv&&dv.d*tourPr(),t0,t1,dir,dir1,l0,s:0,dur:t0.distanceTo(t1)<60?1.2:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
 const FOCUS_ID={w_orban:'chateau',r_orban:'chateau',o_orban:'chateau',memorial326:'small',gayet:'small',g_gayet:'small',monument:'small',fontaine:'small',pontfosset:'mid',t_pont:'mid',v_fnapg:'mid'};
 /* monuments détaillés : on s'approche, face à la plus belle façade */
-const DEMVU={laval:[14,-58,82],tillet:[-30,34,82,13],staubin:[-46,-34,78,11],stmartin:[34,-42,68],celly:[-3,50,74],commune:[12,41,60]};
+const DEMVU={laval:[14,-58,82],tillet:[-30,34,82,13],staubin:[-46,-34,78,11],stmartin:[34,-42,68],celly:[-3,50,74],commune:[12,41,60],ode:[-40,30,58],cabane:[34,-14,34,3]};
 function demVue(x,y){let b=null,bd=60;for(const q of DEMI){const d=Math.hypot(q.x-x,q.y-y);if(d<bd&&DEMVU[q.id]){bd=d;b=q;}}if(!b)return null;const v=DEMVU[b.id],pt=camera.aspect<.8;return {x:b.x,y:b.y,d:v[2]*(pt?1.65:1),h:(v[3]||5)-(pt?v[2]*.24:0),dir:new THREE.Vector3(v[0],Math.hypot(v[0],v[1])*.5,-v[1]).normalize()};}
 /* tout autre bâtiment : on arrive aussi de face, côté rue, à une distance adaptée à sa taille */
 function batIn(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
@@ -2903,7 +2892,7 @@ function adaptRes(dt){if(FM.on){const f=Math.min(RES.max,HDMOB?1.5:1.25);if(RES.
 let ATT_T=9;const ATT_V={park:true,wolf:true,lake:true,sport:true};
 function stepAttractions(dt){if((ATT_T+=dt)>0.5){ATT_T=0;const c=camera.position,x=c.x,y=-c.z,near=(px,py,r)=>Math.hypot(px-x,py-y)<r;
     ATT_V.park=!!ride||near(PARK.x,PARK.y,3500);ATT_V.wolf=WOLF_AT.some(w=>near(w.x,w.y,2500));ATT_V.lake=BENCH.on||near(LAKE.x,LAKE.y,2500);ATT_V.sport=near(-1580,3840,2500);
-    if(park)park.visible=ATT_V.park;if(wolfG)wolfG.visible=ATT_V.wolf;if(lakeG)lakeG.visible=ATT_V.lake;if(csG)csG.visible=ATT_V.sport;}
+    const auj=!(useFer&&!LIDM);/* rien d'actuel sur les cartes anciennes */if(park)park.visible=auj&&ATT_V.park;if(wolfG)wolfG.visible=ATT_V.wolf;if(lakeG)lakeG.visible=lacOK()&&ATT_V.lake;if(csG)csG.visible=auj&&ATT_V.sport;}
   if(ATT_V.park)stepPark(dt);if(ATT_V.wolf)stepWolves(dt);if(ATT_V.lake)stepLake(dt);if(ATT_V.sport)stepSport(dt);else if(sportAudio.g)sportAudio(1e9);}
 const GAME_HOOKS=[];
 /* ---------- château Orban (démoli en 1946) : reconstitution d'après une carte postale (vers 1925) ----------
@@ -2975,7 +2964,7 @@ function frame(dt){shadowStep(dt);orbanStep(dt);
   mmStep(dt);
   hnStep(dt);bgmStep(dt);waterStep(dt);if(window.grabStep)window.grabStep(dt);
   /* la caméra reste au-dessus de l'eau du lac (on voit Ode sous la surface) */
-  if(mode!=='air'&&LAKE.lv!=null){const c=camera.position,uv=lakeUV(c.x,-c.z);if((uv[0]/(LAKE.A+6))**2+(uv[1]/(LAKE.B+6))**2<1&&c.y<LAKE.lv+0.6)c.y=LAKE.lv+0.6;}
+  if(mode!=='air'&&LAKE.lv!=null&&lacOK()){const c=camera.position,uv=lakeUV(c.x,-c.z);if((uv[0]/(LAKE.A+6))**2+(uv[1]/(LAKE.B+6))**2<1&&c.y<LAKE.lv+0.6)c.y=LAKE.lv+0.6;}
   if(tour&&(tour.introBusy||tour._fog)&&mode!=='air')overviewStep();
   renderer.render(scene,camera);
   const w=innerWidth,h=innerHeight,cd=mode==='air'?camera.position.distanceTo(controls.target):0;
@@ -2998,7 +2987,7 @@ function frame(dt){shadowStep(dt);orbanStep(dt);
   const hitB=b=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
   const lc=lieuxCat!=='all'&&LCAT.find(c=>c[0]===lieuxCat);
   for(const p of pins){if(lc&&!lc[3].includes(p.o.type)){p.el.style.display='none';continue;}const [d,ok,X,Yp]=proj(p.o.x,p.o.y,mode==='air'?14:5);
-    let show=labelsOn&&ok&&!BENCH.on&&!(p.o.id==='lactranquillite'&&mode!=='air')&&(mode==='air'?(!p.minor||lc||d<Math.max(450,cd*0.45)):d<(mode==='balloon'?(p.minor?500:2500):(p.minor?60:140))&&d>4);
+    let show=labelsOn&&ok&&!BENCH.on&&!(p.o.id==='lactranquillite'&&(mode!=='air'||!lacOK()))&&(mode==='air'?(!p.minor||lc||d<Math.max(450,cd*0.45)):d<(mode==='balloon'?(p.minor?500:2500):(p.minor?60:140))&&d>4);
     let dot=mode==='air'?d>(p.minor?Math.max(380,cd*0.3):Math.max(600,cd*0.55)):mode==='balloon'?d>700:false;if(lc&&mode==='air')dot=false;p.el.classList.toggle('hl',!!lc);if(lc)p.el.firstChild.dataset.e=lc[1];p.el.classList.toggle('dot',dot);
     if(show&&dot){let s=null;for(const [ox,oy] of [[0,0],[17,0],[-17,0],[0,-17],[17,-17],[-17,-17],[34,0],[-34,0]]){const b=[X-8+ox,Yp-16+oy,X+8+ox,Yp+oy];if(!hitB(b)){s=[ox,oy,b];break;}}if(!s)s=[0,0,[X-6,Yp-14,X+6,Yp]];boxes.push(s[2]);p._dx=s[0];p._dy=s[1];}else if(show){const wd=p.o.nom.length*7+18;let off=-1;for(const o of [0,28,56,84,112,140]){const bx=[X-wd/2,Yp-40-o,X+wd/2,Yp-14-o];if(!hitB(bx)){off=o;boxes.push(bx);break;}}
       if(off<0){if(lc){p.el.classList.add('dot');boxes.push([X-6,Yp-14,X+6,Yp]);}else show=false;}else p._off=off;}
@@ -3042,7 +3031,7 @@ let actO=null;function actsUpd(){const e=document.querySelector('#info .acts.goA
 /* ---------- écouter une fiche (voix enregistrées, sinon voix du téléphone) ---------- */
 let poiTok=0;
 /* prononciation de la voix de secours : même liste que prononciation*.txt du kit de voix */
-const PRONT={"fr": "Airborne Medical Company=compagnie médicale aéroportée|Saints-Aubin-et-Antoine=Saint Aubin et Saint Antoine|kilomètres heure=kilomètres à l'heure|Curia Arduenna=Kouria Ardouénna|Herbaimont=Erbèmon|Rechrival=Reuchrival|Wachirock=Ouachirock|Barracuda=Barakouda|wallonne=ouallonne|Wallonie=Ouallonie|Houmont=Oumon|Mertens=Mèrtènss|wallon=ouallon|Wellin=Ouellin|Patton=Patone|Glider=Glaïdeur|Gayet=Gaillet|Klels=Klèlss|FNAPG=èf ène a pé gé|bpost=bi-poste|Reims=Rince|Libin=Libain|Gaët=Gaillet|Acul=Acu|daim=dain|CPAS=cé pé a èsse|ASBL=a èsse bé èl|SNCB=èsse ène cé bé|Ière=première|obus=obu|EPN=é pé ène|GPS=gépéèsse|ADL=a dé èl|ULM=u èl ème|GTA=gé té a|Ier=premier", "en": "Curia Arduenna=Kooria Ardoo-enna|Herbaimont=Airbaymon|Rechrival=Rushreeval|Wachirock=Washirock|Houmont=Oomon|Wellin=Wellahn|Gayet=Guyay|Libin=Leebahn|Gaët=Guyay|Acul=Ahkoo", "nl": "Curia Arduenna=Koeria Ardoe-enna|Herbaimont=Erbèmon|Rechrival=Reusjrival|Wachirock=Wasjirok|Houmont=Oemon|Wellin=Wellèn|Gayet=Gajè|Libin=Liebèn|Gaët=Gajè|Acul=Akuu", "de": "Curia Arduenna=Kuria Arduenna|Herbaimont=Erbämon|Rechrival=Röschrival|Wachirock=Uaschirock|Houmont=Umon|Wellin=Uellän|Gayet=Gajä|Libin=Libän|Gaët=Gajä|Acul=Akü"},PRONX={};
+const PRONT={"fr": "Airborne Medical Company=compagnie médicale aéroportée|Saints-Aubin-et-Antoine=Saint Aubin et Saint Antoine|kilomètres heure=kilomètres à l'heure|Curia Arduenna=Kouria Ardouénna|Herbaimont=Erbèmon|Rechrival=Reuchrival|Wachirock=Ouachirock|Barracuda=Barakouda|wallonne=ouallonne|Wallonie=Ouallonie|Houmont=Oumon|Mertens=Mèrtènss|wallon=ouallon|Wellin=Ouellin|Patton=Patone|Glider=Glaïdeur|Gayet=Gaillet|Klels=Klèlss|FNAPG=èf ène a pé gé|bpost=bi-poste|Reims=Rince|Libin=Libain|Gaët=Gaillet|Acul=Acu|daim=dain|CPAS=cé pé a èsse|ASBL=a èsse bé èl|SNCB=èsse ène cé bé|Ière=première|obus=obu|EPN=é pé ène|GPS=gépéèsse|ADL=a dé èl|ULM=u èl ème|GTA=gé té a|Ier=premier", "en": "Curia Arduenna=Kooria Ardoo-enna|Herbaimont=Airbaymon|Rechrival=Reushrival|Wachirock=Washirock|Houmont=Oumon|Wellin=Wellahn|Gayet=Gahyay|Libin=Leeban|Gaët=Gahyay|Acul=Akku", "nl": "Curia Arduenna=Koeria Ardoe-enna|Herbaimont=Erbemon|Rechrival=Reusjrival|Wachirock=Wasjirok|Houmont=Oemon|Wellin=Wellèn|Gayet=Gajè|Libin=Libain|Gaët=Gajè|Acul=Akuu", "de": "Curia Arduenna=Kuria Arduenna|Herbaimont=Erbämon|Rechrival=Röschrival|Wachirock=Uaschirock|Houmont=Umon|Wellin=Uellän|Gayet=Gajä|Libin=Libän|Gaët=Gajä|Acul=Akü"},PRONX={};
 function pron(x){x=String(x).replace(/\s*&\s*/g,' '+({fr:'et',en:'and',nl:'en',de:'und'}[LANG]||'et')+' ').replace(/\s?m²/g,' '+({fr:'mètres carrés',en:'square metres',nl:'vierkante meter',de:'Quadratmeter'}[LANG]||'mètres carrés')).replace(/«\s*Curia Arduen[^»]*»/g,'Curia Arduenna');
   const R=PRONX[LANG]||(PRONX[LANG]=(PRONT[LANG]||'').split('|').filter(Boolean).map(r=>{const [a,b]=r.split('='),st=a===a.toUpperCase()||a[0]==="I";return [new RegExp("(^|[^\\wÀ-ÿ])("+a.replace(/'/g,"['’]").replace(/ /g,'\\s+')+")"+(!st&&!/[sx]$/.test(a)?'s?':'')+"(?![\\wÀ-ÿ])",st?'g':'gi'),b,st];}));
   for(const [rx,b,st] of R)x=x.replace(rx,(m,p,w)=>p+(!st&&w[0]!==w[0].toLowerCase()?b[0].toUpperCase()+b.slice(1):b));return x;}
@@ -3058,7 +3047,7 @@ function poiSay(o,btn,suite){const on=btn.classList.contains('on');poiStop();if(
     const s=list[i++];if(!voxPlay(s,next))ttsSay(s,next);};
   next();}
 window.poiStop=poiStop;
-function showPoi(o,act){
+function showPoi(o,act){if(o.id==='lactranquillite'&&!lacOK())$('#fMap').click();
   clearSel();let src='';try{src=new URL(o.source).hostname.replace('www.','');}catch(e){}
   card(`${photoHTML(o.id)}<span class="tag">${esc(TN[o.type]||'Lieu')}</span><h2>${esc(o.nom)}</h2>${tour?'':`<button class="btn say" data-s="0" data-l="🔊 ${esc(t('Écouter'))}">🔊 ${esc(t('Écouter'))}</button>`}<p>${esc(o.texte)}</p>${o.plus?`<details class="plus"><summary>${esc(t('En savoir plus'))}</summary>${tour?'':`<button class="btn say" data-s="1" data-l="🔊 ${esc(t('Écouter la suite'))}">🔊 ${esc(t('Écouter la suite'))}</button>`}${String(o.plus).split(/\n\s*\n/).map(x=>`<p>${esc(t(x))}</p>`).join('')}</details>`:''}${o.pratique?`<p class="prat">${esc(o.pratique)}</p>`:''}${!tour&&/^(memorial326|v_houmont|w_)/.test(o.id)?`<div class="acts"><button class="btn" onclick="fmStart()">🎬 ${esc(t('Voir la bataille en carte animée'))}</button></div>`:''}${o.lien?`<p><a class="bigl" href="${o.lien.u}" target="_blank" rel="noopener">${esc(t(o.lien.t))}</a></p>`:''}<p class="prat dist">${esc(distLine(o.x,o.y))} · <a href="${gmaps(o.x,o.y)}" target="_blank" rel="noopener">Itinéraire GPS</a> · <a href="${sview(o.x,o.y)}" target="_blank" rel="noopener">👁 Street View</a></p><p class="prat">Altitude ${esc(Math.round(hAt(o.x,o.y)))} m${src?` · Source : <a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(src)}</a>`:''}</p>
    ${tour?'':`<div class="acts goA"><button class="btn go1" data-a="go">${o.type==='vue'?'👁 Aller admirer la vue':'📍 Y aller directement'}</button><button class="btn" data-a="guide">🧭 Me guider</button></div>`}`);
@@ -3278,7 +3267,7 @@ function setupUI(){
   $('#bTree').onclick=e=>{const on=!treeC.visible;treeC.visible=treeB.visible=on;e.target.setAttribute('aria-pressed',on);};
   const ferVis=()=>{document.body.classList.toggle('fer1777',useFer&&!LIDM);fer3d();DET.u.value=useFer?0:1;};
   const eraUI=()=>{const es=$('#eraSeg');if(es){es.style.display=LIDM?'none':'';const lb=$('#bLH');if(lb)lb.style.display=LIDM?'':'none';es.querySelectorAll('[data-e]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===FERA));}const ft=$('#ferThen');if(ft)ft.textContent=LIDM?'LiDAR':OLDL[FERA].y;};
-  const setBg=b=>{if(b!=='plan')orthoGet();if(b==='fer'||b==='lid'){const wasL=LIDM;LIDM=b==='lid';if(LIDM)FERA='lid';else if(FERA==='lid')FERA='fer';if(!useFer){treePrev=treeC.visible;treeC.visible=treeB.visible=false;}useFer=true;ferMix=1;useOrtho=true;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();if(LIDM)lidInfo();$('#ferBox').style.display='';[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));if(!ferImg)ferLoad();else oldSt();ferVis();splitSet(SPLIT);drawRoutes();return;}
+  const setBg=b=>{if(b!=='plan'&&BENCH.on)benchToggle();if(b!=='plan')orthoGet();if(b==='fer'||b==='lid'){const wasL=LIDM;LIDM=b==='lid';if(LIDM)FERA='lid';else if(FERA==='lid')FERA='fer';if(!useFer){treePrev=treeC.visible;treeC.visible=treeB.visible=false;}useFer=true;ferMix=1;useOrtho=true;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();if(LIDM)lidInfo();$('#ferBox').style.display='';[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));if(!ferImg)ferLoad();else oldSt();ferVis();splitSet(SPLIT);drawRoutes();return;}
     const wF=useFer;if(useFer){treeC.visible=treeB.visible=treePrev;}LIDM=false;useFer=false;splitSet(false);ferVis();$('#ferBox').style.display='none';useOrtho=b!=='plan';if(wF)hdSet(false);hdSet(b==='hd');[['fMap','plan'],['fPhoto','photo'],['fHD','hd'],['fFer','fer'],['fLid','lid']].forEach(([id,v])=>$('#'+id).setAttribute('aria-pressed',b===v));drawRoutes();};
   $('#fFer').onclick=()=>setBg('fer');$('#fLid').onclick=()=>setBg('lid');
   $('#eraSeg').querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{if(FERA===x.dataset.e)return;FERA=x.dataset.e;ferImg=OLDI[FERA]||null;hdSet(false);hdSet(true);eraUI();splitSet(SPLIT);if(!ferImg){drawRoutes();ferLoad();}else{oldSt();drawRoutes();}});
