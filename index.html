@@ -582,7 +582,7 @@ function batchBuildings(){BAT={meshes:[]};bGroup.updateMatrixWorld(true);const T
 /* bâtiments remarquables très détaillés (demeures.js + dem/) : chargés à l'approche, cachés de loin.
    DEMI : id, centre x/y, points situés dans les bâtiments simplifiés à remplacer */
 const DEMI=[{id:'laval',x:2997,y:236,r:34,c:[[2991,231],[3003,228],[2989,244],[3004,258]]},
- {id:'commune',x:-391,y:2920,r:13,c:[[-390.4,2919],[-400,2922.8]]},{id:'tillet',x:42.5,y:138.5,r:9,c:[[42.5,138.5]]},{id:'staubin',x:-1318,y:4807,r:17,c:[[-1314.3,4808.8]]},{id:'stmartin',x:-334.8,y:2127.3,r:17,c:[[-334.8,2127.3]]},{id:'celly',x:-1345,y:6321,r:27,z:[-1348,6352,27],c:[[-1345.1,6323.5]]},{id:'ode',x:-409,y:1959,r:14,c:[[-409,1961.2]]},{id:'cabane',x:-330,y:1957,r:20,z:[-333,1980,15],c:[]}],DEMV='2';
+ {id:'commune',x:-391,y:2920,r:13,c:[[-390.4,2919],[-400,2922.8]]},{id:'tillet',x:42.5,y:138.5,r:9,c:[[42.5,138.5]]},{id:'staubin',x:-1318,y:4807,r:17,c:[[-1314.3,4808.8]]},{id:'stmartin',x:-334.8,y:2127.3,r:17,c:[[-334.8,2127.3]]},{id:'celly',x:-1345,y:6321,r:27,z:[-1348,6352,27],c:[[-1345.1,6323.5]]},{id:'ode',x:-409,y:1959,r:14,c:[[-409,1961.2]]},{id:'cabane',x:-330,y:1957,r:20,z:[-333,1980,15],c:[]}],DEMV='3';
 let demT=0,demS=0;
 function demStep(dt){if((demT+=dt)<0.4||!bGroup)return;demT=0;const cp=camera.position,fer=typeof useFer!=='undefined'&&useFer;
   for(const q of DEMI){const d=Math.hypot(cp.x-q.x,cp.y-Y(q.x,q.y),cp.z+q.y),want=!fer&&d<(q.on?1000:750);
