@@ -162,3 +162,9 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - Étang de Tillet et sa cinématique du banc : seulement sur le plan 3D (`lacOK()`), jamais sur la photo, le LiDAR ou les cartes anciennes.
 - Quand le relief change (vue du ciel ou à pied), les monuments détaillés sont refaits : sinon un clocher reste en l'air.
 - Explosions des films : jamais de gerbe en étoile. `gx.py` crée de vrais panaches irréguliers, `gx5.py` les incruste derrière les soldats, `gx6.py` anime. Un camion ou un char touché reste au sol, à sa place ; l'obus arrive dessus.
+
+## Animations en volume et reportage (28 décembre 2026)
+- `vivant.js` : personnages et animaux articulés (`VIV`, un seul objet par troupe) et scènes animées (`SCN` : promeneurs, animaux, meute de loups, camp scout, parc). Remplace les anciens modèles en boîtes. Changer son `?v=` à chaque modification.
+- `guerre3d.js` : reportage en 3D du récit de guerre (`?reportage`). Chaque plan de `SEQ` commence à une phrase (`ph`, avec part de phrase possible). Le texte long est dans `FMS[..].xl`, une voix par texte. `CU` (place des plans dans les films) est écrit par le script `coupes.py`, jamais à la main.
+- Vues du ciel du reportage : la ligne de front (rideau de feu, tirs, fumées, nuages) est dessinée par `frontInit` / `frontLigne` / `frontPas`. À garder dans chaque chapitre. Un front situé au bord du relief est ramené un peu à l'intérieur (`dedans`). Sur téléphone, la caméra recule (`cam`).
+- Sol du parc : pavés et brins d'herbe ajoutés de près par `detailParc`. Aucun arbre à moins de 10 m d'un rail bas.
