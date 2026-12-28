@@ -3277,7 +3277,7 @@ function setupUI(){
   
   $('#ex').oninput=e=>{$('#exo').textContent='×'+fr(+e.target.value);};
   $('#ex').onchange=e=>{prevExag=null;setExag(+e.target.value);};
-  const tg=(cls,btn)=>{const on=document.body.classList.toggle(cls);$(btn).setAttribute('aria-pressed',on);if(cls==='m-search'&&on)setTimeout(()=>$('#q').focus(),50);};
+  const tg=(cls,btn)=>{const on=document.body.classList.toggle(cls);$(btn).setAttribute('aria-pressed',on);/* menu et recherche : jamais ouverts ensemble */if(on){const m=cls==='m-search';document.body.classList.remove(m?'m-menu':'m-search');$(m?'#tMenu':'#tSearch').setAttribute('aria-pressed',false);}$('#sug').style.display='none';if(cls==='m-search'&&on)setTimeout(()=>{$('#q').focus();$('#q').dispatchEvent(new Event('input'));},50);};
   $('#tMenu').onclick=()=>tg('m-menu','#tMenu');$('#tSearch').onclick=()=>tg('m-search','#tSearch');
   $('#attr').onclick=e=>{if(e.target.tagName!=='A')$('#attr').classList.toggle('open');};
   for(const id of ['#mAir','#mBal','#mWalk','#mPier','#mPY','#mBike','#mCar','#mFly','#bLieux','#bRoutes','#bPrat','#bTour','#bHunt','#bGb'])$(id).addEventListener('click',()=>{if(innerWidth<=700||innerHeight<=520){document.body.classList.remove('m-menu');$('#tMenu').setAttribute('aria-pressed',false);}});
