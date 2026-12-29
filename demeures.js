@@ -200,13 +200,25 @@ const R={
    for(const [i,j] of [[1,2],[3,0]]){const F=K.face(P2[i],P2[j]);for(let k=0;k<3;k++)K.baie(F,F.l*(k+.5)/3,.9,1.05,1.7,'fenetre2');}}},
  /* nef de l'église de Tillet (1953), pour le reportage : la carte la dessine autrement */
  tilnef:{f(K){const W={c:0xffe9bd},N=[[51,141],[62,129],[80,144.4],[69,156.4]];K.murs(N,-1.5,6.2,'schiste',W);K.bati(N,6.2,13.2,'schiste',W);for(const [a,b] of [[N[1],N[2]],[N[3],N[0]]]){const F=K.face(a,b);for(let k=0;k<5;k++)K.arc(F,F.l*(k+.5)/5,1.6,1.3,3.4,'vitrail',{c:0xd9c79c});}const G=K.face(N[0],N[1]);K.arc(G,G.l/2,-.3,2.2,3.4,'porte',{c:0xd9c79c,e:.3,seuil:0});}},
- /* clocher de l'église Saint-Ouen de Tillet (1953) : grès doré, passage voûté, claires-voies, haute flèche à quatre pans */
+ /* clocher de l'église Saint-Ouen de Tillet (1953) : grès doré, posé sur quatre arches ouvertes, claires-voies, haute flèche à quatre pans */
  tillet:{f(K){const P=[[36,139],[42.4,131.6],[49,138],[43,145]],c=K.c4(P),g=(q,t)=>mix(q,c,t),W={c:0xffe9bd};const T=P.map(q=>g(q,.09));
-   {const L=[];const A=K.ccw(P),B=K.ccw(T);for(let i=0;i<4;i++){const j=(i+1)%4;L.push([K.w3(A[i],-1.5),K.w3(A[j],-1.5),K.w3(B[j],16.4),K.w3(B[i],16.4)]);}K.faces(L,K.mat('schiste',W),3);}
-   const A=K.ccw(P),B=K.ccw(T);for(let i=0;i<4;i++){const F=K.face(B[i],B[(i+1)%4]),G=K.face(A[i],A[(i+1)%4]);
+   /* quatre arches ouvertes, une par façade : la tour tient sur quatre pieds et on passe dessous de part en part (photos du village) */
+   {const A=K.ccw(P),B=K.ccw(T),H0=-1.5,H1=16.4,R=2.95,HS=1.3,EP=.85,PL=5.4,out=[],inn=[],vou=[],cl=[];
+    for(let i=0;i<4;i++){const j=(i+1)%4,F=K.face(A[i],A[j]),m=F.l/2,
+      /* point de la façade : s en mètres depuis le milieu, h hauteur, d vers l'extérieur ; le mur s'incline un peu */
+      V=(s,h,d)=>{const t=(s+m)/F.l,k=(h-H0)/(H1-H0),x=mix(mix(A[i],A[j],t),mix(B[i],B[j],t),k),n=F.at(0,d||0),o=F.at(0,0);return K.w3([x[0]+n[0]-o[0],x[1]+n[1]-o[1]],h);},
+      C=[[-R,H0]],N=20;for(let q=0;q<=N;q++){const w=Math.PI*(1-q/N);C.push([Math.cos(w)*R,HS+Math.sin(w)*R]);}C.push([R,H0]);
+      const mur=(L,d,top,e)=>{L.push([V(-m+e,H0,d),V(-R,H0,d),V(-R,top,d),V(-m+e,top,d)],[V(R,H0,d),V(m-e,H0,d),V(m-e,top,d),V(R,top,d)]);for(let q=1;q<C.length-2;q++){const a=C[q],b=C[q+1];L.push([V(a[0],a[1],d),V(b[0],b[1],d),V(b[0],top,d),V(a[0],top,d)]);}};
+      mur(out,0,H1,0);mur(inn,-EP,PL,EP);
+      /* épaisseur du mur sous l'arche */for(let q=0;q<C.length-1;q++){const a=C[q],b=C[q+1];inn.push([V(a[0],a[1],0),V(a[0],a[1],-EP),V(b[0],b[1],-EP),V(b[0],b[1],0)]);}
+      /* claveaux et clé */const c2=q=>{const w=Math.PI*(1-q/N);return [Math.cos(w)*(R+.42),HS+Math.sin(w)*(R+.42)];};for(let q=0;q<N;q++){const a=C[q+1],b=C[q+2],a2=c2(q),b2=c2(q+1);vou.push([V(a[0],a[1],.04),V(b[0],b[1],.04),V(b2[0],b2[1],.04),V(a2[0],a2[1],.04)]);}
+      cl.push([V(-.24,HS+R-.02,.09),V(.24,HS+R-.02,.09),V(.3,HS+R+.62,.09),V(-.3,HS+R+.62,.09)]);}
+    K.faces(out,K.mat('schiste',W),3);K.faces(inn,K.mat('schiste',{c:0xd8c39a,two:1}),3);K.faces(vou,K.mat('schiste',{c:0xf2dcae}),1.1);K.faces(cl,K.mat('bleue',{c:0xe6dcc4,n:.5}),1);
+    /* plafond du passage */K.faces([A.map(q=>K.w3(mix(q,c,.08),PL-.05))],K.mat('bleue',{c:0xb9ab8c,two:1,n:.4}),2);}
+   const A=K.ccw(P),B=K.ccw(T);for(let i=0;i<4;i++){const F=K.face(B[i],B[(i+1)%4]);
      /* trois claires-voies de béton */for(let k=0;k<3;k++){const t=F.l/2+(k-1)*2.15,n=K.add(new T3.PlaneGeometry(1.75,2.3),K.mat('fer'),{ns:1});K.pose(n,F,t,14.2,.1);for(let q=0;q<=4;q++){const b=K.add(new T3.BoxGeometry(.13,2.3,.2),K.mat('bleue',{c:0xe8ddc6,n:.4}),{ns:1});K.pose(b,F,t-.87+q*.435,14.2,.14);}}
      const b=K.add(new T3.BoxGeometry(6.6,.16,.3),K.mat('bleue',{c:0xe8ddc6,n:.4}));K.pose(b,F,F.l/2,13,.16);
-     /* grande arche du passage */const a=P.indexOf(A[i]);if(a===3||a===1)K.arc(G,G.l/2,-.3,5.2,4.1,'noir',{c:0xd9c79c,e:.45,seuil:0});else K.baie(G,G.l/2,4.6,.7,1.6,'fenetre',{c:0xd9c79c});}
+}
    const an=Math.atan2(T[0][1]-c[1],T[0][0]-c[0]);K.bandeau(T,16.3,.3,.18,0xd9d2c0);K.fleche(c,Math.hypot(T[0][0]-c[0],T[0][1]-c[1]),16.6,33.5,4,an,1.1);K.croix(c,33.3,2.4);K.sol([42,139],11,'pave');}},
  /* église Saints-Aubin-et-Antoine de Lavacherie : tour blanche à horloge, flèche effilée */
  staubin:{f(K){const r=rep([-1329,4803],[20,8]),W={c:0xfbfaf6,n:.7},g=0xaeb4b8,N=r.rect(0,21,-5.4,5.4),t=r.rect(-3.8,2,-2.9,2.9),cap=[];
