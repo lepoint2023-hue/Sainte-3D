@@ -198,3 +198,16 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   13 août. Aucun nom de village de Sainte-Ode dans les 100 000 premiers caractères (lire la suite,
   offset 100000). Historique du 30e Dragons (Gallica) : routes Neufchâteau–Bastogne. Donc :
   patrouilles françaises AUTOUR de la commune, passage chez nous NON attesté.
+
+## Haltes « mémoire 1940-1945 » (30 décembre 2026)
+- Circuit de la guerre : `m_mai40`, `m_occup`, `m_mongoose`, `o_cloche` et `t_pont` ont leur film (`vid` dans `VSTOPS`, clips
+  `m_*`, sans son) et leur scène 3D (`MEMB`, `memStep`, `memVue`), visible seulement à l'arrêt du circuit.
+- Évocations signalées comme telles à l'écran : plaque « Hommage virtuel », texte de l'affiche illisible, « Zone approximative »,
+  « emplacement à confirmer » pour le pont. Garder ces étiquettes. Pas de neige en mai 1940 ni en septembre 1942.
+- Pont du tram : l'ancien tracé croise ici la Mâle-Racine, pas l'Ourthe occidentale (à 450 m). À vérifier sur le terrain.
+- Hubert Lutgen : sa tombe est au cimetière de Houmont selon TracesOfWar (le dossier dit Tillet). À vérifier.
+- Outils (`Voix_carte3D/reconstitutions/`) : `memoire.py img|vid`, puis `whitley.py pose nom:durée` (coupe, compresse, vignette).
+  L'IA dessine un Lancaster à la place du Whitley : la silhouette exacte est incrustée par `whitley.py`.
+- `livre-dor/worker.js` reconnaît la page promo (alerte ntfy) : à redéployer à la main sur Cloudflare après chaque changement.
+- Voix : la durée ne suffit pas à repérer une phrase avalée. `Voix_carte3D/refaire_controle.py --langue xx id…` refait une voix
+  phrase par phrase en la réécoutant (Whisper) et recommence les morceaux ratés.

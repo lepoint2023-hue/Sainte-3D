@@ -178,9 +178,9 @@ async function visite(req, env, ctx) {
   const h = 'visite:' + new Date().toISOString().slice(0, 13);
   const n = +((await env.SO3D.get(h)) || 0); if (n >= 20) return json(req, { ok: true, limite: true });
   await env.SO3D.put(h, String(n + 1), { expirationTtl: 7200 });
-  const carte = b.site === 'carte', via = clean(b.via, 60), cf = req.cf || {};
+  const promo = b.page === 'promo', carte = b.site === 'carte', via = clean(promo ? b.source : b.via, 60), cf = req.cf || {};
   const lieu = [cf.city, cf.country].filter(Boolean).join(', ');
-  const title = carte ? '🗺️ Quelqu\'un ouvre la carte 3D Sainte-Ode' : '🔑 Nouvelle visite : testeur de mots de passe';
+  const title = promo ? '📣 Quelqu\'un ouvre la page promo NDdigitalconnect' : carte ? '🗺️ Quelqu\'un ouvre la carte 3D Sainte-Ode' : '🔑 Nouvelle visite : testeur de mots de passe';
   const lignes = [
     carte ? '' : 'Mode ' + clean(b.mode, 20),
     b.appareil ? 'Sur ' + clean(b.appareil, 20) + (b.app ? ' (appli installée)' : '') : (b.app ? 'Appli installée' : ''),
@@ -189,7 +189,7 @@ async function visite(req, env, ctx) {
     lieu ? 'Environ : ' + clean(lieu, 60) : '',
   ].filter(Boolean);
   const hdr = { 'Content-Type': 'application/json' }; if (env.NTFY_TOKEN) hdr.Authorization = 'Bearer ' + env.NTFY_TOKEN;
-  const payload = JSON.stringify({ topic: env.NTFY_TOPIC, title, message: lignes.join('\n'), tags: [carte ? 'carte' : 'mot-de-passe'] });
+  const payload = JSON.stringify({ topic: env.NTFY_TOPIC, title, message: lignes.join('\n'), tags: [promo ? 'promo' : carte ? 'carte' : 'mot-de-passe'] });
   ctx.waitUntil(fetch('https://ntfy.sh/', { method: 'POST', headers: hdr, body: payload }).catch(() => {}));
   return json(req, { ok: true });
 }
