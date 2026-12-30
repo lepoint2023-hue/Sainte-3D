@@ -168,12 +168,39 @@ async function photoRoutes(req, env, ctx, url, p) {
   return null;
 }
 
+
+// ---------- alerte « quelqu'un ouvre la carte / le testeur de mots de passe » (v8) ----------
+// Pas de donnée personnelle : seulement le site, le type d'appareil, la langue et le site d'où l'on vient.
+// Au plus 20 alertes par heure, pour ne pas inonder le téléphone.
+async function visite(req, env, ctx) {
+  if (!env.NTFY_TOPIC) return json(req, { ok: false });
+  let b = {}; try { b = await req.json(); } catch (e) {}
+  const h = 'visite:' + new Date().toISOString().slice(0, 13);
+  const n = +((await env.SO3D.get(h)) || 0); if (n >= 20) return json(req, { ok: true, limite: true });
+  await env.SO3D.put(h, String(n + 1), { expirationTtl: 7200 });
+  const carte = b.site === 'carte', via = clean(b.via, 60), cf = req.cf || {};
+  const lieu = [cf.city, cf.country].filter(Boolean).join(', ');
+  const title = carte ? '🗺️ Quelqu\'un ouvre la carte 3D Sainte-Ode' : '🔑 Nouvelle visite : testeur de mots de passe';
+  const lignes = [
+    carte ? '' : 'Mode ' + clean(b.mode, 20),
+    b.appareil ? 'Sur ' + clean(b.appareil, 20) + (b.app ? ' (appli installée)' : '') : (b.app ? 'Appli installée' : ''),
+    via ? 'Arrivé via ' + via : 'Lien direct (ou lien partagé)',
+    b.langue ? 'Langue ' + clean(b.langue, 8) : '',
+    lieu ? 'Environ : ' + clean(lieu, 60) : '',
+  ].filter(Boolean);
+  const hdr = { 'Content-Type': 'application/json' }; if (env.NTFY_TOKEN) hdr.Authorization = 'Bearer ' + env.NTFY_TOKEN;
+  const payload = JSON.stringify({ topic: env.NTFY_TOPIC, title, message: lignes.join('\n'), tags: [carte ? 'carte' : 'mot-de-passe'] });
+  ctx.waitUntil(fetch('https://ntfy.sh/', { method: 'POST', headers: hdr, body: payload }).catch(() => {}));
+  return json(req, { ok: true });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
 
     const ph = await photoRoutes(req, env, ctx, url, p); if (ph) return ph;
+    if (req.method === 'POST' && p === '/visite') return visite(req, env, ctx);
 
     // Messages publiés (lecture publique)
     if (req.method === 'GET' && p === '/messages') {

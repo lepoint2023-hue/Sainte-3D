@@ -3293,6 +3293,23 @@ function showRoute(i){const r=D.routes[i],t=r[0],c=routeCode(r),o=c&&OFF.flatMap
 
 /* ---------- livre d'or et histoires des visiteurs (Cloudflare Worker, messages relus avant publication) ---------- */
 const GB='https://so3d-livre-dor.lepoint2023.workers.dev';
+
+/* Alerte « quelqu'un ouvre la carte » sur le téléphone de Nicolas (ntfy, via le Worker du livre d'or),
+   tant que la carte n'est pas officiellement en ligne. Ses appareils : ouvrir une fois la carte avec ?moi
+   (?moi=0 pour annuler). Une seule alerte par visite. Après le lancement officiel : ALERTE_VISITES=false. */
+const ALERTE_VISITES=true;
+(function(){try{
+  const q=location.search;
+  if(/[?&]moi=0\b/.test(q))localStorage.removeItem('so3d-moi');else if(/[?&]moi\b/.test(q))localStorage.setItem('so3d-moi','1');
+  if(!ALERTE_VISITES||!/github\.io$/.test(location.hostname)||localStorage.getItem('so3d-moi')||sessionStorage.getItem('so3d-vu'))return;
+  sessionStorage.setItem('so3d-vu','1');
+  let via='';try{if(document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)via=h.replace(/^www\./,'');}}catch(e){}
+  let app=false;try{app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){}
+  const ua=navigator.userAgent,app2=/FBAN|FBAV/.test(ua)?'Facebook':/Instagram/.test(ua)?'Instagram':/WhatsApp/.test(ua)?'WhatsApp':/Messenger/.test(ua)?'Messenger':'';
+  fetch(GB+'/visite',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+    site:'carte',mode:'carte 3D Sainte-Ode',app,via:via||app2,
+    appareil:/Mobi|Android|iPhone|iPad/.test(ua)?'téléphone':'ordinateur',langue:(navigator.language||'').slice(0,5)})}).catch(()=>{});
+}catch(e){}})();
 function gbForm(type,lieu,ln){return `<form class="gbf" data-type="${type}" data-lieu="${esc(lieu||'')}" data-ln="${esc(ln||'')}"><input name="nom" maxlength="60" placeholder="Prénom ou pseudo"><input name="origine" maxlength="60" placeholder="Village, ville ou pays (facultatif)"><textarea name="texte" maxlength="800" rows="3" required placeholder="${type==='histoire'?'Racontez ce que vous savez de ce lieu : souvenir, légende, anecdote…':'Un mot sur votre visite de Sainte-Ode…'}"></textarea><input name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ck"><input type="checkbox" name="accord" required> <span>J'accepte que mon message soit publié sur la carte après relecture par l'Office du Tourisme.</span></label><button class="btn go1" type="submit">Envoyer</button><p class="gbs"></p></form>`;}
 function gbWhen(m){const ts=parseInt(String(m.id||'').slice(0,-4),36);if(ts>1.6e12&&ts<4e12){const d=new Date(ts);try{return d.toLocaleDateString(LANG==='en'?'en-GB':LANG+'-BE',{timeZone:'Europe/Brussels',day:'numeric',month:'long',year:'numeric'})+' · '+d.toLocaleTimeString('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'});}catch(e){}}return m.date||'';}
 function gbItem(m){return `<div class="gbm"><p>${esc(m.texte)}</p><small>${esc(m.nom)}${m.origine?' · '+esc(m.origine):''} · ${esc(gbWhen(m))}</small></div>`;}
