@@ -189,3 +189,7 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   déportés 1916-18 (monument d'Amberloup).
 - À chercher : volumes Schmitz et Nieuwland (invasion 1914, provinces de Namur et Luxembourg,
   bel-memorial.org/books et archive.org) pour Amberloup, Tillet, Lavacherie.
+- Piste 1914 à vérifier : la cavalerie française (corps Sordet) traverse l'Ardenne belge du 6 au
+  15 août 1914 ; un historique de régiment la place à La Roche le 9 août 1914. Chercher si elle
+  est passée par Amberloup/Tillet (historiques des régiments sur Gallica, JMO sur Mémoire des hommes).
+  Le PDF tome VII de bel-memorial.org refuse WebFetch : passer par archive.org (documentspourser…).
