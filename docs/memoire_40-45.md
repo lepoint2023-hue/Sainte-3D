@@ -24,8 +24,9 @@ Source : Bel-Memorial (fiches nominatives). À revérifier avant voix : dates, u
 
 ## 3. L'occupation 1940-1944 (vidéo 15 s)
 Voix : « De 1940 à 1944, la commune vit sous l'occupation allemande : rationnement, réquisitions,
-départs pour le travail obligatoire en Allemagne. Aucun fait de résistance n'est encore attesté
-dans nos villages : les archives restent à explorer. »
+départs pour le travail obligatoire en Allemagne. Dans la région, des
+habitants entrent dans la Résistance. Leur histoire, ici, reste à recueillir. »
+(Texte provisoire : à compléter avec les témoignages que Nicolas recueille.)
 Image : place de village ardennais en hiver 1942, affiche allemande sur un mur, file de
 villageois de dos devant une épicerie, aucun soldat au premier plan.
 3D : aucune construction (texte au circuit de guerre).
