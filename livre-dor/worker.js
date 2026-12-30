@@ -180,7 +180,7 @@ async function visite(req, env, ctx) {
   await env.SO3D.put(h, String(n + 1), { expirationTtl: 7200 });
   const promo = b.page === 'promo', carte = b.site === 'carte', via = clean(promo ? b.source : b.via, 60), cf = req.cf || {};
   const lieu = [cf.city, cf.country].filter(Boolean).join(', ');
-  const title = promo ? '📣 Quelqu\'un ouvre la page promo NDdigitalconnect' : carte ? '🗺️ Quelqu\'un ouvre la carte 3D Sainte-Ode' : '🔑 Nouvelle visite : testeur de mots de passe';
+  const title = promo ? '📣 Quelqu’un ouvre la page promo NDdigitalconnect' : carte ? '🗺️ Quelqu\'un ouvre la carte 3D Sainte-Ode' : '🔑 Nouvelle visite : testeur de mots de passe';
   const lignes = [
     carte ? '' : 'Mode ' + clean(b.mode, 20),
     b.appareil ? 'Sur ' + clean(b.appareil, 20) + (b.app ? ' (appli installée)' : '') : (b.app ? 'Appli installée' : ''),

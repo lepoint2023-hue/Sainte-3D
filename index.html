@@ -2112,7 +2112,7 @@ if(G3ON)setTimeout(function g3B(){if(!D||!camera||!bGroup){setTimeout(g3B,500);r
 if(G3ON)setTimeout(function g3B(){if(!D||!camera||!bGroup){setTimeout(g3B,500);return;}g3Script();const b=document.createElement('button');b.id='g3go';b.textContent='▶ '+t('Le reportage complet');b.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9500;border:0;border-radius:18px;padding:18px 26px;font:600 19px system-ui;background:#17452b;color:#fff;box-shadow:0 12px 40px #0009;max-width:86vw';b.onclick=()=>{b.remove();const l=$('#langPick');if(l)l.classList.remove('on');fmStart();};document.body.appendChild(b);},800);
 /* petite vidéo de reconstitution (clips/<nom>.mp4), seulement si le fichier existe */
 const FILMS=[['m_mai40','Mai 1940','Les enfants de la commune'],['m_occupation','1940 – 1944','Le village sous l’occupation'],['m_mongoose','Nuit du 24 au 25 septembre 1942','Le parachutage'],['offensive','16 décembre 1944','L’offensive allemande'],['hinck','Nuit du 19 au 20 décembre','L’attaque du camp médical et la reddition'],['menil','22 décembre 1944 – 11 janvier 1945','Une famille dans sa cave, à Ménil'],['barracuda','30 décembre 1944','Le char Barracuda à Renuamont'],['houmont','4 janvier 1945','Houmont, dans la tempête de neige'],['pilonnage','5 janvier 1945','Tillet sous les obus'],['tillet','7 janvier 1945','Tillet : le sergent Curtis Shoup'],['panthers','9 janvier 1945','Les Black Panthers à l’attaque'],['m_pont','Hiver 1944 – 1945','Le pont du tram touché par un obus'],['m_cloche','À la fin de la guerre','La cloche de Tillet'],['reconstruction','1945 – 1950','La reconstruction']];
-const filmOf=n=>FILMS.find(f=>f[0]===n),filmUrl=n=>'clips/'+n+'.mp4?v='+(/^[mr]_/.test(n)?18:19);
+const filmOf=n=>FILMS.find(f=>f[0]===n),filmUrl=n=>'clips/'+n+'.mp4?v='+(/^r_/.test(n)?18:/^m_/.test(n)?20:19);
 /* pendant le récit, la vidéo de l'étape se charge en silence ; elle passe en grand écran après la voix */
 function fmVid(n){FM.orb=n==='orban';FM.pre=null;if(!filmOf(n))return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=filmUrl(n);FM.pre=v;}
 /* vidéo en grand écran : fin = suite de l'animation ; sans fin = visionnage seul depuis la galerie */
@@ -3175,15 +3175,22 @@ const MEMB={
  t_pont(){const g=new THREE.Group(),x=-1054,y=4682,u=[.515,-.857],z=Math.max(...[-9,0,9].map(s=>Y(x+u[0]*s,y+u[1]*s)))+1.1;g.position.set(x,z,-y);g.rotation.y=Math.atan2(u[0],-u[1]);/* +z = sens de la voie */
   const P=rmat('stone'),F=memMat(0x3c3836),R=memMat(0x5d4636),W=memMat(0x4d3a29),L=7,cul=memBox;
   for(const s of [-1,1]){uvBox(cul(g,4.4,4.6,3,0,-4.75,s*(L+1.4),P),3);uvBox(cul(g,3.2,.5,9,0,-.75,s*(L+6.6),memMat(0x77715f)),3);}
-  const barre=(q,a,b,e,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),r=memAdd(q,new THREE.BoxGeometry(e,e,A.distanceTo(B)),m,0,0,0);r.position.copy(A).lerp(B,.5);r.lookAt(0,0,0);r.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),B.clone().sub(A).normalize());return r;};
   /* une travée de longueur l qui part de la culée (z=0) vers le milieu */
   const demi=(l,casse)=>{const q=new THREE.Group();for(const s of [-1,1]){memBox(q,.12,.95,l,s*1.35,-.75,l/2,F);memBox(q,.34,.07,l,s*1.35,.2,l/2,F);memBox(q,.34,.07,l,s*1.35,-.8,l/2,F);for(let k=.5;k<l;k+=1)memBox(q,.22,.9,.07,s*1.35,-.72,k,F);}
    for(let k=.3;k<l;k+=.75)if(!(casse&&k>l-1.4))memBox(q,2.4,.14,.24,0,-.32,k,W);for(const s of [-.5,.5])memBox(q,.07,.13,l,s,-.18,l/2,R);return q;};
   const entier=new THREE.Group(),casse=new THREE.Group();{const a=demi(2*L);a.position.z=-L;entier.add(a);}
-  for(const s of [-1,1]){const q=demi(L-1.3,true);q.position.z=s*L;q.rotation.set(s>0?-.2:.13,s>0?Math.PI:0,s*.07);casse.add(q);
-   for(const e of [-.5,.5]){const c=new THREE.CatmullRomCurve3([[e,-.25,s*2.2],[e+s*.1,-.75,s*1.3],[e+s*.35,-1.7+e*.5,s*.7],[e+s*.8,-2.4-e*.4,s*.55]].map(v=>new THREE.Vector3(...v)));memAdd(casse,new THREE.TubeGeometry(c,16,.05,5),R,0,0,0);}
-   barre(casse,[s*1.35,-.9,s*1.7],[s*.4,-2.6,s*.2],.16,F);barre(casse,[-s*1.3,-1,s*1.6],[-s*.9,-2.2,-s*.5],.14,F);}
-  for(let i=0;i<5;i++){const m=memBox(casse,2.2,.14,.24,Math.sin(i*3)*1.5,-2.75,-1.6+i*.8,W);m.rotation.set(.1*i,i*1.3,.2);}
+  /* pont effondré : un tablier tombé dans le ruisseau, un moignon qui fléchit, la culée éventrée et ses pierres, rails tordus qui pendent */
+  g.updateMatrixWorld(true);const sol=(X,Z)=>{const v=g.localToWorld(new THREE.Vector3(X,0,Z));return Y(v.x,-v.z)-z;},al=(i=>()=>{i=(i*16807)%2147483647;return i/2147483647;})(4711);
+  const tole=(q,l)=>{for(const s of [-1,1])for(let k=0;k<3;k++){const m=memBox(q,.05,.3+al()*.25,.5+al()*.5,s*1.35+al()*.12,-.75+k*.3,l+.1,F);m.rotation.set((al()-.5)*.9,(al()-.5)*.9,(al()-.5)*.5);}};
+  {const l=9.4,q=demi(l,true),bas=Math.min(sol(0,-L+l*.95),-1.6)+.75;tole(q,l);q.position.set(0,0,-L);q.rotation.set(Math.asin(Math.min(.5,-bas/l)),.05,.1);casse.add(q);}
+  {const l=2.6,q=demi(l,true);tole(q,l);q.position.set(.1,-.1,L+.2);q.rotation.set(.2,Math.PI-.04,-.12);casse.add(q);}
+  for(const [e,h,c] of [[-.5,1.7,.5],[.5,2.3,-.35]]){const T=new THREE.CatmullRomCurve3([[e,-.75,4.7],[e+c*.2,-1,3.9],[e+c*.7,-1.35-h*.25,3.3],[e+c,-1.1-h*.75,3.05],[e+c*1.7,-1.1-h,2.5]].map(v=>new THREE.Vector3(...v)));memAdd(casse,new THREE.TubeGeometry(T,20,.055,5),R,0,0,0);}
+  {const T=new THREE.CatmullRomCurve3([[-.9,.0,-3.4],[-1.25,-.5,-1.6],[-1.9,-1.15,-.2],[-2.3,-1.9,1.2]].map(v=>new THREE.Vector3(...v)));memAdd(casse,new THREE.TubeGeometry(T,20,.055,5),R,0,0,0);}
+  const bloc=(r,X,Z,h)=>{const G=new THREE.DodecahedronGeometry(r,0),A=G.attributes.position,D={};for(let i=0;i<A.count;i++){const k=[A.getX(i),A.getY(i),A.getZ(i)].map(v=>v.toFixed(2)).join(),f=D[k]||(D[k]=.75+al()*.45);A.setXYZ(i,A.getX(i)*f*1.25,A.getY(i)*f*.8,A.getZ(i)*f);}G.computeVertexNormals();const m=memAdd(casse,G,GR[al()*3|0],X,sol(X,Z)+h,Z);m.rotation.set(al()*3,al()*3,al()*3);};
+  const GR=[0x8b8576,0x77715f,0x9a9486].map(c=>memMat(c));
+  for(let i=0;i<120;i++){const d=al(),X=(al()+al()-1)*(2.2+d*1.8),Z=L-.4-d*5.2;bloc(.14+al()*al()*.5,X,Z,Math.max(0,(1-d)*1.7*(1-Math.abs(X)/3))+.05);}
+  for(let i=0;i<34;i++)bloc(.1+al()*.26,(al()-.5)*6,-L+.6+al()*6,.04);
+  for(let i=0;i<9;i++){const X=(al()-.5)*5,Z=-1+al()*6,m=memBox(casse,1.2+al()*1.2,.14,.24,X,sol(X,Z)+.1+al()*.35,Z,W);m.rotation.set((al()-.5)*.6,al()*3,(al()-.5)*.8);}
   /* le ruisseau que l'ancien tracé franchit ici (données de la carte) */{const C=[[-1080,4670],[-1078,4674],[-1073,4675],[-1065,4676],[-1056,4681],[-1052,4683],[-1042,4687],[-1032,4691],[-1027,4695]],Q=new THREE.CatmullRomCurve3(C.map(c=>new THREE.Vector3(c[0],0,-c[1]))).getPoints(60),V=[],I=[];g.updateMatrixWorld(true);
    Q.forEach((p,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(60,i+1)],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,w=1.25+.25*Math.sin(i*.8);for(const e of [-1,1]){const X=p.x-dz/l*w*e,Z=p.z+dx/l*w*e,v=g.worldToLocal(new THREE.Vector3(X,Y(X,-Z)+.14,Z));V.push(v.x,v.y,v.z);}if(i){const k=i*2;I.push(k-2,k-1,k,k-1,k+1,k);}});
    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(V,3));G.setIndex(I);G.computeVertexNormals();g.add(new THREE.Mesh(G,new THREE.MeshPhongMaterial({color:0x27414d,shininess:70,specular:0x7f97a3,side:THREE.DoubleSide,transparent:true,opacity:.88})));}
@@ -3193,7 +3200,7 @@ const memVue=o=>{const m=o&&MEMB[o.id]&&memGet(o.id);if(!m)return null;const v=m
 function memGet(id){if(MEM.L!==LANG){/* étiquettes à refaire dans la nouvelle langue */MEM.L=LANG;for(const k in MEM.all)if(MEM.all[k])scene.remove(MEM.all[k].g);MEM.all={};}if(!MEM.all[id]){try{const m=MEMB[id]();m.g.visible=false;scene.add(m.g);MEM.all[id]=m;}catch(e){console.warn('halte',id,e);MEM.all[id]=null;delete MEMB[id];}}return MEM.all[id];}
 const memVide=(x,y)=>{const v=MEM.cur&&MEM.cur.vide;return !!v&&(x-v[0])**2+(y-v[1])**2<v[2]*v[2];};
 function memStep(dt){if((MEM.T+=dt)>.2){MEM.T=0;const o=!FM.on&&tour&&!tour.introBusy&&tour.stops[tour.i],id=o&&MEMB[o.id]?o.id:'';
-   if(id!==MEM.id){const av=MEM.cur;if(av)av.g.visible=false;MEM.id=id;MEM.cur=id?memGet(id):null;const c=MEM.cur;if(c){c.g.visible=true;c.debut&&c.debut();}
+   const ci=tour?tour.c.id:'';if(id!==MEM.id||(id&&ci!==MEM.ci)){MEM.ci=ci;const av=MEM.cur;if(av)av.g.visible=false;MEM.id=id;MEM.cur=id?memGet(id):null;const c=MEM.cur;if(c){c.g.visible=true;c.debut&&c.debut();}
      if(!MEM.md)MEM.md=controls.minDistance;controls.minDistance=c&&c.vue.d<30?5:MEM.md;if((av&&av.vide)||(c&&c.vide))placeTrees(true);renderer.shadowMap.needsUpdate=true;}}
   MEM.sol=MEM.cur&&MEM.cur.vue.d<30?1.3:Math.min(25,MEM.sol+dt*14);
   /* la nuit tombe pendant le trajet et se lève au départ ; le réglage du visiteur est rendu ensuite */

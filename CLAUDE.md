@@ -206,6 +206,12 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   « emplacement à confirmer » pour le pont. Garder ces étiquettes. Pas de neige en mai 1940 ni en septembre 1942.
 - Pont du tram : l'ancien tracé croise ici la Mâle-Racine, pas l'Ourthe occidentale (à 450 m). À vérifier sur le terrain.
 - Hubert Lutgen : sa tombe est au cimetière de Houmont selon TracesOfWar (le dossier dit Tillet). À vérifier.
+- Films (règles de Nicolas) : niveau film à gros budget, plusieurs plans bien montés (20 à 40 s). Boue et crasse sur les hommes et
+  le matériel, tension, jamais plusieurs personnages avec le même geste. Une explosion projette terre, pierres et fumée sale, peu
+  de flammes. Les tirs partent du bout du canon. Un pont détruit = tablier tombé, gravats, culée écroulée, jamais de tiges en
+  figure géométrique ni de V.
+- Films `m_*` refaits ainsi : `cinema.py` et `boue.py` (images), `corr*.py` (casques, lieu intact avant l'explosion : le modèle vidéo
+  fait l'explosion mieux que le modèle d'image), `monter_cinema.py planche|film` (montage, étalonnage, grain, miniature).
 - Outils (`Voix_carte3D/reconstitutions/`) : `memoire.py img|vid`, puis `whitley.py pose nom:durée` (coupe, compresse, vignette).
   L'IA dessine un Lancaster à la place du Whitley : la silhouette exacte est incrustée par `whitley.py`.
 - `livre-dor/worker.js` reconnaît la page promo (alerte ntfy) : à redéployer à la main sur Cloudflare après chaque changement.
