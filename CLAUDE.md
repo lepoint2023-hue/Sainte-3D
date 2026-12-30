@@ -168,3 +168,24 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
 - `guerre3d.js` : reportage en 3D du récit de guerre (`?reportage`). Chaque plan de `SEQ` commence à une phrase (`ph`, avec part de phrase possible). Le texte long est dans `FMS[..].xl`, une voix par texte. `CU` (place des plans dans les films) est écrit par le script `coupes.py`, jamais à la main.
 - Vues du ciel du reportage : la ligne de front (rideau de feu, tirs, fumées, nuages) est dessinée par `frontInit` / `frontLigne` / `frontPas`. À garder dans chaque chapitre. Un front situé au bord du relief est ramené un peu à l'intérieur (`dedans`). Sur téléphone, la caméra recule (`cam`).
 - Sol du parc : pavés et brins d'herbe ajoutés de près par `detailParc`. Aucun arbre à moins de 10 m d'un rail bas.
+
+## Nouveau chantier (30 décembre 2026) : mémoire des deux guerres
+- Dossier de Nicolas : « Dossier_historique_Sainte-Ode_1914-1945.docx » (à redemander).
+- Plan validé en cours : courtes vidéos (15-20 s) avec sa voix, haltes aux monuments et tombes
+  (Tillet, Rechrival, Amberloup, Magerotte) + zone du largage. Pas de reportage 1914-1918 complet
+  (aucun fait local attesté pour l'instant).
+- Vidéo 1 « Mongoose 2 » : Whitley Z9131 MA-Q du 161e Squadron, nuit du 24 au 25/9/1942, six
+  conteneurs « selon un inventaire des missions » (seule source : compilation « History of WWII
+  infiltrations ») au sud de Sainte-Ode ; chute à Sévigny-Waleppe ; Sgt Ronald Eden Franklin tué
+  (vérifié CWGC, rangée 3 tombe 19 ; rafweb se trompe avec Coldicott, qui était au 61 Sqn).
+  Texte voix : « Nuit du vingt-quatre au vingt-cinq septembre 1942. Un bombardier britannique du
+  161e escadron, une unité secrète, survole la forêt au sud de Sainte-Ode. Selon un inventaire des
+  missions, il largue six conteneurs destinés à la Résistance. Sur le chemin du retour, l'avion
+  s'écrase en France. Le sergent Ronald Franklin y perd la vie. »
+  Image : nuit, clair de lune, bimoteur Whitley vu de loin au-dessus de la forêt, six parachutes
+  avec conteneurs cylindriques, aucun personnage.
+- Autres vidéos prévues : occupation 1940-44 (réquisitions, scène générale) ; mai 1940 (Mignon,
+  Lutgen, Meinguet — Meinguet mort d'un accident) ; août 1914 fort de Cognelée (Richelle, Hatert) ;
+  déportés 1916-18 (monument d'Amberloup).
+- À chercher : volumes Schmitz et Nieuwland (invasion 1914, provinces de Namur et Luxembourg,
+  bel-memorial.org/books et archive.org) pour Amberloup, Tillet, Lavacherie.
