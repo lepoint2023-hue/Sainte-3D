@@ -2936,8 +2936,9 @@ function voxPlay(txt,end,rate){const S=VOXSET&&VOXIDX[LANG];if(!S||!txt)return f
 function tourSay(txt,end){if(tour&&tour.voice&&voxPlay(txt,end))return;if(!tour||!tour.voice||!('speechSynthesis' in window)){end&&end();return;}const u=new SpeechSynthesisUtterance(pron(LANG==='fr'?frSpeak(txt):txt));u.lang={fr:'fr-BE',en:'en-GB',nl:'nl-BE',de:'de-DE'}[LANG];const vl=LANG==='fr'?/fr[-_]BE|fr[-_]FR/i:new RegExp('^'+LANG,'i'),vs=speechSynthesis.getVoices();u.voice=vs.find(v=>vl.test(v.lang)&&/Google|Natural|Online|Neural/i.test(v.name))||vs.find(v=>vl.test(v.lang))||null;if(end){u.onend=end;u.onerror=end;}speechSynthesis.speak(u);}
 function tourStep(){const o=tour.stops[tour.i];if(tour.winter)winterOn(!/^m_(mai40|mongoose)$/.test(o.id));focHide();tour.ph='go';tour.t=0;tour.spoken=false;tour.path=null;tour.stuck=0;$('#info').style.display='none';if(tour.i>0){tour.introBusy=false;tour.waitIntro=false;(voxStop(),speechSynthesis&&speechSynthesis.cancel());}
   $('#tourS').textContent=`${tour.i+1}/${tour.stops.length}`;warDate(o);
-  if(tour.v==='air'){controls.autoRotate=false;const t0=controls.target.clone(),c0=camera.position.clone(),dv=tourVue(o),t1=dv?new THREE.Vector3(dv.x,Y(dv.x,dv.y)+dv.h,-dv.y):new THREE.Vector3(o.x,Y(o.x,o.y),-o.y),dir=c0.clone().sub(t0);const l0=dir.length();dir.normalize();if(dir.y<0.5){dir.y=0.5;dir.normalize();}const dir1=/_orban$/.test(o.id)?new THREE.Vector3(ORB.fx-0.25*ORB.fy,0.42,-ORB.fy-0.25*ORB.fx).normalize():dv?dv.dir:(()=>{const h=Math.hypot(dir.x,dir.z);return h>.05?new THREE.Vector3(dir.x/h,.6,dir.z/h).normalize():new THREE.Vector3(0,.6,1).normalize();})();/* château : on arrive face à la façade */
-    tour.pres=dv?dv.d:0;tour.air={d:dv&&dv.d*tourPr(),t0,t1,dir,dir1,l0,s:0,dur:t0.distanceTo(t1)<60?1.2:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
+  if(tour.v==='air'){controls.autoRotate=false;const t0=controls.target.clone(),c0=camera.position.clone(),dv0=tourVue(o),dv=dv0&&dv0.loin||dv0,t1=dv?new THREE.Vector3(dv.x,Y(dv.x,dv.y)+dv.h,-dv.y):new THREE.Vector3(o.x,Y(o.x,o.y),-o.y),dir=c0.clone().sub(t0);const l0=dir.length();dir.normalize();if(dir.y<0.5){dir.y=0.5;dir.normalize();}const dir1=/_orban$/.test(o.id)?new THREE.Vector3(ORB.fx-0.25*ORB.fy,0.42,-ORB.fy-0.25*ORB.fx).normalize():dv?dv.dir:(()=>{const h=Math.hypot(dir.x,dir.z);return h>.05?new THREE.Vector3(dir.x/h,.6,dir.z/h).normalize():new THREE.Vector3(0,.6,1).normalize();})();/* château : on arrive face à la façade */
+    tour.zoom=null;if(dv0&&dv0.loin){const P=v=>new THREE.Vector3(v.x,Y(v.x,v.y)+v.h,-v.y);tour.zoom={a:P(dv),b:P(dv0),da:dv.d,db:dv0.d*tourPr(),ra:dv.dir,rb:dv0.dir,s:dv.s};}
+    tour.pres=dv&&!tour.zoom?dv.d:0;tour.air={d:dv&&dv.d*(tour.zoom?1:tourPr()),t0,t1,dir,dir1,l0,s:0,dur:t0.distanceTo(t1)<60?1.2:Math.max(4,Math.min(10,t0.distanceTo(t1)/700))};}}
 const FOCUS_ID={w_orban:'chateau',r_orban:'chateau',o_orban:'chateau',memorial326:'small',gayet:'small',g_gayet:'small',monument:'dem',fontaine:'small',pontfosset:'mid',t_pont:'mid',v_fnapg:'mid',m_mai40:'bat',m_occup:'bat',m_mongoose:'wide'};
 /* monuments détaillés : on s'approche, face à la plus belle façade */
 const DEMVU={laval:[14,-58,82],tillet:[-30,34,82,13],staubin:[-46,-34,78,11],stmartin:[34,-42,68],celly:[-3,50,74],commune:[12,41,60],ode:[-40,30,58],cabane:[34,-14,34,3],placelav:[5,-17,14,3,2.2,1.2]};
@@ -2991,9 +2992,11 @@ function tourPilot(dt){if(!tour||tour.v==='air'||tour.pause)return null;if(GROUN
 const tourPr=()=>camera.aspect<.8?.9:.7;
 function tourRec(){if(!tour||tour.ph!=='stop')return 1;const u=Math.max(0,Math.min(1,(tour.t-6)/6));return u*u*(3-2*u);}
 let controlsHeld=false;['pointerdown','wheel'].forEach(k=>addEventListener(k,e=>{if(e.target&&e.target.tagName==='CANVAS')controlsHeld=true;},{passive:true,capture:true}));
+/* halte vue d'abord de loin (tout le village), puis la caméra descend petit à petit jusqu'au sujet ; un geste du visiteur l'arrête */
+function tourZoom(z,t){let u=Math.max(0,Math.min(1,(t-1.5)/z.s));u=u*u*(3-2*u);const d=z.da*Math.pow(z.db/z.da,u),k=(z.da-d)/(z.da-z.db);controls.target.lerpVectors(z.a,z.b,Math.min(1,k*1.05));camera.position.copy(controls.target).addScaledVector(z.ra.clone().lerp(z.rb,u*u*u).normalize(),d);camera.lookAt(controls.target);}
 function tourAirTick(dt){overviewStep();if(!tour||tour.v!=='air'||tour.pause)return;if(tour.ph==='go'){const a=tour.air;if(!a||tour.introBusy)return;a.s=Math.min(1,a.s+dt/a.dur*(keys.ShiftLeft||keys.ShiftRight?2.5:1));const e=a.s<.5?2*a.s*a.s:1-((-2*a.s+2)**2)/2;
     controls.target.lerpVectors(a.t0,a.t1,e);const L=a.l0+((a.d||tourFoc(tour.stops[tour.i]).air)-a.l0)*e+Math.sin(Math.PI*e)*Math.min(1800,a.t0.distanceTo(a.t1)*0.5);camera.position.copy(controls.target).addScaledVector(a.dir1?a.dir.clone().lerp(a.dir1,e).normalize():a.dir,L);camera.lookAt(controls.target);if(a.s>=1){tour.air=null;tourArrive();}return;}
-  if(tour.ph!=='stop')return;const r0=tourRec();tour.t+=dt;if(tour.pres&&!controlsHeld){const r1=tourRec();if(r1>r0)camera.position.sub(controls.target).multiplyScalar((tourPr()+(1-tourPr())*r1)/(tourPr()+(1-tourPr())*r0)).add(controls.target);if(!tour.c.sober)controls.autoRotate=tour.t>6;}if(tour.t>tour.need&&tour.spoken||tour.t>tour.need*1.8+6)tourNext();}
+  if(tour.ph!=='stop')return;const r0=tourRec();tour.t+=dt;if(tour.zoom&&!controlsHeld)tourZoom(tour.zoom,tour.t);if(tour.pres&&!controlsHeld){const r1=tourRec();if(r1>r0)camera.position.sub(controls.target).multiplyScalar((tourPr()+(1-tourPr())*r1)/(tourPr()+(1-tourPr())*r0)).add(controls.target);if(!tour.c.sober)controls.autoRotate=tour.t>6;}if(tour.t>tour.need&&tour.spoken||tour.t>tour.need*1.8+6)tourNext();}
 
 /* ---------- cimetières : rangées de tombes et de croix autour des églises ---------- */
 let cemGrp=null;
@@ -3155,7 +3158,7 @@ const MEMB={
   const pl=(w,h,q,r,z1)=>{const G=new THREE.PlaneGeometry(w,h,6,8),a=G.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,.012*Math.sin(a.getX(i)*7+a.getY(i)*5));const m=new THREE.Mesh(G,q);m.position.set(0,r,z1);m.receiveShadow=true;g.add(m);return m;},T=new THREE.CanvasTexture(c);T.anisotropy=8;
   pl(1.56,2.18,memMat(0x8f8874),2.12,.02);pl(1.5,2.11,memMat(0xffffff,{map:T}),2.12,.05).rotation.z=.012;
   memLab([t('Affiche de l’occupant'),t('Évocation, texte non reproduit')],1.7,.72,g).position.z=.35;
-  return {g,vide:[x+n[0]*9,y+n[1]*9,11],vue:{x,y,d:11,h:2.35,dir:memDir(n[0]-u[0]*.3,n[1]-u[1]*.3,.16)}};},
+  return {g,vide:[x+n[0]*9,y+n[1]*9,11],vue:{x,y,d:11,h:2.35,dir:memDir(n[0]-u[0]*.3,n[1]-u[1]*.3,.16),loin:{x:x-n[0]*30,y:y-n[1]*30,d:460,h:0,dir:memDir(n[0]-u[0]*.3,n[1]-u[1]*.3,.62),s:20}}};},
  /* stèle virtuelle près de l'église de Tillet */
  m_mai40(){const g=new THREE.Group(),x=60,y=121,z=Y(x,y);g.position.set(x,z,-y);g.rotation.y=-.15;const P=rmat('bluestone'),S=memMat(0x8d9194);
   memBox(g,3,1.9,1.5,0,-1.7,0,S);memBox(g,2.6,.22,1.1,0,.2,0,P);const st=memBox(g,2.1,2.5,.34,0,.42,0,P);uvBox(st,2);
@@ -3201,7 +3204,7 @@ const MEMB={
    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(V,3));G.setIndex(I);G.computeVertexNormals();g.add(new THREE.Mesh(G,new THREE.MeshPhongMaterial({color:0x27414d,shininess:70,specular:0x7f97a3,side:THREE.DoubleSide,transparent:true,opacity:.88})));}
   g.add(entier,casse);memLab([t('Le pont du tram'),t('Évocation : emplacement à confirmer')],6.5,2.6,g);
   return {g,vide:[x,y,17],vue:{x,y,d:28,h:2.7,dir:memDir(.9,.3,.36)},debut(){const w=tour&&tour.c.id==='guerre';entier.visible=!w;casse.visible=w;}};}};
-const memVue=o=>{const m=o&&MEMB[o.id]&&memGet(o.id);if(!m)return null;const v=m.vue;return Object.assign({},v,{d:v.d*(camera.aspect<.8?1.45:1)});};
+const memVue=o=>{const m=o&&MEMB[o.id]&&memGet(o.id);if(!m)return null;const v=m.vue;const k=camera.aspect<.8?1.45:1;return Object.assign({},v,{d:v.d*k},v.loin&&{loin:Object.assign({},v.loin,{d:v.loin.d*k})});};
 function memGet(id){if(MEM.L!==LANG){/* étiquettes à refaire dans la nouvelle langue */MEM.L=LANG;for(const k in MEM.all)if(MEM.all[k])scene.remove(MEM.all[k].g);MEM.all={};}if(!MEM.all[id]){try{const m=MEMB[id]();m.g.visible=false;scene.add(m.g);MEM.all[id]=m;}catch(e){console.warn('halte',id,e);MEM.all[id]=null;delete MEMB[id];}}return MEM.all[id];}
 const memVide=(x,y)=>{const v=MEM.cur&&MEM.cur.vide;return !!v&&(x-v[0])**2+(y-v[1])**2<v[2]*v[2];};
 function memStep(dt){if((MEM.T+=dt)>.2){MEM.T=0;const o=!FM.on&&tour&&!tour.introBusy&&tour.stops[tour.i],id=o&&MEMB[o.id]?o.id:'';
