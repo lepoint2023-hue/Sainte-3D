@@ -193,3 +193,8 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   15 août 1914 ; un historique de régiment la place à La Roche le 9 août 1914. Chercher si elle
   est passée par Amberloup/Tillet (historiques des régiments sur Gallica, JMO sur Mémoire des hommes).
   Le PDF tome VII de bel-memorial.org refuse WebFetch : passer par archive.org (documentspourser…).
+- Résultat (30/12) : JMO du 23e Dragons (corps Sordet, ancestramil.fr) : un escadron envoyé sur
+  Bastogne le 6 août 1914 (par Bouillon et Recogne), un autre en reconnaissance sur Saint-Hubert le
+  13 août. Aucun nom de village de Sainte-Ode dans les 100 000 premiers caractères (lire la suite,
+  offset 100000). Historique du 30e Dragons (Gallica) : routes Neufchâteau–Bastogne. Donc :
+  patrouilles françaises AUTOUR de la commune, passage chez nous NON attesté.
