@@ -214,6 +214,9 @@ Site : https://lepoint2023-hue.github.io/Sainte-3D/ (GitHub Pages, branche princ
   fait l'explosion mieux que le modèle d'image), `monter_cinema.py planche|film` (montage, étalonnage, grain, miniature).
 - Outils (`Voix_carte3D/reconstitutions/`) : `memoire.py img|vid`, puis `whitley.py pose nom:durée` (coupe, compresse, vignette).
   L'IA dessine un Lancaster à la place du Whitley : la silhouette exacte est incrustée par `whitley.py`.
+- Caméra d'une halte (`vue` dans `MEMB`) : `loin` = départ en vue d'ensemble puis zoom lent ; `puis` = recul en cours de voix (`p` = part de la voix, `eau:1` allume les cours d'eau).
+  `VULOIN` = haltes vues de plus loin. Tentes et véhicules : `G3.objet(THREE,'tente'|'amb'|'gmc'|'jeep',longueur)` (guerre3d.js), chars à l'échelle .3 (`wpChar`).
+  Sprimont : le pont est posé sur le Laval, rue d'Orreux ; la route actuelle est découpée par `clippingPlanes` (cloner toute matière partagée, sinon elle est découpée aussi).
 - `livre-dor/worker.js` reconnaît la page promo (alerte ntfy) : à redéployer à la main sur Cloudflare après chaque changement.
 - Voix : la durée ne suffit pas à repérer une phrase avalée. `Voix_carte3D/refaire_controle.py --langue xx id…` refait une voix
   phrase par phrase en la réécoutant (Whisper) et recommence les morceaux ratés.
