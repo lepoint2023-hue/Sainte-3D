@@ -35,11 +35,13 @@ self.addEventListener('fetch', e => {
       return hit;
     }
     const part = async h => { // lecture par morceaux : on renvoie le fichier entier en 206
-      const b = await h.arrayBuffer(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
-      const s = +m[1], end = m[2] ? +m[2] : b.byteLength - 1;
-      return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': h.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.byteLength}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
+      const b = await h.blob(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''];
+      const s = +m[1], end = m[2] ? +m[2] : b.size - 1;
+      return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': h.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.size}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
     };
     if (hit) return part(hit);
+    /* vidéos : le navigateur lit au fur et à mesure, sans attendre le fichier entier (le garder en cache se fait via « Hors connexion ») */
+    if (own && /\.mp4$/.test(u.pathname) && r.headers.get('range')) { try { return await fetch(r); } catch (err) { return old ? part(old) : Response.error(); } }
     try {
       const n = await fetch(r.headers.get('range') ? new Request(r.url) : r);
       if (n.ok && n.status === 200) e.waitUntil(keep(n.clone()).catch(() => {}));
