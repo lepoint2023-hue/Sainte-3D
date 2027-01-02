@@ -40,8 +40,8 @@ self.addEventListener('fetch', e => {
       return new Response(b.slice(s, end + 1), { status: 206, headers: { 'Content-Type': h.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${s}-${end}/${b.size}`, 'Content-Length': String(end - s + 1), 'Accept-Ranges': 'bytes' } });
     };
     if (hit) return part(hit);
-    /* vidéos : le navigateur lit au fur et à mesure, sans attendre le fichier entier (le garder en cache se fait via « Hors connexion ») */
-    if (own && /\.mp4$/.test(u.pathname) && r.headers.get('range')) { try { return await fetch(r); } catch (err) { return old ? part(old) : Response.error(); } }
+    /* vidéos et leurs voix : le navigateur lit au fur et à mesure, sans attendre le fichier entier (le garder en cache se fait via « Hors connexion ») */
+    if (own && /\.mp4$|\/voix\/films\//.test(u.pathname) && r.headers.get('range')) { try { return await fetch(r); } catch (err) { return old ? part(old) : Response.error(); } }
     try {
       const n = await fetch(r.headers.get('range') ? new Request(r.url) : r);
       if (n.ok && n.status === 200) e.waitUntil(keep(n.clone()).catch(() => {}));
